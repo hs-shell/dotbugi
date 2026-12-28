@@ -27,6 +27,7 @@ export async function renderHook<P, R>(hook: (props: P) => R, initialProps: NoIn
   return {
     result,
     rerender: (props: P) => act(async () => root.render(<Harness props={props} />)),
+    unmount: () => act(async () => root.unmount()),
   };
 }
 

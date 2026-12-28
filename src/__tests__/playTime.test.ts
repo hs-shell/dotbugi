@@ -10,9 +10,9 @@ import {
 } from '@/lib/playTime';
 
 describe('parseLength', () => {
-  it('reads mm:ss and treats other formats as 0', () => {
+  it('reads mm:ss and h:mm:ss, and treats other formats as 0', () => {
     expect(parseLength('38:05')).toBe(2285);
-    expect(parseLength('1:02:03')).toBe(0);
+    expect(parseLength('1:02:03')).toBe(3723);
     expect(parseLength('')).toBe(0);
   });
 });
