@@ -60,6 +60,20 @@ title: Google 캘린더 연동
 
 <div class="guide-row">
 
+## 일정 삭제
+
+<div class="guide-body">
+
+1. 설정의 **추가한 일정 모두 삭제**를 누릅니다.
+2. 개수를 확인하고 **삭제**를 누릅니다.
+
+이전 버전에서 추가한 일정은 "확인이 필요한 일정"에 따로 나옵니다. 직접 만든 일정이 아닌 것만 선택하세요.
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 연결 해제
 
 <div class="guide-body">

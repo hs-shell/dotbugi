@@ -60,6 +60,20 @@ When your login expires, a notice appears above the Dotbugi button. Click **Log 
 
 <div class="guide-row">
 
+## Delete events
+
+<div class="guide-body">
+
+1. Click **Delete all added events** in Settings.
+2. Check the number and click **Delete**.
+
+Events added by earlier versions are listed under "Needs checking". Select only the ones you did not make yourself.
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## Disconnect
 
 <div class="guide-body">

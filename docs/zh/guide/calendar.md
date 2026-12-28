@@ -60,6 +60,20 @@ title: Google 日历同步
 
 <div class="guide-row">
 
+## 删除日程
+
+<div class="guide-body">
+
+1. 点击设置中的 **删除所有已添加的日程**。
+2. 确认数量后点击 **删除**。
+
+旧版本添加的日程会显示在“需要确认的日程”中。请不要勾选您自己创建的日程。
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 解除连接
 
 <div class="guide-body">

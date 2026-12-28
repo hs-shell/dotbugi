@@ -60,6 +60,20 @@ title: Google カレンダー連携
 
 <div class="guide-row">
 
+## 予定の削除
+
+<div class="guide-body">
+
+1. 設定の **追加した予定をすべて削除** を押します。
+2. 件数を確認して **削除** を押します。
+
+以前のバージョンで追加した予定は「確認が必要な予定」に表示されます。自分で作った予定は選択しないでください。
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 接続の解除
 
 <div class="guide-body">
