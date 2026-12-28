@@ -45,7 +45,7 @@ LMS画面の右下にドットブギボタンが表示されます。押すと�
 
 前回開いた後に追加されたタスクには **NEW** が付きます。残りのタスク数は、ブラウザのツールバーのドットブギアイコンにも表示されます。
 
-<img class="guide-shot" src="/images/guide-dashboard.png" alt="ドットブギのダッシュボードのタスク一覧" />
+<DashboardDrawing view="list" label="ドットブギのダッシュボードのタスク一覧" />
 
 </div>
 </div>
@@ -60,7 +60,7 @@ LMS画面の右下にドットブギボタンが表示されます。押すと�
 
 <PlayerButtonDrawing />
 
-<img class="guide-shot wide" src="/images/guide-player.png" alt="講義を続けて再生するプレーヤー" />
+<PlayerDrawing label="講義を続けて再生するプレーヤー" />
 
 </div>
 </div>

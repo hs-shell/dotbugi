@@ -23,7 +23,7 @@ title: 详细用法
 
 用上方的搜索查找课程名或标题，在筛选中选择课程、截止时间和状态。
 
-<img class="guide-shot" src="/images/guide-filter.png" alt="按课程和截止时间筛选的任务列表" />
+<DashboardDrawing view="filter" label="按课程和截止时间筛选的任务列表" />
 
 </div>
 </div>
@@ -41,14 +41,14 @@ title: 详细用法
 
 点击列表最下方的 **显示**。
 
-<img class="guide-shot" src="/images/guide-undated.png" alt="列表最下方无期限课程的显示按钮" />
+<DashboardDrawing view="undated" label="列表最下方无期限课程的显示按钮" />
 
 </div>
 <div>
 
 或在筛选的 **显示** 中开启。
 
-<img class="guide-shot" src="/images/guide-undated-filter.png" alt="在筛选中开启无期限课程的页面" />
+<DashboardDrawing view="undatedFilter" label="在筛选中开启无期限课程的页面" />
 
 </div>
 </div>
@@ -64,7 +64,7 @@ title: 详细用法
 
 **右键点击** 任务并选择“隐藏此任务”。已隐藏的任务可在设置的 **已隐藏的任务** 中重新显示。
 
-<img class="guide-shot" src="/images/guide-hide.png" alt="右键点击任务打开的隐藏菜单" />
+<DashboardDrawing view="hide" label="右键点击任务打开的隐藏菜单" />
 
 </div>
 </div>

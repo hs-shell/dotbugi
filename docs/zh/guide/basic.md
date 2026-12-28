@@ -45,7 +45,7 @@ LMS 页面右下角会出现돋부기按钮。点击即可打开仪表盘。
 
 上次打开之后新增的任务会显示 **NEW**。剩余任务数也会显示在浏览器工具栏的돋부기图标上。
 
-<img class="guide-shot" src="/images/guide-dashboard.png" alt="돋부기仪表盘中的任务列表" />
+<DashboardDrawing view="list" label="돋부기仪表盘中的任务列表" />
 
 </div>
 </div>
@@ -60,7 +60,7 @@ LMS 页面右下角会出现돋부기按钮。点击即可打开仪表盘。
 
 <PlayerButtonDrawing />
 
-<img class="guide-shot wide" src="/images/guide-player.png" alt="连续播放课程的播放器" />
+<PlayerDrawing label="连续播放课程的播放器" />
 
 </div>
 </div>

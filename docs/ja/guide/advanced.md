@@ -23,7 +23,7 @@ LMSのメイン画面で科目の横にあるチェックを使い、ダッシ�
 
 上部の検索で科目名やタイトルを探し、フィルターで科目・締切・状態を選びます。
 
-<img class="guide-shot" src="/images/guide-filter.png" alt="科目と締切で絞り込んだタスク一覧" />
+<DashboardDrawing view="filter" label="科目と締切で絞り込んだタスク一覧" />
 
 </div>
 </div>
@@ -41,14 +41,14 @@ LMSのメイン画面で科目の横にあるチェックを使い、ダッシ�
 
 リストの一番下の **表示** を押します。
 
-<img class="guide-shot" src="/images/guide-undated.png" alt="リストの一番下にある期限なしの講義の表示ボタン" />
+<DashboardDrawing view="undated" label="リストの一番下にある期限なしの講義の表示ボタン" />
 
 </div>
 <div>
 
 または、フィルターの **表示** でオンにします。
 
-<img class="guide-shot" src="/images/guide-undated-filter.png" alt="フィルターで期限なしの講義をオンにした画面" />
+<DashboardDrawing view="undatedFilter" label="フィルターで期限なしの講義をオンにした画面" />
 
 </div>
 </div>
@@ -64,7 +64,7 @@ LMSのメイン画面で科目の横にあるチェックを使い、ダッシ�
 
 タスクを **右クリック** して「このタスクを非表示」を押します。非表示にしたタスクは設定の **非表示のタスク** から再表示できます。
 
-<img class="guide-shot" src="/images/guide-hide.png" alt="タスクを右クリックして開いた非表示メニュー" />
+<DashboardDrawing view="hide" label="タスクを右クリックして開いた非表示メニュー" />
 
 </div>
 </div>

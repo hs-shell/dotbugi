@@ -79,21 +79,6 @@
   }
 }
 
-.guide-shot {
-  display: block;
-  width: 350px;
-  max-width: 100%;
-  height: auto;
-  border: 1px solid var(--site-line-strong);
-  border-radius: 14px;
-}
-
-.guide-shot.wide {
-  width: 100%;
-  border-color: var(--site-line);
-  border-radius: 0;
-}
-
 .guide-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));

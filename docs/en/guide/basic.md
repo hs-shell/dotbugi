@@ -45,7 +45,7 @@ Lectures, assignments, and quizzes are listed nearest deadline first. Click an i
 
 Tasks added since you last opened the dashboard are marked **NEW**. The number of remaining tasks also appears on the Dotbugi icon in the browser toolbar.
 
-<img class="guide-shot" src="/images/guide-dashboard.png" alt="Task list in the Dotbugi dashboard" />
+<DashboardDrawing view="list" label="Task list in the Dotbugi dashboard" />
 
 </div>
 </div>
@@ -60,7 +60,7 @@ Unwatched lectures play one after another. Open it from the Dotbugi player in th
 
 <PlayerButtonDrawing />
 
-<img class="guide-shot wide" src="/images/guide-player.png" alt="The player playing lectures back to back" />
+<PlayerDrawing label="The player playing lectures back to back" />
 
 </div>
 </div>

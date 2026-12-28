@@ -23,7 +23,7 @@ Use the check next to each course on the LMS main page to choose which courses a
 
 Search by course name or title at the top, and use the filter to choose course, deadline, and status.
 
-<img class="guide-shot" src="/images/guide-filter.png" alt="Task list filtered by course and deadline" />
+<DashboardDrawing view="filter" label="Task list filtered by course and deadline" />
 
 </div>
 </div>
@@ -41,14 +41,14 @@ Lectures without a viewing period are hidden at first. Once shown, they also app
 
 Click **Show** at the bottom of the list.
 
-<img class="guide-shot" src="/images/guide-undated.png" alt="The line at the bottom of the list with the Show button for lectures with no due date" />
+<DashboardDrawing view="undated" label="The line at the bottom of the list with the Show button for lectures with no due date" />
 
 </div>
 <div>
 
 Or turn them on under **Show** in the filter.
 
-<img class="guide-shot" src="/images/guide-undated-filter.png" alt="The filter with lectures with no due date turned on" />
+<DashboardDrawing view="undatedFilter" label="The filter with lectures with no due date turned on" />
 
 </div>
 </div>
@@ -64,7 +64,7 @@ Or turn them on under **Show** in the filter.
 
 **Right-click** a task and select Hide this task. Show hidden tasks again under **Hidden Tasks** in Settings.
 
-<img class="guide-shot" src="/images/guide-hide.png" alt="The hide menu opened by right-clicking a task" />
+<DashboardDrawing view="hide" label="The hide menu opened by right-clicking a task" />
 
 </div>
 </div>

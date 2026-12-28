@@ -23,7 +23,7 @@ LMS 메인 화면의 과목 옆 체크로, 대시보드에 표시할 과목을 �
 
 위쪽의 검색에서 과목이나 제목을 찾고, 필터에서 과목, 마감, 상태를 고릅니다.
 
-<img class="guide-shot" src="/images/guide-filter.png" alt="과목과 마감으로 거른 할 일 목록" />
+<DashboardDrawing view="filter" label="과목과 마감으로 거른 할 일 목록" />
 
 </div>
 </div>
@@ -41,14 +41,14 @@ LMS 메인 화면의 과목 옆 체크로, 대시보드에 표시할 과목을 �
 
 목록 맨 아래의 **보기**를 누릅니다.
 
-<img class="guide-shot" src="/images/guide-undated.png" alt="목록 맨 아래에 있는 기한 없는 강의 2개와 보기 버튼" />
+<DashboardDrawing view="undated" label="목록 맨 아래에 있는 기한 없는 강의 2개와 보기 버튼" />
 
 </div>
 <div>
 
 또는 필터의 **표시**에서 켭니다.
 
-<img class="guide-shot" src="/images/guide-undated-filter.png" alt="필터의 표시에서 기한 없는 강의를 켠 화면" />
+<DashboardDrawing view="undatedFilter" label="필터의 표시에서 기한 없는 강의를 켠 화면" />
 
 </div>
 </div>
@@ -64,7 +64,7 @@ LMS 메인 화면의 과목 옆 체크로, 대시보드에 표시할 과목을 �
 
 할 일을 **우클릭**하고 이 태스크 숨기기를 누릅니다. 숨긴 할 일은 설정의 **숨긴 태스크**에서 다시 표시합니다.
 
-<img class="guide-shot" src="/images/guide-hide.png" alt="할 일을 우클릭해 연 숨기기 메뉴" />
+<DashboardDrawing view="hide" label="할 일을 우클릭해 연 숨기기 메뉴" />
 
 </div>
 </div>

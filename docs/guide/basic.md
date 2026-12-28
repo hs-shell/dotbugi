@@ -45,7 +45,7 @@ LMS 화면 오른쪽 아래에 돋부기 버튼이 나타납니다. 누르면 �
 
 지난번에 연 뒤로 추가된 할 일에는 **NEW**가 붙습니다. 남은 할 일 개수는 브라우저 툴바의 돋부기 아이콘에도 나옵니다.
 
-<img class="guide-shot" src="/images/guide-dashboard.png" alt="돋부기 대시보드의 할 일 목록" />
+<DashboardDrawing view="list" label="돋부기 대시보드의 할 일 목록" />
 
 </div>
 </div>
@@ -60,7 +60,7 @@ LMS 화면 오른쪽 아래에 돋부기 버튼이 나타납니다. 누르면 �
 
 <PlayerButtonDrawing />
 
-<img class="guide-shot wide" src="/images/guide-player.png" alt="강의를 이어서 재생하는 플레이어" />
+<PlayerDrawing label="강의를 이어서 재생하는 플레이어" />
 
 </div>
 </div>

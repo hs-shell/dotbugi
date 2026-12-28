@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
 import { STORE_URL } from '../storeUrl';
+import DashboardDrawing from './drawings/DashboardDrawing.vue';
 import { MASCOT_IMAGE } from './links';
 import { homeMessages, type CaseKey } from './homeMessages';
 import { splitBold } from './splitBold';
@@ -66,13 +67,7 @@ const caseLink = (key: CaseKey, path: string) => {
           <p>{{ msg.report.body }}</p>
           <p>{{ msg.report.languages }}</p>
         </div>
-        <img
-          class="dashboard"
-          :src="withBase('/images/guide-dashboard.png')"
-          :alt="msg.report.imageAlt"
-          width="700"
-          height="1100"
-        />
+        <DashboardDrawing class="dashboard" view="list" :label="msg.report.imageAlt" />
       </div>
     </section>
   </div>
@@ -258,8 +253,6 @@ p {
 }
 
 .dashboard {
-  width: 350px;
   margin: 0 auto;
-  border-radius: 16px;
 }
 </style>
