@@ -45,7 +45,7 @@ Write access to Google Calendar API is needed to add events. Dotbugi does not ac
 :::
 
 ::: details Events don't appear in my calendar after syncing
-Check the "Other calendars" list in Google Calendar. The Dotbugi calendar may be hidden.
+Events are added to the primary calendar of the Google account you signed in with, not to a separate Dotbugi calendar. Check that Google Calendar is open with the same account, and that your primary calendar is selected under "My calendars".
 :::
 
 ## Other
