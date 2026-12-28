@@ -156,6 +156,7 @@
   },
   "panel": {
     "loginTitle": "Login required",
+    "loginDesc": "Your tasks then appear here automatically",
     "openLms": "Open LMS"
   }
 }

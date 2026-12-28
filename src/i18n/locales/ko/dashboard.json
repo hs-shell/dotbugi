@@ -154,6 +154,7 @@
   },
   "panel": {
     "loginTitle": "로그인이 필요합니다",
+    "loginDesc": "완료하면 할 일이 자동으로 표시됩니다",
     "openLms": "LMS 열기"
   }
 }

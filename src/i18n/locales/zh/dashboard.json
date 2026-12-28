@@ -154,6 +154,7 @@
   },
   "panel": {
     "loginTitle": "需要登录",
+    "loginDesc": "完成后会自动显示任务",
     "openLms": "打开 LMS"
   }
 }
