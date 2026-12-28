@@ -4,6 +4,9 @@ import { Vod, Assign, Quiz } from '@/types';
 import { isAttended } from '@/lib/attendance';
 import { isCurrentDateByDate, parseDate, calculateDueDate, extractEndDate } from '@/lib/dateUtils';
 import i18n from '@/i18n';
+import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
+
+import { createNewTag, type TagInfo } from './newTag';
 
 // ── Types ───────────────────────────────────────────────────────────
 
@@ -13,6 +16,7 @@ interface StatusInfo {
   label: string;
   type: StatusType;
   progress?: number; // 0~100, inProgress 전용
+  tag: TagInfo; // 새 디자인의 문구 (이전 디자인은 label)
 }
 
 // ── Constants ───────────────────────────────────────────────────────
@@ -47,12 +51,12 @@ function parseTimeToSeconds(time: string): number {
 
 function getVodStatus(vod: Vod): StatusInfo {
   if (isAttended(vod.isAttendance)) {
-    return { label: t('courseStatus.vod.completed'), type: 'completed' };
+    return { label: t('courseStatus.vod.completed'), type: 'completed', tag: { key: 'attended' } };
   }
 
   const rangeEnd = vod.range?.split(' ~ ')[1];
   if (rangeEnd && new Date() > parseDate(rangeEnd)) {
-    return { label: t('courseStatus.vod.absent'), type: 'absent' };
+    return { label: t('courseStatus.vod.absent'), type: 'absent', tag: { key: 'absent' } };
   }
 
   // 수강중: watchedTime > 0 이고 아직 출석 미완료
@@ -70,6 +74,7 @@ function getVodStatus(vod: Vod): StatusInfo {
         label: `${t('courseStatus.vod.inProgress')}${suffix}`,
         type: isUrgent ? 'urgent' : 'inProgress',
         progress,
+        tag: { key: 'watching', percent: progress, due: endDate },
       };
     }
   }
@@ -81,15 +86,15 @@ function getVodStatus(vod: Vod): StatusInfo {
       ? `${t('courseStatus.vod.pending')} · ${remaining.message}`
       : t('courseStatus.vod.pending');
   const type = remaining?.status === 'urgent' ? 'urgent' : 'pending';
-  return { label, type };
+  return { label, type, tag: { key: 'unwatched', due: endDate } };
 }
 
 function getDueDateStatus(isSubmit: boolean, dueDate: string | null, labelKey: 'assign' | 'quiz'): StatusInfo {
   if (isSubmit) {
-    return { label: t(`courseStatus.${labelKey}.completed`), type: 'completed' };
+    return { label: t(`courseStatus.${labelKey}.completed`), type: 'completed', tag: { key: `${labelKey}Done` } };
   }
   if (dueDate && !isCurrentDateByDate(dueDate)) {
-    return { label: t(`courseStatus.${labelKey}.absent`), type: 'absent' };
+    return { label: t(`courseStatus.${labelKey}.absent`), type: 'absent', tag: { key: `${labelKey}Closed` } };
   }
   const remaining = dueDate ? calculateDueDate(dueDate) : null;
   const label =
@@ -97,12 +102,17 @@ function getDueDateStatus(isSubmit: boolean, dueDate: string | null, labelKey: '
       ? `${t(`courseStatus.${labelKey}.pending`)} · ${remaining.message}`
       : t(`courseStatus.${labelKey}.pending`);
   const type = remaining?.status === 'urgent' ? 'urgent' : 'pending';
-  return { label, type };
+  return { label, type, tag: { key: `${labelKey}Todo`, due: dueDate } };
 }
 
 // ── Badge creation ──────────────────────────────────────────────────
 
-function createBadge({ label, type, progress }: StatusInfo): HTMLElement {
+function createBadge({ label, type, progress, tag }: StatusInfo): HTMLElement {
+  if (isNewDesign()) {
+    const el = createNewTag(type, tag);
+    el.setAttribute(BADGE_ATTR, '');
+    return el;
+  }
   const { bg, text, border } = STATUS_COLORS[type];
   const badge = document.createElement('span');
   badge.setAttribute(BADGE_ATTR, '');
@@ -155,10 +165,15 @@ function injectBadgesForSelector<T>(
   });
 }
 
+// 디자인이 바뀌면 마지막으로 받은 데이터로 다시 그린다
+let repaint: (() => void) | null = null;
+onPageDesignChange(() => repaint?.());
+
 export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Quiz[], hiddenUrls: Set<string>) {
+  repaint = () => injectBadgesIntoDOM(vods, assigns, quizzes, hiddenUrls);
   document.querySelectorAll(`[${BADGE_ATTR}]`).forEach((el) => el.remove());
 
-  const hidden: StatusInfo = { label: t('courseStatus.hidden'), type: 'hidden' };
+  const hidden: StatusInfo = { label: t('courseStatus.hidden'), type: 'hidden', tag: { key: 'hidden' } };
 
   injectBadgesForSelector(
     'li.modtype_vod:not(.dimmed) .activityinstance',

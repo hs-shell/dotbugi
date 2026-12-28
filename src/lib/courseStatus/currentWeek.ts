@@ -1,4 +1,8 @@
 import i18n from '@/i18n';
+import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
+import { ensurePageStyle } from '@/lib/pageStyle';
+
+import { NEW_TAG_STYLE } from './newTag';
 
 const CURRENT_WEEK_ATTR = 'data-dotbugi-current-week';
 const SCROLL_BTN_ID = 'dotbugi-scroll-current-week';
@@ -73,6 +77,56 @@ function parseSectionDateRange(text: string, year: number): { start: Date; end: 
   return { start, end };
 }
 
+// ── Styles ──────────────────────────────────────────────────────────
+
+const MARKER_STYLE = `
+      display:inline-flex;align-items:center;padding:2px 8px;margin-left:8px;
+      border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;
+      background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;
+      white-space:nowrap;vertical-align:middle;
+    `;
+
+const BUTTON_STYLE = `
+      position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;
+      display:inline-flex;align-items:center;gap:6px;padding:10px 18px;
+      border-radius:24px;font-size:13px;font-weight:600;color:#fff;
+      background:#3b82f6;border:none;cursor:pointer;transition:all 0.3s;
+      box-shadow:0 4px 12px rgba(59,130,246,0.4);
+    `;
+
+const NEW_BUTTON_STYLE = `${NEW_TAG_STYLE}
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;
+  height:40px;padding:0 18px;font-size:13px;font-weight:700;
+  background:#26211c;color:#ffffff;border-color:#26211c;cursor:pointer;`;
+
+/** 현재 주차 표시 전부를 지금 디자인에 맞춘다 (요소는 그대로 두고 문구·스타일만) */
+function paint() {
+  const isNew = isNewDesign();
+  if (isNew) ensurePageStyle();
+
+  document.querySelectorAll<HTMLElement>(`[${CURRENT_WEEK_ATTR}]`).forEach((marker) => {
+    marker.textContent = t(isNew ? 'courseStatus.tag.thisWeek' : 'courseStatus.currentWeek');
+    marker.style.cssText = isNew
+      ? `${NEW_TAG_STYLE}margin-left:8px;background:#26211c;color:#ffffff;border-color:#26211c;`
+      : MARKER_STYLE;
+
+    const content = marker.closest('li[id^="section-"]')?.querySelector<HTMLElement>('.content');
+    if (!content) return;
+    content.style.borderLeft = isNew ? '' : '4px solid #3b82f6';
+    content.style.paddingLeft = '12px';
+    content.style.borderRadius = isNew ? '' : '4px';
+    content.style.boxShadow = isNew ? 'inset 4px 0 0 #26211c' : '';
+  });
+
+  const btn = document.getElementById(SCROLL_BTN_ID);
+  if (!btn) return;
+  btn.textContent = t(isNew ? 'courseStatus.tag.goToThisWeek' : 'courseStatus.goToCurrentWeek');
+  btn.style.cssText = isNew ? NEW_BUTTON_STYLE : BUTTON_STYLE;
+  btn.toggleAttribute('data-dotbugi-focus', isNew);
+}
+
+onPageDesignChange(paint);
+
 // ── Highlight & scroll button ───────────────────────────────────────
 
 export function highlightCurrentWeek() {
@@ -99,20 +153,8 @@ export function highlightCurrentWeek() {
     const content = section.querySelector('.content') as HTMLElement | null;
     if (!content) continue;
 
-    content.style.borderLeft = '4px solid #3b82f6';
-    content.style.paddingLeft = '12px';
-    content.style.borderRadius = '4px';
-
     const marker = document.createElement('span');
     marker.setAttribute(CURRENT_WEEK_ATTR, '');
-    marker.textContent = t('courseStatus.currentWeek');
-    marker.style.cssText = `
-      display:inline-flex;align-items:center;padding:2px 8px;margin-left:8px;
-      border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;
-      background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;
-      white-space:nowrap;vertical-align:middle;
-    `;
-
     section.querySelector('.sectionname span')?.appendChild(marker);
   }
 
@@ -120,19 +162,13 @@ export function highlightCurrentWeek() {
     const target = currentWeekTarget;
     const btn = document.createElement('button');
     btn.id = SCROLL_BTN_ID;
-    btn.textContent = t('courseStatus.goToCurrentWeek');
-    btn.style.cssText = `
-      position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;
-      display:inline-flex;align-items:center;gap:6px;padding:10px 18px;
-      border-radius:24px;font-size:13px;font-weight:600;color:#fff;
-      background:#3b82f6;border:none;cursor:pointer;transition:all 0.3s;
-      box-shadow:0 4px 12px rgba(59,130,246,0.4);
-    `;
     btn.addEventListener('mouseenter', () => {
+      if (isNewDesign()) return;
       btn.style.background = '#2563eb';
       btn.style.boxShadow = '0 6px 16px rgba(59,130,246,0.5)';
     });
     btn.addEventListener('mouseleave', () => {
+      if (isNewDesign()) return;
       btn.style.background = '#3b82f6';
       btn.style.boxShadow = '0 4px 12px rgba(59,130,246,0.4)';
     });
@@ -141,4 +177,5 @@ export function highlightCurrentWeek() {
     });
     document.body.appendChild(btn);
   }
+  paint();
 }

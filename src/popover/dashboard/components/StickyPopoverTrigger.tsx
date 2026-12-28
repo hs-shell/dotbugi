@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
-const StickyPopoverTrigger: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+/** offset: 화면 오른쪽·아래에서 띄우는 거리(px) */
+const StickyPopoverTrigger: React.FC<{ children: React.ReactNode; offset: number }> = ({ children, offset }) => {
   const [triggerStyle, setTriggerStyle] = useState<React.CSSProperties>({
     position: 'fixed',
-    bottom: '20px',
-    right: '20px',
+    bottom: `${offset}px`,
+    right: `${offset}px`,
     zIndex: 1000,
     transition: 'bottom 0.2s ease-out',
   });
@@ -13,7 +14,7 @@ const StickyPopoverTrigger: React.FC<{ children: React.ReactNode }> = ({ childre
     const placeholder = document.getElementById('footer-placeholder');
     if (!placeholder) return;
 
-    const fixedBottom = 20;
+    const fixedBottom = offset;
     const transitionRange = 20;
 
     const handleScroll = () => {
@@ -24,7 +25,7 @@ const StickyPopoverTrigger: React.FC<{ children: React.ReactNode }> = ({ childre
         setTriggerStyle({
           position: 'fixed',
           bottom: `${fixedBottom}px`,
-          right: '20px',
+          right: `${offset}px`,
           zIndex: 1000,
           transition: 'bottom 0.2s ease-out',
         });
@@ -35,7 +36,7 @@ const StickyPopoverTrigger: React.FC<{ children: React.ReactNode }> = ({ childre
           setTriggerStyle({
             position: 'fixed',
             bottom: `${newBottom}px`,
-            right: '20px',
+            right: `${offset}px`,
             zIndex: 1000,
             transition: 'bottom 0.2s ease-out',
           });
@@ -53,7 +54,7 @@ const StickyPopoverTrigger: React.FC<{ children: React.ReactNode }> = ({ childre
     window.addEventListener('scroll', handleScroll);
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [offset]);
 
   return <div style={triggerStyle}>{children}</div>;
 };

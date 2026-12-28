@@ -154,6 +154,56 @@
       "loading": "정보 불러오는 중...",
       "success": "정보 불러오기 완료",
       "error": "정보를 불러오지 못했습니다"
+    },
+    "tag": {
+      "attended": "출석",
+      "absent": "결석",
+      "unwatched": "미시청",
+      "watching": "시청 중 {{percent}}%",
+      "assignDone": "제출 완료",
+      "assignTodo": "미제출",
+      "assignClosed": "미제출 · 마감",
+      "quizDone": "응시 완료",
+      "quizTodo": "미응시",
+      "quizClosed": "미응시 · 마감",
+      "hidden": "숨김",
+      "thisWeek": "이번 주",
+      "goToThisWeek": "이번 주로 이동",
+      "daysLeft": "{{days}}일 남음",
+      "hoursLeft": "{{hours}}시간 남음",
+      "minutesLeft": "{{minutes}}분 남음"
+    },
+    "banner": {
+      "loading": "강의 정보 불러오는 중",
+      "title": "강의 정보 불러오기",
+      "done": "완료",
+      "failed": "실패",
+      "retry": "다시 시도"
     }
+  },
+  "notice": {
+    "tag": {
+      "done": "완료",
+      "failed": "실패",
+      "expired": "만료"
+    },
+    "retry": "다시 시도",
+    "refreshing": "새로고침 중",
+    "refresh": "새로고침",
+    "courseAdding": "{{name}} 추가 중",
+    "courseAdd": "{{name}} 추가",
+    "courseRemove": "{{name}} 제거",
+    "syncing": "캘린더에 추가하는 중",
+    "eventsAdded": "일정 {{count}}개 추가",
+    "noNewEvents": "새로 추가할 일정이 없습니다",
+    "eventsPartial": "일정 {{total}}개 중 {{failed}}개",
+    "eventsFailed": "일정 {{failed}}개 추가",
+    "calendarLogin": "캘린더 로그인",
+    "downloading": "강의 다운로드 중",
+    "download": "강의 다운로드",
+    "downloadCancelled": "다운로드를 취소했습니다",
+    "downloadBusy": "다른 강의를 다운로드 중입니다",
+    "encrypted": "암호화된 영상",
+    "unsupported": "지원하지 않는 브라우저"
   }
 }

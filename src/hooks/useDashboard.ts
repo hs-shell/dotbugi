@@ -15,6 +15,7 @@ export function useDashboard() {
   const courseData = useTrackedCourseData(notifications);
   const { vods, assigns, quizzes, isPending, isError, remainingTime, refreshCourseData, autoRefresh, setAutoRefresh } =
     courseData;
+  const { refreshTime } = courseData;
 
   const { hiddenUrls, hideTask, hideTasks, unhideTask, isHidden } = useHiddenTasks();
 
@@ -63,6 +64,7 @@ export function useDashboard() {
     isPending,
     isError,
     remainingTime,
+    refreshTime,
     handleRefresh,
     autoRefresh,
     setAutoRefresh,

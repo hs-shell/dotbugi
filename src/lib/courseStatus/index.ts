@@ -37,16 +37,20 @@ function parseCourseInfoFromDOM(courseId: string): CourseBase {
 
 type FetchState = 'loading' | 'success' | 'error' | 'aborted';
 
-/** 자동 새로고침이 켜져 있을 때의 진행 표시 — 잠깐 떴다 사라지는 상태 바 */
-const reportToStatusBar = (state: FetchState) => (state === 'aborted' ? hideStatusBar() : showStatusBar(state));
-
 async function fetchAndInject(
   courseId: string,
   course: CourseBase,
   isTracked: boolean,
   isCommunity: boolean,
-  report: (state: FetchState) => void = reportToStatusBar
+  report?: (state: FetchState) => void
 ) {
+  // 자동 새로고침이 켜져 있을 때의 진행 표시 — 잠깐 떴다 사라지는 상태 바
+  report ??= (state) => {
+    if (state === 'aborted') return hideStatusBar();
+    if (state !== 'error') return showStatusBar(state);
+    // 새 디자인의 실패 배너에 있는 다시 시도
+    showStatusBar(state, () => fetchAndInject(courseId, course, isTracked, isCommunity));
+  };
   report('loading');
   const { signal, dispose } = abortOnLeave();
 

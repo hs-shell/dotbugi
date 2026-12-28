@@ -15,6 +15,8 @@ export interface Notification {
     labelKey: string;
     onClick: () => void;
   };
+  /** 새 디자인에만 보이는 다시 시도 */
+  retry?: () => void;
 }
 
 interface NotificationBubbleProps {

@@ -58,7 +58,12 @@ const summary = () =>
 beforeEach(() => {
   vi.stubGlobal('chrome', {
     storage: {
-      local: { get: vi.fn(), set: vi.fn(), remove: vi.fn() },
+      local: {
+        // 알림은 설정을 읽은 뒤에 그린다
+        get: vi.fn((_keys: unknown, cb: (result: unknown) => void) => cb({ design: 'classic' })),
+        set: vi.fn(),
+        remove: vi.fn(),
+      },
       onChanged: { addListener: vi.fn(), removeListener: vi.fn() },
     },
   });

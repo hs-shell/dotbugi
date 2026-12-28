@@ -249,3 +249,102 @@
 [data-radix-popper-content-wrapper]:has(> [data-player-popover][data-state='closed']) {
   pointer-events: none;
 }
+
+/* LMS 화면의 돋부기 버튼·메뉴 버튼 체크무늬. --plaid-fill 은 재생 진행을 덧칠한다 */
+.dotbugi-plaid-button,
+.dotbugi-plaid-row {
+  background-color: #8a7558;
+  background-image:
+    var(--plaid-fill, linear-gradient(transparent, transparent)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(38, 33, 28, 0.55) 0 var(--plaid-line),
+      transparent var(--plaid-line) var(--plaid-step)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(38, 33, 28, 0.55) 0 var(--plaid-line),
+      transparent var(--plaid-line) var(--plaid-step)
+    );
+}
+.dotbugi-plaid-button {
+  --plaid-line: 4px;
+  --plaid-step: 20px;
+}
+.dotbugi-plaid-row {
+  --plaid-line: 4.8px;
+  --plaid-step: 24px;
+}
+
+/* 돋부기 버튼이 X 로 바뀌는 전환 */
+@keyframes dotbugi-face-out {
+  to {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes dotbugi-face-in {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes dotbugi-shut-in {
+  from {
+    transform: scale(0.3) rotate(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes dotbugi-shut-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.3) rotate(-90deg);
+    opacity: 0;
+  }
+}
+.dotbugi-face-out {
+  animation: dotbugi-face-out 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dotbugi-face-in {
+  animation: dotbugi-face-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dotbugi-shut-in {
+  animation: dotbugi-shut-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dotbugi-shut-out {
+  animation: dotbugi-shut-out 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* 알림의 진행 막대 */
+@keyframes dotbugi-run {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 100%;
+  }
+}
+.dotbugi-run {
+  left: 0;
+  width: 30%;
+  animation: dotbugi-run 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dotbugi-face-out,
+  .dotbugi-face-in,
+  .dotbugi-shut-in,
+  .dotbugi-shut-out {
+    animation-duration: 0.01s;
+  }
+  .dotbugi-run {
+    animation: none;
+    width: 100%;
+  }
+}
