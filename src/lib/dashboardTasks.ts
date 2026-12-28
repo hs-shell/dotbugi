@@ -1,5 +1,5 @@
 import { isAttended } from '@/lib/attendance';
-import { extractEndDate } from '@/lib/dateUtils';
+import { extractEndDate } from '@/lib/dateRange';
 import { makeItemKey, makeVodGroupKey } from '@/lib/generateKey';
 import type { Assign, Quiz, Vod } from '@/types';
 

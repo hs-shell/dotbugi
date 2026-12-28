@@ -1,5 +1,6 @@
 import { markDesignChoicePending } from '@/lib/designChoice';
 import { registerConnectListener } from '@/lib/mcpConnect/registerConnectListener';
+import { registerToolbarCount } from '@/lib/registerToolbarCount';
 import { registerSidePanel } from '@/lib/sidePanel/registerSidePanel';
 import { clearWebAuthToken, getWebAuthToken, isGoogleChrome } from '@/lib/webAuthFlow';
 
@@ -59,3 +60,4 @@ chrome.action.onClicked.addListener(() => {
 
 registerConnectListener();
 registerSidePanel();
+registerToolbarCount();

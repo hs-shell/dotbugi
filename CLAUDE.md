@@ -103,10 +103,11 @@ To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome:
 
 ## Architecture
 
-**Two entry points:**
+**Three entry points:**
 
 1. **Content Script** (`src/popover/index.tsx`) — Injects the dashboard, video player, course toggles, and course-status badges (`injectCourseStatus`) into the LMS pages using Shadow DOM for style isolation.
-2. **Background Service Worker** (`src/background.ts`) — Brokers Google OAuth tokens via `chrome.identity` (message passing) and opens the docs site on install / toolbar-icon click.
+2. **Background Service Worker** (`src/background.ts`) — Brokers Google OAuth tokens via `chrome.identity` (message passing) and opens the docs site on install / toolbar-icon click, opens the side panel, and shows the remaining count on the toolbar icon (`src/lib/registerToolbarCount.ts`).
+3. **Side Panel** (`src/sidepanel/main.tsx`) — The new dashboard in Chrome's side panel, for users who choose it in the settings (`dashboardPlace`). It shares data with the LMS pages through `chrome.storage.local`.
 
 **Data flow:** The extension scrapes raw HTML from LMS pages using DOMParser (not an API), via the shared package [`@dotbugi/lms-parser`](https://github.com/hs-shell/dotbugi-lms-parser) (parsers, LMS keywords, links — shared with dotbugi-mcp). `src/lib/fetchCourseData.ts` injects the browser `fetchHtml` (`src/lib/fetchHtml.ts`: `fetch(credentials: 'include')` + DOMParser, with retry) and the logger into the package's `scrapeCourseData`. Parser fixes go to the package repo. Results are stored in `chrome.storage.local`; refresh uses a 1-hour TTL (`src/lib/cache.ts`, last-request time kept in page `localStorage`). The main data hook is `src/hooks/useCourseData.tsx`.
 
@@ -141,4 +142,4 @@ Workflows live in `.github/workflows/`:
 
 ## Extension Manifest
 
-Defined in `manifest.config.ts` (not `manifest.json`). Permissions: storage, identity. OAuth2 configured for Google Calendar API integration. Beta builds (`RELEASE_CHANNEL=beta`) use the `extNameBeta` name, `icon-beta-*` icons and `BETA_CLIENT_ID`, and publish to a separate Web Store item. `build:local` (`--mode localtest`) adds the store public `key` (same extension ID as the store item, for local OAuth testing) with the `(Dev)` name and `icon-dev-*` icons; release/PR builds fail if `key` is present.
+Defined in `manifest.config.ts` (not `manifest.json`). Permissions: storage, identity, sidePanel, alarms. OAuth2 configured for Google Calendar API integration. Beta builds (`RELEASE_CHANNEL=beta`) use the `extNameBeta` name, `icon-beta-*` icons and `BETA_CLIENT_ID`, and publish to a separate Web Store item. `build:local` (`--mode localtest`) adds the store public `key` (same extension ID as the store item, for local OAuth testing) with the `(Dev)` name and `icon-dev-*` icons; release/PR builds fail if `key` is present.

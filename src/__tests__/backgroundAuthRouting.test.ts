@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // background 의 OAuth 메시지가 브라우저에 따라 올바른 경로로 가는지 (#196). 기존 Chrome 로그인이 바뀌면 안 된다
 vi.mock('@/lib/mcpConnect/registerConnectListener', () => ({ registerConnectListener: () => {} }));
+vi.mock('@/lib/registerToolbarCount', () => ({ registerToolbarCount: () => {} }));
 
 type Listener = (message: unknown, sender: unknown, sendResponse: (r: unknown) => void) => boolean | undefined;
 let onMessage: Listener;

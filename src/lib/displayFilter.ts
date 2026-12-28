@@ -1,4 +1,4 @@
-import { isCurrentDateByDate, isCurrentDateInRange } from '@/lib/utils';
+import { isCurrentDateByDate, isCurrentDateInRange } from '@/lib/dateRange';
 import type { Vod } from '@/types';
 
 const skipDateFilter = !!import.meta.env.VITE_MOCK_SKIP_DATE_FILTER;
