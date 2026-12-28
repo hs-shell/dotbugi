@@ -1,5 +1,6 @@
 import { CourseBase } from '@/types';
-import { saveDataToStorage, loadDataFromStorage } from '@/lib/storage';
+import { saveDataToStorage } from '@/lib/storage';
+import { syncTrackedCourses } from '@/lib/syncTrackedCourses';
 import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 
@@ -43,42 +44,12 @@ export const useGetCourses = (
       setAllCourses(courses);
       saveDataToStorage('courses', JSON.stringify(courses));
 
-      loadDataFromStorage<string[]>('trackedCourseIds', (savedIds) => {
-        loadDataFromStorage<string[]>('knownCourseIds', (knownIds) => {
-          const knownSet = new Set(knownIds ?? []);
-
-          if (savedIds) {
-            const currentCourseIds = new Set(courses.map((c) => c.courseId));
-            // 현재 강의 목록에 없는 과목은 추적에서 제거
-            const filtered = savedIds.filter((id) => currentCourseIds.has(id));
-            // 새로 추가된 과목 자동 추가
-            const newTrackableIds = courses
-              .filter((c) => !knownSet.has(c.courseId) && !c.isCommunity)
-              .map((c) => c.courseId);
-            const mergedIds = [...filtered, ...newTrackableIds];
-            setTrackedCourseIdsState(mergedIds);
-            onInitialized?.(
-              courses.filter((c) => mergedIds.includes(c.courseId)),
-              courses
-            );
-            if (filtered.length !== savedIds.length || newTrackableIds.length > 0) {
-              saveDataToStorage('trackedCourseIds', mergedIds);
-            }
-          } else {
-            // 최초 사용: 비교과(커뮤니티)와 이전 학기 과목 제외하고 전부 트래킹
-            const defaultIds = courses.filter((c) => !c.isCommunity).map((c) => c.courseId);
-            setTrackedCourseIdsState(defaultIds);
-            onInitialized?.(
-              courses.filter((c) => defaultIds.includes(c.courseId)),
-              courses
-            );
-            saveDataToStorage('trackedCourseIds', defaultIds);
-          }
-
-          // 현재 과목 목록을 knownCourseIds로 저장
-          const updatedKnown = [...new Set([...knownSet, ...courses.map((c) => c.courseId)])];
-          saveDataToStorage('knownCourseIds', updatedKnown);
-        });
+      syncTrackedCourses(courses, (trackedIds) => {
+        setTrackedCourseIdsState(trackedIds);
+        onInitialized?.(
+          courses.filter((c) => trackedIds.includes(c.courseId)),
+          courses
+        );
       });
     };
 
