@@ -24,6 +24,12 @@
     "todo": "未完了",
     "done": "完了"
   },
+  "undated": {
+    "count": "期限なしの講義{{count}}件",
+    "show": "表示",
+    "hide": "非表示",
+    "group": "表示"
+  },
   "tabs": {
     "label": "種類",
     "all": "すべて",

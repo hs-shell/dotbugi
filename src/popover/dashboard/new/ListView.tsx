@@ -12,6 +12,7 @@ import KindTabs from './KindTabs';
 import LoadStatus from './LoadStatus';
 import TaskRow, { type TaskRowActions } from './TaskRow';
 import { groupHeading } from './taskText';
+import UndatedLine from './UndatedLine';
 
 interface ListViewProps {
   tasks: Task[];
@@ -23,10 +24,12 @@ interface ListViewProps {
   isPending: boolean;
   isError: boolean;
   row: TaskRowActions;
+  /** 기한 없는 강의 줄 (설정과 상관없이 센다) */
+  undated: { tasks: Task[]; show: boolean; toggle: () => void };
 }
 
 export default function ListView(props: ListViewProps) {
-  const { tasks, now, filter, query, kind, onKindChange, isPending, isError, row } = props;
+  const { tasks, now, filter, query, kind, onKindChange, isPending, isError, row, undated } = props;
   const { t, i18n } = useTranslation('dashboard');
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -41,6 +44,11 @@ export default function ListView(props: ListViewProps) {
   const noMatch = !allDone && groups.length === 0 && !(doneOnly && done.length > 0);
   const ready = !isPending && !isError;
   const hasSheet = ready && !doneOnly && done.length > 0;
+  // 미완료만 센다. '완료'나 '기한 있음'만 고르면 남는 것이 없어 줄이 사라진다
+  const undatedCount =
+    kind === 'all' || kind === 'vod'
+      ? searchTasks(filterTasks(undated.tasks, filter), query).filter((task) => !task.done).length
+      : 0;
 
   return (
     <>
@@ -72,6 +80,7 @@ export default function ListView(props: ListViewProps) {
               ))}
             </div>
           )}
+          {undatedCount > 0 && <UndatedLine count={undatedCount} show={undated.show} onToggle={undated.toggle} />}
         </main>
       )}
       {hasSheet && !sheetOpen && <DoneToggle count={done.length} open={false} onClick={() => setSheetOpen(true)} />}

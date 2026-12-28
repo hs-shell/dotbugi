@@ -173,13 +173,17 @@ export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Qui
   repaint = () => injectBadgesIntoDOM(vods, assigns, quizzes, hiddenUrls);
   document.querySelectorAll(`[${BADGE_ATTR}]`).forEach((el) => el.remove());
 
+  // 기한 없는 강의에는 설정과 상관없이 아무 표시도 붙이지 않는다 (숨김 표시 포함)
+  const undatedUrls = new Set(vods.filter((v) => v.range === null).map((v) => v.url));
+  const badgeHidden = new Set([...hiddenUrls].filter((url) => !undatedUrls.has(url)));
+
   const hidden: StatusInfo = { label: t('courseStatus.hidden'), type: 'hidden', tag: { key: 'hidden' } };
 
   injectBadgesForSelector(
     'li.modtype_vod:not(.dimmed) .activityinstance',
-    new Map(vods.map((v) => [v.url, v])),
+    new Map(vods.filter((v) => v.range !== null).map((v) => [v.url, v])),
     getVodStatus,
-    hiddenUrls,
+    badgeHidden,
     hidden
   );
 
@@ -187,7 +191,7 @@ export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Qui
     'li.modtype_assign:not(.dimmed) .activityinstance',
     new Map(assigns.map((a) => [a.url, a])),
     (a) => getDueDateStatus(a.isSubmit, a.dueDate, 'assign'),
-    hiddenUrls,
+    badgeHidden,
     hidden
   );
 
@@ -195,7 +199,7 @@ export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Qui
     'li.modtype_quiz:not(.dimmed) .activityinstance',
     new Map(quizzes.map((q) => [q.url, q])),
     (q) => getDueDateStatus(q.isSubmit, q.dueDate, 'quiz'),
-    hiddenUrls,
+    badgeHidden,
     hidden
   );
 

@@ -45,7 +45,7 @@ function renderActivities() {
       ''
     )}<li class="modtype_assign"><div class="activityinstance"><a href="${LMS}/assign/view.php?id=3"><span class="instancename">a</span></a></div></li></ul>`;
   const vod = (id: number, over: Partial<Vod>) =>
-    ({ url: `${LMS}/vod/view.php?id=${id}`, isAttendance: 'X', range: null, ...over }) as Vod;
+    ({ url: `${LMS}/vod/view.php?id=${id}`, isAttendance: 'X', range: '', ...over }) as Vod;
   injectBadgesIntoDOM(
     [vod(1, { watchedTime: '04:00', requiredTime: '10:00' }), vod(2, { isAttendance: 'O' })],
     [{ url: `${LMS}/assign/view.php?id=3`, isSubmit: false, dueDate: after(2 * 60 * 60 * 1000 + 60_000) } as Assign],
