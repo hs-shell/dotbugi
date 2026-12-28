@@ -140,10 +140,7 @@ export async function runVodDownload(
  * 폴더를 한 번 고르게 한 뒤 VOD 를 차례로 받는다. 반드시 클릭 핸들러 안에서 불러야 한다(사용자 제스처).
  * 하나가 실패해도 나머지는 계속 받고, 취소하면 전부 멈춘다.
  */
-export async function runVodDownloads(
-  files: { vodUrl: string; fileName: string }[],
-  onStart: () => void
-): Promise<VodBatchResult> {
+export async function runVodDownloads(files: { vodUrl: string; fileName: string }[]): Promise<VodBatchResult> {
   if (active) return 'busy';
   if (!window.showDirectoryPicker) return 'unsupported';
 
@@ -158,7 +155,6 @@ export async function runVodDownloads(
   return holdActive(async (signal) => {
     let done = 0;
     let failed = 0;
-    onStart();
     for (const [index, { vodUrl, fileName }] of files.entries()) {
       if (signal.aborted) return 'cancelled';
       const report = (ratio: number) =>

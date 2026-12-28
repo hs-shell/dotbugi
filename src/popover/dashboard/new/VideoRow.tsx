@@ -6,7 +6,6 @@ import type { TaskTone } from '@/lib/dueStatus';
 import type { Vod } from '@/types';
 
 import LmsLink from './LmsLink';
-import ProgressTag from './ProgressTag';
 import { TONE_BOX } from './statusStyle';
 import TaskMenu from './TaskMenu';
 
@@ -38,19 +37,13 @@ export default function VideoRow({ vod, groupTone, download, onHide }: VideoRowP
           <span className="min-w-0 [overflow-wrap:anywhere]">{vod.title}</span>
           <span className="flex shrink-0 items-center gap-[8px] text-[12px] text-[#625a52]">
             <span>{vod.length}</span>
-            {!downloading && (
-              <span
-                className={`flex h-[21px] min-w-[50px] items-center justify-center border px-[5px] pt-[1px] font-medium leading-none ${TONE_BOX[tone]}`}
-              >
-                {t(attended ? 'row.attended' : 'row.unwatched')}
-              </span>
-            )}
+            <span
+              className={`flex h-[21px] min-w-[50px] items-center justify-center border px-[5px] pt-[1px] font-medium leading-none ${TONE_BOX[tone]}`}
+            >
+              {t(attended ? 'row.attended' : 'row.unwatched')}
+            </span>
           </span>
         </LmsLink>
-        {/* 눌러도 영상이 열리지 않도록 링크 밖에 둔다 */}
-        {downloading && (
-          <ProgressTag percent={download.percent} label={`${download.percent}%`} onCancel={download.cancel} />
-        )}
       </div>
     </TaskMenu>
   );

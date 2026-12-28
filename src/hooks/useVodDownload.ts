@@ -31,28 +31,31 @@ export interface VodDownloadState {
 const toFileName = (vod: Vod) => toVodFileName([vod.courseTitle, vod.subject, vod.title]);
 
 /** VOD 다운로드 진행 상태 — 대시보드 탭을 옮겨도 이어지도록 항상 마운트된 Dashboard 에서 쓴다 */
-export function useVodDownload(notify: (n: Omit<Notification, 'id'>) => void): VodDownloadState {
+export function useVodDownload(
+  notify: (n: Omit<Notification, 'id'>) => void,
+  /** 새 디자인은 대시보드의 막대가 알려 주므로 시작 알림을 띄우지 않는다 */
+  announceStart: boolean
+): VodDownloadState {
   const active = useSyncExternalStore(subscribeVodDownload, getActiveVodDownload);
   const savedCmids = useSyncExternalStore(subscribeVodDownload, getSavedCmids);
 
   const start = useCallback(
     async (vod: Vod) => {
       const result = await runVodDownload(vod.url, toFileName(vod), (ratio) => {
-        if (ratio === 0) notify({ type: 'loading', messageKey: 'vodDownload.started', autoDismiss: true });
+        if (ratio === 0 && announceStart)
+          notify({ type: 'loading', messageKey: 'vodDownload.started', autoDismiss: true });
       });
       if (result === 'dismissed') return;
       const type = result === 'done' ? 'success' : result === 'cancelled' || result === 'busy' ? 'warning' : 'error';
       notify({ type, messageKey: `vodDownload.${result}`, autoDismiss: true });
     },
-    [notify]
+    [notify, announceStart]
   );
 
   const startAll = useCallback(
     async (vods: Vod[]) => {
       const files = vods.map((vod) => ({ vodUrl: vod.url, fileName: toFileName(vod) }));
-      const result = await runVodDownloads(files, () =>
-        notify({ type: 'loading', messageKey: 'vodDownload.started', autoDismiss: true })
-      );
+      const result = await runVodDownloads(files);
       if (result === 'dismissed') return;
       if (typeof result === 'string') {
         const type = result === 'unsupported' ? 'error' : 'warning';

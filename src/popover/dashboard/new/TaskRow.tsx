@@ -5,7 +5,6 @@ import type { Task } from '@/lib/dashboardTasks';
 import { isExpired, taskTone } from '@/lib/dueStatus';
 
 import LmsLink from './LmsLink';
-import ProgressTag from './ProgressTag';
 import { TONE_BOX, TONE_TEXT } from './statusStyle';
 import TaskMenu from './TaskMenu';
 import { noteLabel, timeLabel } from './taskText';
@@ -44,19 +43,14 @@ export default function TaskRow(props: TaskRowProps) {
   const showNote = week || tone !== 'left' || isExpired(task, now);
   const kind = t(`kind.${task.kind}`);
   const downloading = task.kind === 'vod' && task.videos.some((vod) => vod.url === download.activeUrl);
-  const { batch, percent } = download;
 
   const content = (
     <>
       <span className="pt-[1px] text-[14px]">{timeLabel(task, now, t)}</span>
       <span className="text-[15px] font-semibold leading-[1.35] [overflow-wrap:anywhere]">{task.title}</span>
-      {downloading ? (
-        <ProgressTag percent={percent} label={batch ? `${batch.index}/${batch.total} · ${percent}%` : `${percent}%`} />
-      ) : (
-        <span className={`pt-[3px] text-[12px] font-semibold ${TONE_TEXT[tone]}`}>
-          {showNote ? noteLabel(task, now, t) : ''}
-        </span>
-      )}
+      <span className={`pt-[3px] text-[12px] font-semibold ${TONE_TEXT[tone]}`}>
+        {showNote ? noteLabel(task, now, t) : ''}
+      </span>
       {/* 종류 이름이 긴 언어에서도 과목명이 한 줄에 들어가도록 남은 시간 칸 아래까지 쓴다 */}
       <span
         className={`col-span-2 col-start-2 flex min-w-0 items-center text-[12px] text-[#625a52] ${week ? 'mt-[1px]' : 'mt-[3px]'}`}

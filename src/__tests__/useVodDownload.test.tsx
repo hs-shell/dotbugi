@@ -37,20 +37,23 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-async function startWith(result: VodDownloadResult, notify = vi.fn()) {
+type Notify = Parameters<typeof useVodDownload>[0];
+
+async function startWith(result: VodDownloadResult, announceStart = true) {
+  const notify = vi.fn();
   vi.mocked(runVodDownload).mockImplementation(async (_url, _name, onProgress) => {
     onProgress?.(0);
     onProgress?.(0.5);
     return result;
   });
-  const hook = await renderHook(useVodDownload, notify);
+  const hook = await renderHook((n: Notify) => useVodDownload(n, announceStart), notify);
   await act(async () => hook.result.current.start(VOD));
   return { notify, hook };
 }
 
 describe('useVodDownload', () => {
   it('진행 중인 다운로드 상태를 그대로 보여 준다', async () => {
-    const { result } = await renderHook(useVodDownload, vi.fn());
+    const { result } = await renderHook((n: Notify) => useVodDownload(n, true), vi.fn());
     expect(result.current.activeUrl).toBe(VOD.url);
     expect(result.current.percent).toBe(42);
     expect(result.current.isSaved(VOD)).toBe(true);
@@ -76,6 +79,11 @@ describe('useVodDownload', () => {
     expect(notify).toHaveBeenLastCalledWith({ type, messageKey: `vodDownload.${outcome}`, autoDismiss: true });
   });
 
+  it('announces only the result when the dashboard shows the progress itself', async () => {
+    const { notify } = await startWith('done', false);
+    expect(notify.mock.calls.map(([n]) => n.messageKey)).toEqual(['vodDownload.done']);
+  });
+
   it('저장 대화상자를 닫으면(dismissed) 결과를 알리지 않는다', async () => {
     const { notify } = await startWith('dismissed');
     expect(notify.mock.calls.map(([n]) => n.messageKey)).toEqual(['vodDownload.started']);
@@ -83,12 +91,9 @@ describe('useVodDownload', () => {
 });
 
 async function startAllWith(result: VodBatchResult) {
-  vi.mocked(runVodDownloads).mockImplementation(async (_files, onStart) => {
-    if (typeof result !== 'string') onStart();
-    return result;
-  });
+  vi.mocked(runVodDownloads).mockResolvedValue(result);
   const notify = vi.fn();
-  const hook = await renderHook(useVodDownload, notify);
+  const hook = await renderHook((n: Notify) => useVodDownload(n, false), notify);
   await act(async () => hook.result.current.startAll([VOD, { ...VOD, title: '강의 2' }]));
   return notify;
 }
@@ -102,7 +107,6 @@ describe('useVodDownload startAll', () => {
       '자료구조-1주차-강의 2.mp4',
     ]);
     expect(notify.mock.calls.map(([n]) => [n.type, n.messageKey, n.messageParams])).toEqual([
-      ['loading', 'vodDownload.started', undefined],
       ['success', 'vodDownload.allDone', { count: 2 }],
     ]);
   });

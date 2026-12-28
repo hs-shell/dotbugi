@@ -90,6 +90,10 @@
     "restLater": "7일 이후 {{count}}",
     "restUndated": "기한 없음 {{count}}"
   },
+  "download": {
+    "running": "다운로드 중",
+    "cancel": "취소"
+  },
   "hide": {
     "hidden": "숨겼습니다",
     "undo": "되돌리기"

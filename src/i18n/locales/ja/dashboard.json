@@ -90,6 +90,10 @@
     "restLater": "7日以降{{count}}",
     "restUndated": "期限なし{{count}}"
   },
+  "download": {
+    "running": "ダウンロード中",
+    "cancel": "キャンセル"
+  },
   "hide": {
     "hidden": "非表示にしました",
     "undo": "元に戻す"

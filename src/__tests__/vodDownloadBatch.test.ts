@@ -55,9 +55,8 @@ describe('runVodDownloads', () => {
     const finishers: (() => void)[] = [];
     vi.mocked(downloadVod).mockImplementation(() => new Promise<void>((resolve) => finishers.push(resolve)));
     const addSpy = vi.spyOn(window, 'addEventListener');
-    const onStart = vi.fn();
 
-    const running = runVodDownloads(files('a.mp4', 'b.mp4'), onStart);
+    const running = runVodDownloads(files('a.mp4', 'b.mp4'));
     await vi.waitFor(() => expect(finishers).toHaveLength(1));
     expect(getActiveVodDownload()).toEqual({ vodUrl: url(100), percent: 0, batch: { index: 1, total: 2 } });
     finishers[0]();
@@ -68,7 +67,6 @@ describe('runVodDownloads', () => {
     await expect(running).resolves.toEqual({ done: 2, failed: 0 });
     expect(window.showDirectoryPicker).toHaveBeenCalledOnce();
     expect(window.showDirectoryPicker).toHaveBeenCalledWith({ mode: 'readwrite', startIn: 'downloads' });
-    expect(onStart).toHaveBeenCalledOnce();
     expect(addSpy.mock.calls.filter(([type]) => type === 'beforeunload')).toHaveLength(1);
     expect(getSavedCmids().has('100') && getSavedCmids().has('101')).toBe(true);
     expect(getActiveVodDownload()).toBeNull();
@@ -77,7 +75,7 @@ describe('runVodDownloads', () => {
   it('never opens an existing file for writing and uses a suffixed name instead', async () => {
     const { getFileHandle } = pickFolder(fakeFolder({ 'a.mp4': 'file', 'a (1).mp4': 'directory' }));
 
-    await runVodDownloads(files('a.mp4'), () => {});
+    await runVodDownloads(files('a.mp4'));
 
     expect(savedNames()).toEqual(['a (2).mp4']);
     expect(getFileHandle.mock.calls.filter(([, options]) => options?.create)).toEqual([
@@ -88,7 +86,7 @@ describe('runVodDownloads', () => {
   it('keeps two files with the same name apart', async () => {
     pickFolder();
 
-    await runVodDownloads(files('a.mp4', 'a.mp4'), () => {});
+    await runVodDownloads(files('a.mp4', 'a.mp4'));
 
     expect(savedNames()).toEqual(['a.mp4', 'a (1).mp4']);
   });
@@ -98,7 +96,7 @@ describe('runVodDownloads', () => {
     folder.getFileHandle.mockRejectedValueOnce(new DOMException('', 'NotAllowedError'));
     vi.mocked(downloadVod).mockRejectedValueOnce(new Error('network'));
 
-    await expect(runVodDownloads(files('a.mp4', 'b.mp4', 'c.mp4'), () => {})).resolves.toEqual({
+    await expect(runVodDownloads(files('a.mp4', 'b.mp4', 'c.mp4'))).resolves.toEqual({
       done: 1,
       failed: 2,
     });
@@ -111,7 +109,7 @@ describe('runVodDownloads', () => {
       .mockResolvedValueOnce(undefined)
       .mockImplementationOnce((_url, _handle, signal) => untilAborted(signal));
 
-    const running = runVodDownloads(files('a.mp4', 'b.mp4', 'c.mp4'), () => {});
+    const running = runVodDownloads(files('a.mp4', 'b.mp4', 'c.mp4'));
     await vi.waitFor(() => expect(downloadVod).toHaveBeenCalledTimes(2));
     cancelVodDownload();
 
@@ -126,11 +124,11 @@ describe('runVodDownloads', () => {
     window.showSaveFilePicker = vi.fn();
     vi.mocked(downloadVod).mockImplementation((_url, _handle, signal) => untilAborted(signal));
 
-    const running = runVodDownloads(files('a.mp4', 'b.mp4'), () => {});
+    const running = runVodDownloads(files('a.mp4', 'b.mp4'));
     await vi.waitFor(() => expect(downloadVod).toHaveBeenCalled());
 
     await expect(runVodDownload(url(1), 'x.mp4', () => {})).resolves.toBe('busy');
-    await expect(runVodDownloads(files('y.mp4'), () => {})).resolves.toBe('busy');
+    await expect(runVodDownloads(files('y.mp4'))).resolves.toBe('busy');
     expect(window.showSaveFilePicker).not.toHaveBeenCalled();
     cancelVodDownload();
     await running;
@@ -143,7 +141,7 @@ describe('runVodDownloads', () => {
     window.showSaveFilePicker = vi.fn().mockResolvedValue({ name: 'x' });
     vi.mocked(downloadVod).mockImplementation((_url, _handle, signal) => untilAborted(signal));
 
-    const batch = runVodDownloads(files('a.mp4'), () => {});
+    const batch = runVodDownloads(files('a.mp4'));
     const single = runVodDownload(url(1), 'x.mp4', () => {});
     await vi.waitFor(() => expect(downloadVod).toHaveBeenCalled());
     pick(dir);
@@ -155,9 +153,9 @@ describe('runVodDownloads', () => {
   });
 
   it('reports a missing or closed folder picker', async () => {
-    await expect(runVodDownloads(files('a.mp4'), () => {})).resolves.toBe('unsupported');
+    await expect(runVodDownloads(files('a.mp4'))).resolves.toBe('unsupported');
 
     window.showDirectoryPicker = vi.fn().mockRejectedValue(new DOMException('', 'AbortError'));
-    await expect(runVodDownloads(files('a.mp4'), () => {})).resolves.toBe('dismissed');
+    await expect(runVodDownloads(files('a.mp4'))).resolves.toBe('dismissed');
   });
 });

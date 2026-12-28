@@ -5,14 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VodDownloadState } from '@/hooks/useVodDownload';
 import i18n from '@/i18n';
 import { toTasks } from '@/lib/dashboardTasks';
-import { openLmsUrl } from '@/lib/lmsUrl';
+import DownloadToast from '@/popover/dashboard/new/DownloadToast';
 import TaskRow from '@/popover/dashboard/new/TaskRow';
 
 import { assign, NOW, vod } from './dashboardFixtures';
 import './renderHook';
 
 vi.unmock('@/i18n');
-vi.mock('@/lib/lmsUrl', async (original) => ({ ...(await original<object>()), openLmsUrl: vi.fn() }));
 
 const first = vod('lecture1');
 const second = vod('lecture2');
@@ -84,12 +83,10 @@ const choose = (label: string) =>
 const taskRow = () => container.querySelector('button[aria-expanded]')!;
 const videoRow = (title: string) =>
   [...container.querySelectorAll('a')].find((a) => a.textContent!.startsWith(title))!.parentElement!;
-const cancelTag = () => container.querySelector<HTMLButtonElement>('button[aria-label="다운로드 취소"]');
 
 describe('row context menu', () => {
   it('offers download above hide for a video', async () => {
     const download = await show({ vods: [first, second], open: true });
-    expect(cancelTag()).toBeNull();
     expect(videoRow('lecture1').querySelectorAll('button')).toHaveLength(0);
 
     await rightClick(videoRow('lecture1'));
@@ -134,34 +131,33 @@ describe('row context menu', () => {
   });
 });
 
-describe('download progress tags', () => {
-  it('replaces the status of the downloading video and cancels without opening it', async () => {
-    const download = await show({
-      vods: [first, second],
-      download: state({ activeUrl: first.url, percent: 42 }),
-      open: true,
-    });
+describe('download toast', () => {
+  const showToast = async (over: Partial<VodDownloadState>) => {
+    const download = state({ activeUrl: first.url, ...over });
+    await act(async () => root.render(<DownloadToast {...download} />));
+    return download;
+  };
+  const toast = () => container.firstElementChild as HTMLElement;
 
-    expect(videoRow('lecture1').textContent).not.toContain('미시청');
-    expect(videoRow('lecture2').textContent).toContain('미시청');
-    const tag = cancelTag()!;
-    expect(tag.textContent).toBe('42%');
-    expect(tag.style.background).toContain('42%');
-    expect(tag.closest('a')).toBeNull();
+  it('shows the percentage of a single download and cancels it', async () => {
+    const download = await showToast({ percent: 42 });
+    expect(toast().textContent).toBe('다운로드 중 42%취소');
+    expect(toast().style.background).toContain('42%');
 
-    await act(async () => tag.click());
+    await act(async () => toast().querySelector('button')!.click());
     expect(download.cancel).toHaveBeenCalledOnce();
-    expect(openLmsUrl).not.toHaveBeenCalled();
-    expect(onToggle).not.toHaveBeenCalled();
   });
 
-  it('shows the batch position on the week row without a nested button', async () => {
-    await show({
-      vods: [first, second],
-      download: state({ activeUrl: second.url, percent: 42, batch: { index: 2, total: 5 } }),
-    });
+  it('shows the position in a batch and fills by the overall progress', async () => {
+    await showToast({ percent: 50, batch: { index: 2, total: 4 } });
+    expect(toast().textContent).toBe('다운로드 중 2/4취소');
+    expect(toast().style.background).toContain('37.5%');
+  });
 
-    expect(taskRow().textContent).toContain('2/5 · 42%');
-    expect(taskRow().querySelector('button')).toBeNull();
+  it('leaves the rows as they are while downloading', async () => {
+    await show({ vods: [first, second], open: true });
+    const before = container.textContent;
+    await show({ vods: [first, second], open: true, download: state({ activeUrl: first.url, percent: 42 }) });
+    expect(container.textContent).toBe(before);
   });
 });

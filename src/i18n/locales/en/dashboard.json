@@ -92,6 +92,10 @@
     "restLater": "later {{count}}",
     "restUndated": "no date {{count}}"
   },
+  "download": {
+    "running": "Downloading",
+    "cancel": "Cancel"
+  },
   "hide": {
     "hidden": "Task hidden",
     "undo": "Undo"
