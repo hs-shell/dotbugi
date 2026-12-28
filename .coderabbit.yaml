@@ -9,7 +9,7 @@ reviews:
   poem: false
   review_status: true
   auto_review:
-    enabled: true # PR 최초 생성 시 자동 리뷰
+    enabled: false # 리뷰 한도 때문에 잠시 끔. 필요하면 수동 `@coderabbitai review`
     auto_incremental_review: false # 이후 push에는 자동 재리뷰 안 함 (수동 `@coderabbitai review`)
     drafts: false
     # release-please가 자동 생성하는 Release PR은 리뷰하지 않는다 (리뷰할 코드 없음)
