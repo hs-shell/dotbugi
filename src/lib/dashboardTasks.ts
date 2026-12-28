@@ -11,6 +11,7 @@ export const TASK_KINDS: TaskKind[] = ['vod', 'assign', 'quiz'];
 export interface Task {
   id: string;
   kind: TaskKind;
+  courseId: string;
   courseTitle: string;
   prof: string;
   title: string;
@@ -39,6 +40,7 @@ function vodTasks(vods: Vod[]): Task[] {
     return {
       id: `vod-${key}`,
       kind: 'vod' as const,
+      courseId: first.courseId,
       courseTitle: first.courseTitle,
       prof: first.prof,
       title: first.subject,
@@ -54,6 +56,7 @@ function dueDateTask(item: Assign | Quiz, kind: 'assign' | 'quiz'): Task {
   return {
     id: `${kind}-${makeItemKey(item.courseId, item.title, item.dueDate ?? '')}`,
     kind,
+    courseId: item.courseId,
     courseTitle: item.courseTitle,
     prof: item.prof,
     title: item.title,
