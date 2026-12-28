@@ -1,5 +1,14 @@
 # Update Log
 
+## v5.4.1
+
+- Fixed only one video lecture being shown when several have the same title
+
+## v5.4.0
+
+- Refreshing now stops when you move to another page
+- Added a setting to turn off automatic refresh
+
 ## v5.3.1
 
 - Fixed watch badges and download buttons appearing on video lectures that are not yet published
