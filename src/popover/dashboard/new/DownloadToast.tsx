@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { VodDownloadState } from '@/hooks/useVodDownload';
 
-/** 다운로드하는 동안 목록 아래에 떠서 전체 진행률만큼 차는 막대 */
+/** 다운로드하는 동안 떠서 전체 진행률만큼 차는 막대 */
 export default function DownloadToast({ percent, batch, cancel }: VodDownloadState) {
   const { t } = useTranslation('dashboard');
   // 여러 개면 전체에서 얼마나 받았는지로 채운다
@@ -19,7 +19,7 @@ export default function DownloadToast({ percent, batch, cancel }: VodDownloadSta
         type="button"
         aria-label={t('common:vodDownload.cancel')}
         onClick={cancel}
-        className="h-[44px] cursor-pointer px-[8px] font-bold text-white underline underline-offset-[3px]"
+        className="h-[44px] cursor-pointer border-0 bg-transparent px-[8px] font-bold text-white underline underline-offset-[3px]"
       >
         {t('download.cancel')}
       </button>
