@@ -155,7 +155,7 @@
     "close": "Close"
   },
   "panel": {
-    "loginTitle": "LMS login required",
+    "loginTitle": "Login required",
     "loginDesc": "Tasks load after you log in",
     "openLms": "Open LMS"
   }

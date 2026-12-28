@@ -153,7 +153,7 @@
     "close": "关闭"
   },
   "panel": {
-    "loginTitle": "需要登录 LMS",
+    "loginTitle": "需要登录",
     "loginDesc": "登录后加载任务",
     "openLms": "打开 LMS"
   }

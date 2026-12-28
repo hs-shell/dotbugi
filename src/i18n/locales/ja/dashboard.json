@@ -153,7 +153,7 @@
     "close": "閉じる"
   },
   "panel": {
-    "loginTitle": "LMSへのログインが必要です",
+    "loginTitle": "ログインが必要です",
     "loginDesc": "ログインするとタスクを読み込みます",
     "openLms": "LMSを開く"
   }
