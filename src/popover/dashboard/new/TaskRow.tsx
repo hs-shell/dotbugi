@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { VodDownloadState } from '@/hooks/useVodDownload';
 import type { Task } from '@/lib/dashboardTasks';
+import { isAttended } from '@/lib/attendance';
 import { isExpired, taskTone } from '@/lib/dueStatus';
 
 import LmsLink from './LmsLink';
@@ -82,6 +83,9 @@ export default function TaskRow(props: TaskRowProps) {
   }
 
   const { videos } = task;
+  // 남은 할 일만 보인다. 완료한 주차나 모두 출석한 주차는 다시 볼 수 있게 전부 보인다
+  const left = task.done ? [] : videos.filter((vod) => !isAttended(vod.isAttendance));
+  const shown = left.length > 0 ? left : videos;
   const menuItem = downloading
     ? { label: t('common:vodDownload.cancel'), onSelect: download.cancel }
     : videos.length > 1
@@ -96,9 +100,7 @@ export default function TaskRow(props: TaskRowProps) {
         </button>
       </TaskMenu>
       {open &&
-        task.videos.map((vod) => (
-          <VideoRow key={vod.url} vod={vod} groupTone={tone} download={download} onHide={onHide} />
-        ))}
+        shown.map((vod) => <VideoRow key={vod.url} vod={vod} groupTone={tone} download={download} onHide={onHide} />)}
     </div>
   );
 }
