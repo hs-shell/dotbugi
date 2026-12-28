@@ -37,7 +37,7 @@ export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 function detectLanguage(): LanguageCode {
   const navLang = navigator.language.split('-')[0];
   const supported = SUPPORTED_LANGUAGES.map((l) => l.code) as readonly string[];
-  return supported.includes(navLang) ? (navLang as LanguageCode) : 'ko';
+  return supported.includes(navLang) ? (navLang as LanguageCode) : 'en';
 }
 
 const resources = {

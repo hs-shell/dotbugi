@@ -10,9 +10,9 @@ head:
         const base = '/dotboogi/';
         const map = { en: 'en/', ja: 'ja/', zh: 'zh/' };
         const match = Object.entries(map).find(([k]) => lang.startsWith(k));
-        if (match) {
+        if (lang && !lang.startsWith('ko')) {
           sessionStorage.setItem('lang-redirected', '1');
-          window.location.replace(base + match[1]);
+          window.location.replace(base + (match ? match[1] : map.en));
         }
       }
 
