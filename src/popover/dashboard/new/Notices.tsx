@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -69,6 +70,17 @@ function NoticeItem({ notification, onDismiss }: { notification: Notification; o
           className="h-[38px] shrink-0 cursor-pointer border-0 bg-transparent pl-0 pr-[14px] font-bold text-white underline underline-offset-[3px] outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
         >
           {button.label}
+        </button>
+      )}
+      {/* 저절로 사라지지 않는 알림 중 로그인 만료는 다시 로그인할 때까지 남긴다 */}
+      {retry && (
+        <button
+          type="button"
+          aria-label={t('close')}
+          onClick={() => onDismiss(id)}
+          className="flex h-[38px] w-[36px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-solid border-[#625a52] bg-transparent p-0 text-white outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
+        >
+          <X aria-hidden size={16} strokeWidth={2} />
         </button>
       )}
       {type === 'loading' && <span aria-hidden className="dotbugi-run absolute bottom-0 h-[3px] bg-[#e39a94]" />}
