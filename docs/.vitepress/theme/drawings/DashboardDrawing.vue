@@ -63,15 +63,13 @@ const formatDate = (date: number) =>
           :class="{ picked: view === 'hide' && task.key === 'erd' }"
         >
           <span>{{ task.time ?? msg.noTime }}</span>
-          <div class="main">
-            <div class="title">{{ msg.tasks[task.key] }}</div>
-            <div class="meta">
-              <span v-if="task.isNew" class="tag new">NEW</span>
-              <span class="tag" :class="{ urgent: task.left }">{{ msg.kinds[task.kind] }}</span>
-              <span>{{ msg.courses[task.course] }}</span>
-            </div>
-          </div>
+          <div class="title">{{ msg.tasks[task.key] }}</div>
           <span class="left">{{ task.left ? msg.left[task.left] : '' }}</span>
+          <div class="meta">
+            <span v-if="task.isNew" class="tag new">NEW</span>
+            <span class="tag" :class="{ urgent: task.left }">{{ msg.kinds[task.kind] }}</span>
+            <span>{{ msg.courses[task.course] }}</span>
+          </div>
           <span v-if="view === 'hide' && task.key === 'erd'" class="menu">{{ msg.hideTask }}</span>
         </div>
       </div>
@@ -192,7 +190,8 @@ const formatDate = (date: number) =>
   position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
-  gap: 10px;
+  align-content: start;
+  gap: 0 10px;
   min-height: 56px;
   box-sizing: border-box;
   padding: 8px 16px;
@@ -210,6 +209,7 @@ const formatDate = (date: number) =>
 
 .meta {
   display: flex;
+  grid-column: 2 / -1;
   align-items: center;
   gap: 5px;
   margin-top: 3px;
