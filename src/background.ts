@@ -1,3 +1,4 @@
+import { markDesignChoicePending } from '@/lib/designChoice';
 import { registerConnectListener } from '@/lib/mcpConnect/registerConnectListener';
 import { clearWebAuthToken, getWebAuthToken, isGoogleChrome } from '@/lib/webAuthFlow';
 
@@ -35,12 +36,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 const BASE_URL = 'https://hs-shell.github.io/dotbugi/';
 const LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/' };
+/** 새 디자인이 처음 들어간 major 버전. 이보다 낮은 버전에서 올라온 사용자에게만 디자인을 묻는다 */
+const NEW_DESIGN_MAJOR = 6;
 
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     // 막 설치해 저장된 언어가 없으므로 브라우저 언어를 따른다
     const langPath = LANG_PATHS[navigator.language.split('-')[0]] ?? '';
     chrome.tabs.create({ url: `${BASE_URL}${langPath}welcome` });
+  } else if (details.reason === 'update' && Number(details.previousVersion?.split('.')[0]) < NEW_DESIGN_MAJOR) {
+    markDesignChoicePending();
   }
 });
 

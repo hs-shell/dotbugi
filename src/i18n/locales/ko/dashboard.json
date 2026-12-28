@@ -88,6 +88,14 @@
     "hidden": "숨겼습니다",
     "undo": "되돌리기"
   },
+  "designChoice": {
+    "label": "돋부기 디자인 선택",
+    "title": "돋부기 디자인을 골라 주세요",
+    "description": "설정에서 언제든 바꿀 수 있습니다.",
+    "classicPreview": "이전 디자인 미리보기",
+    "newPreview": "새 디자인 미리보기",
+    "changes": "무엇이 바뀌었나요?"
+  },
   "settings": {
     "title": "설정",
     "back": "할 일로 돌아가기",
