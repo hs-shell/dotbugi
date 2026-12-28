@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.2](https://github.com/hs-shell/dotbugi/compare/v5.4.1...v5.4.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* report a failed refresh as failed ([#246](https://github.com/hs-shell/dotbugi/issues/246)) ([19d6f21](https://github.com/hs-shell/dotbugi/commit/19d6f21f5be4fdb28a78377dc61ed73b4a088ad7))
+
 ## [5.4.1](https://github.com/hs-shell/dotbugi/compare/v5.4.0...v5.4.1) (2026-11-20)
 
 
