@@ -9,5 +9,20 @@
   "noVideos": "受講する映像がありません",
   "refreshPrompt": "Dotbugiをクリックして講義を更新してください",
   "appIcon": "Dotbugiアイコン",
-  "appName": "Dotbugi 🔎"
+  "appName": "Dotbugi 🔎",
+  "endAt": "{{time}} 完了",
+  "startHint": "受講開始を押すとここで再生されます",
+  "sound": "音声",
+  "mute": "ミュート",
+  "listen": "音を聞く",
+  "enterFullscreen": "全画面",
+  "exitFullscreen": "全画面を終了",
+  "fullscreenRefused": "全画面にできません",
+  "foldList": "講義リストを閉じる",
+  "unfoldList": "講義リストを開く",
+  "dragHint": "ドラッグして並べ替え",
+  "totalLeft": "全体で残り{{left}}",
+  "hoursMinutes": "{{hours}}時間{{minutes}}分",
+  "minutesOnly": "{{minutes}}分",
+  "progress": "再生位置"
 }

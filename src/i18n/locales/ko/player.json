@@ -9,5 +9,20 @@
   "noVideos": "수강할 영상이 없습니다",
   "refreshPrompt": "이클래스 돋부기를 눌러 강의를 새로고침 해주세요",
   "appIcon": "돋부기 아이콘",
-  "appName": "돋부기 🔎"
+  "appName": "돋부기 🔎",
+  "endAt": "{{time}} 완료",
+  "startHint": "수강 시작을 누르면 여기에서 재생됩니다",
+  "sound": "소리",
+  "mute": "음소거",
+  "listen": "소리 듣기",
+  "enterFullscreen": "전체화면",
+  "exitFullscreen": "전체화면 끝내기",
+  "fullscreenRefused": "전체화면으로 바꿀 수 없습니다",
+  "foldList": "강의 목록 접기",
+  "unfoldList": "강의 목록 펼치기",
+  "dragHint": "끌어서 순서 바꾸기",
+  "totalLeft": "전체 {{left}} 남음",
+  "hoursMinutes": "{{hours}}시간 {{minutes}}분",
+  "minutesOnly": "{{minutes}}분",
+  "progress": "재생 위치"
 }
