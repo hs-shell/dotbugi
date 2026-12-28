@@ -101,7 +101,10 @@
     "syncFailed": "{{failed}}件の追加に失敗しました",
     "syncPartial": "{{added}}件追加、{{failed}}件失敗",
     "tokenExpired": "Googleログインの期限が切れました",
-    "tokenExpiredAction": "再ログイン"
+    "tokenExpiredAction": "再ログイン",
+    "deleting": "予定を削除中...",
+    "deleteSuccess": "{{count}}件の予定を削除しました",
+    "deletePartial": "{{total}}件中{{failed}}件を削除できませんでした"
   },
   "refresh": "更新",
   "refreshing": "更新中...",
@@ -204,6 +207,9 @@
     "downloadCancelled": "ダウンロードをキャンセルしました",
     "downloadBusy": "別の講義をダウンロード中です",
     "encrypted": "暗号化された動画",
-    "unsupported": "非対応のブラウザ"
+    "unsupported": "非対応のブラウザ",
+    "deleting": "カレンダーから削除中",
+    "eventsDeleted": "予定{{count}}件を削除",
+    "eventsLeft": "予定{{total}}件中{{failed}}件が残っています"
   }
 }

@@ -1,7 +1,9 @@
+import { createMarkedIdentity, type ExtendedProperties } from '@/lib/calendarMarker';
 import { CalendarEvent } from '@/lib/transformCalendarEvents';
 import { logger } from '@/lib/logger';
 
 export type GoogleCalendarEvent = {
+  id?: string;
   summary: string;
   description?: string;
   colorId?: string;
@@ -13,6 +15,7 @@ export type GoogleCalendarEvent = {
     dateTime: string;
     timeZone: string;
   };
+  extendedProperties?: ExtendedProperties;
 };
 
 export type CalendarSyncResult = {
@@ -20,6 +23,8 @@ export type CalendarSyncResult = {
   failed: number;
   tokenExpired: boolean;
 };
+
+export const PRIMARY_EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
 
 const EVENT_COLOR_MAP: Record<string, string> = {
   vod: '1', // 라벤더
@@ -62,7 +67,7 @@ export async function addCalendarEvent(
   token: string
 ): Promise<{ ok: boolean; tokenExpired: boolean }> {
   try {
-    const response = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
+    const response = await fetch(PRIMARY_EVENTS_URL, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -72,6 +77,10 @@ export async function addCalendarEvent(
     });
     if (response.status === 401) {
       return { ok: false, tokenExpired: true };
+    }
+    // 같은 id 가 이미 있다: 앞선 요청이 응답만 잃고 성공한 경우다
+    if (response.status === 409) {
+      return { ok: true, tokenExpired: false };
     }
     if (!response.ok) {
       const errorBody = await response.json();
@@ -85,10 +94,10 @@ export async function addCalendarEvent(
   }
 }
 
-const BATCH_CONCURRENCY = 2;
+export const BATCH_CONCURRENCY = 2;
 const BATCH_DELAY_MS = 500;
 
-async function runBatch<T, R>(items: T[], fn: (item: T) => Promise<R>, concurrency: number): Promise<R[]> {
+export async function runBatch<T, R>(items: T[], fn: (item: T) => Promise<R>, concurrency: number): Promise<R[]> {
   const results: R[] = new Array(items.length);
 
   for (let i = 0; i < items.length; i += concurrency) {
@@ -166,7 +175,7 @@ export async function getCalendarEvents(
     let pageToken: string | undefined;
 
     do {
-      const url = new URL('https://www.googleapis.com/calendar/v3/calendars/primary/events');
+      const url = new URL(PRIMARY_EVENTS_URL);
       url.searchParams.set('timeMin', pastDate.toISOString());
       url.searchParams.set('orderBy', 'startTime');
       url.searchParams.set('singleEvents', 'true');
@@ -200,6 +209,7 @@ export function convertCalendarEventsToGoogleEvents(events: CalendarEvent[]): Go
   return events
     .filter((event) => event.start !== null && event.end !== null)
     .map((event) => ({
+      ...createMarkedIdentity(),
       summary: `${event.title} - ${event.subject}`,
       colorId: EVENT_COLOR_MAP[event.type],
       start: {

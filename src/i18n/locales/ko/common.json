@@ -101,7 +101,10 @@
     "syncFailed": "{{failed}}개 일정 추가에 실패했어요",
     "syncPartial": "{{added}}개 추가, {{failed}}개 실패",
     "tokenExpired": "Google 로그인이 만료되었어요",
-    "tokenExpiredAction": "다시 로그인"
+    "tokenExpiredAction": "다시 로그인",
+    "deleting": "일정 삭제 중...",
+    "deleteSuccess": "{{count}}개 일정을 삭제했어요",
+    "deletePartial": "{{total}}개 중 {{failed}}개를 삭제하지 못했어요"
   },
   "refresh": "새로고침",
   "refreshing": "새로고침 중...",
@@ -204,6 +207,9 @@
     "downloadCancelled": "다운로드를 취소했습니다",
     "downloadBusy": "다른 강의를 다운로드 중입니다",
     "encrypted": "암호화된 영상",
-    "unsupported": "지원하지 않는 브라우저"
+    "unsupported": "지원하지 않는 브라우저",
+    "deleting": "캘린더에서 삭제하는 중",
+    "eventsDeleted": "일정 {{count}}개 삭제",
+    "eventsLeft": "일정 {{total}}개 중 {{failed}}개 남음"
   }
 }

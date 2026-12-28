@@ -118,5 +118,15 @@
   "courseToggle": {
     "show": "表示",
     "aria": "{{course}}を表示"
+  },
+  "calendarDelete": {
+    "title": "追加した予定をすべて削除",
+    "failed": "確認に失敗 · 再試行",
+    "marked": "Dotbugiが追加した予定{{count}}件",
+    "markedDesc": "Googleカレンダーから削除します",
+    "older": "確認が必要な予定{{count}}件",
+    "olderDesc": "タイトル、時間、色がタスクと同じです。自分で作った予定は選択しないでください。",
+    "note": "残りのタスクはカレンダー同期でもう一度追加できます。",
+    "confirm": "{{count}}件を削除"
   }
 }

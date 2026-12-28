@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import type { DeletableEvents } from '@/hooks/useCalendarDelete';
 import type { DashboardData } from '@/hooks/useDashboard';
 import { changeLanguage, SUPPORTED_LANGUAGES } from '@/i18n';
 import { downloadLogs } from '@/lib/logger';
 
+import CalendarDeleteRow from './CalendarDeleteRow';
+import CalendarDeleteView from './CalendarDeleteView';
 import DesignRadios from './DesignRadios';
 import SettingsRow, { ROW_CLASS } from './SettingsRow';
 import StarBanner from './StarBanner';
@@ -19,7 +22,22 @@ const CONTACT_LINK = 'flex min-h-[36px] items-center justify-between gap-[8px] t
 export default function SettingsView({ data, onBack }: { data: DashboardData; onBack: () => void }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const [logSaved, setLogSaved] = useState(false);
+  // 확인 화면을 연 시점의 목록. 화면에 보인 것만 지운다
+  const [confirming, setConfirming] = useState<DeletableEvents | null>(null);
   const { calendar, autoRefresh, setAutoRefresh, hiddenTaskInfos, unhideTask } = data;
+
+  if (confirming) {
+    return (
+      <CalendarDeleteView
+        events={confirming}
+        isDeleting={calendar.cleanup.isDeleting}
+        onBack={() => setConfirming(null)}
+        onConfirm={async (ids) => {
+          if (await calendar.cleanup.remove(ids)) setConfirming(null);
+        }}
+      />
+    );
+  }
 
   return (
     <>
@@ -82,6 +100,7 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
             {t(calendar.isCalendarConnected ? 'common:calendar.logout' : 'common:calendar.login')}
           </button>
         </div>
+        {calendar.isCalendarConnected && <CalendarDeleteRow cleanup={calendar.cleanup} onOpen={setConfirming} />}
         {hiddenTaskInfos.length > 0 && (
           <SettingsRow label={t('common:hide.title')} value={t('done.count', { count: hiddenTaskInfos.length })}>
             {hiddenTaskInfos.map((task) => (
