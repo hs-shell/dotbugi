@@ -99,7 +99,7 @@ To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome:
 
 - Prettier: single quotes, semicolons, 120 char width, 2-space tabs, ES5 trailing commas
 - Commit tooling (husky): `pre-commit` runs lint-staged (Prettier + ESLint `--fix` on staged files); `commit-msg` enforces Conventional Commits via commitlint. Hooks install on `npm install`.
-- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:` …); Korean subjects are allowed.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:` …); commit messages are written in English.
 
 ## Architecture
 

@@ -1,30 +1,30 @@
 ---
-description: 사용자가 "교훈 추가", "이거 기억해", "compound", "규칙 추가" 등을 요청하거나, AI 실수를 발견하여 재발 방지 규칙을 추가해야 할 때 사용
+description: Use when the user asks to "add a lesson" / "교훈 추가", "remember this" / "이거 기억해", "compound", "add a rule" / "규칙 추가", etc., or when an AI mistake is found and a rule must be added to prevent it from recurring
 ---
 
-AI 실수나 교훈을 `.claude/rules/`에 영구 규칙으로 반영하는 스킬.
+A skill that records AI mistakes or lessons as permanent rules in `.claude/rules/`.
 
-## 입력
+## Input
 
-사용자가 다음 중 하나 제공:
+The user provides one of:
 
-- 구체적인 실수 (예: "fetch 모듈에서 키 생성기 안 거치고 dedupe 깨졌어")
-- 교훈/규칙 (예: "LMS 파싱은 셀렉터 대신 키워드 기반으로")
-- 인자 없이 호출 → 내용을 질문
+- A concrete mistake (e.g. "the fetch module skipped the key generator and dedupe broke")
+- A lesson/rule (e.g. "parse the LMS by keywords instead of selectors")
+- Called without arguments → ask for the content
 
-## 절차
+## Procedure
 
-1. **분류**: 어떤 rules 파일에 해당하는지 판단
+1. **Classify**: decide which rules file it belongs to
 
-   - `common.md` — 언어 무관 공통 규칙
-   - `typescript.md` — TypeScript/React 관련
-   - 해당 파일이 없으면 새로 생성(paths 스코프 포함)
+   - `common.md` — language-agnostic common rules
+   - `typescript.md` — TypeScript/React related
+   - If there is no matching file, create one (including the paths scope)
 
-2. **규칙 작성**: 한 줄로 간결하게
+2. **Write the rule**: concise, one line, in English
 
-   - 형식: `- **금지/필수/권장**: 구체적 규칙 — 이유`
-   - 예: `- **필수**: 중복 제거는 makeVodKey/makeAssignKey/makeQuizKey 키 생성기를 거친다 — 키 불일치로 중복 누락 경험`
+   - Format: `- **Forbidden/Required/Recommended**: specific rule — reason`
+   - Example: `- **Required**: deduplication goes through the makeVodKey/makeAssignKey/makeQuizKey key generators — we once missed duplicates because of a key mismatch`
 
-3. **해당 rules 파일에 추가**: `## 교훈` 섹션이 없으면 파일 끝에 생성
+3. **Add it to the rules file**: if there is no `## Lessons` section, create it at the end of the file
 
-4. **확인**: 추가된 규칙을 사용자에게 보여주고 확인
+4. **Confirm**: show the added rule to the user and confirm

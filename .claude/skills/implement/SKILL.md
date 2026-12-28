@@ -1,50 +1,50 @@
 ---
-description: 사용자가 "이슈 구현해줘", "이거 작업하자", "#3 시작", "implement N" 등을 요청하거나, 이슈를 골라 구현을 시작해야 할 때 사용
+description: Use when the user asks to "implement this issue" / "이슈 구현해줘", "let's work on this" / "이거 작업하자", "start issue 3" / "#3 시작", "implement N", etc., or when an issue must be picked and implementation started
 ---
 
-GitHub Issue 를 구현한다. (저장소: `hs-shell/dotbugi`) 구현은 **ponytail** 원칙(필요한 만큼만, 있는 것 재사용, 테스트로 확인)을 따른다.
+Implement a GitHub Issue. (Repository: `hs-shell/dotbugi`) Implementation follows the **ponytail** principles (only as much as needed, reuse what exists, confirm with tests).
 
-## 1단계: 이슈 선택
+## Step 1: Pick an issue
 
-- `$ARGUMENTS` 에 번호가 있으면 그 이슈, 없으면 `/issues` 로 목록을 보여 주고 고르게 한다. 이슈가 없는 작업이면 `/create-issue` 로 먼저 만든다.
+- If `$ARGUMENTS` has a number, use that issue; otherwise show the list with `/issues` and let the user choose. For work without an issue, create one first with `/create-issue`.
 
 ```
-gh issue view <번호> --repo hs-shell/dotbugi --json number,title,body,labels,assignees
+gh issue view <number> --repo hs-shell/dotbugi --json number,title,body,labels,assignees
 ```
 
-- 내용이 불명확하거나 범위 판단이 필요하면 `/analyze-issue <번호>` 로 분석하고 합의한 뒤 시작한다.
+- If the content is unclear or the scope needs judgment, analyze with `/analyze-issue <number>`, agree, and then start.
 
-## 2단계: 브랜치
+## Step 2: Branch
 
 ```
 git fetch origin main
-git checkout -b <type>/<번호>-<짧은-설명> origin/main
+git checkout -b <type>/<number>-<short-description> origin/main
 ```
 
-## 3단계: 설계 (짧게)
+## Step 3: Design (briefly)
 
-- 루트 `CLAUDE.md` 의 아키텍처를 보고, 바꿀 곳과 호출부·테스트·문서(`docs/`)를 모두 찾는다.
-- 이미 있는 유틸·훅·컴포넌트(`src/lib`, `src/hooks`, `src/components/ui`)를 먼저 찾는다. 새 의존성은 넣지 않는다.
-- manifest 권한을 늘려야 하면 먼저 사용자와 상의한다.
+- Read the architecture in the root `CLAUDE.md` and find every place to change, plus callers, tests and docs (`docs/`).
+- First look for existing utilities, hooks and components (`src/lib`, `src/hooks`, `src/components/ui`). Do not add new dependencies.
+- If manifest permissions must be added, discuss with the user first.
 
-## 4단계: 테스트 먼저
+## Step 4: Tests first
 
-- 버그: `/repro-test` 로 재현하는 실패 테스트를 먼저 쓴다.
-- 기능: 완료 기준을 테스트로 옮긴 뒤 구현한다 (`/write-test`).
+- Bug: first write a failing test that reproduces it with `/repro-test`.
+- Feature: turn the done criteria into tests, then implement (`/write-test`).
 
-## 5단계: 구현
+## Step 5: Implement
 
-1. 작은 단위로 작성하고, 단계마다 사용자와 확인한다.
-2. `.claude/rules/` 의 컨벤션을 따른다.
+1. Write in small units and check with the user at each step.
+2. Follow the conventions in `.claude/rules/`.
 
-## 6단계: 검증 (CI 와 같은 조건)
+## Step 6: Verify (same conditions as CI)
 
 ```
 npx prettier --check . && npm run lint && npm run build && npm run test:coverage
 ```
 
-바꾼 파일의 커버리지가 떨어지지 않았는지 보고, `/ponytail-review` 로 변경을 훑는다.
+Check that coverage of the changed files did not drop, and skim the changes with `/ponytail-review`.
 
-## 7단계: 완료
+## Step 7: Finish
 
-`/create-pr` 로 PR 을 연다.
+Open a PR with `/create-pr`.

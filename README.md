@@ -5,6 +5,8 @@
 <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-%2300465B?style=plastic&labelColor=black" style="display:inline-block;">
 <a target="_blank" href="https://www.youtube.com/watch?v=eOFc9TbMWVI"><img alt="YouTube" src="https://img.shields.io/badge/%EB%8D%B0%EB%AA%A8_%EB%B0%94%EB%A1%9C%EA%B0%80%EA%B8%B0-000000?style=plastic&logo=YouTube&logoColor=FFFFFF&label=YouTube&labelColor=FF0000"></a>
 
+한국어 | [English](README.en.md)
+
 </div>
 
 > [!NOTE]
@@ -61,7 +63,7 @@ npm install
 npm run build
 ```
 
-`chrome://extensions`에서 개발자 모드를 켜고 빌드된 `dist/` 폴더를 **압축해제된 확장 프로그램으로 로드**한다. 전체 명령어(mock·로컬 테스트·문서 빌드 등)와 작업 절차는 [CONTRIBUTING.md](./CONTRIBUTING.md#2-개발-환경)를 참고한다.
+`chrome://extensions`에서 개발자 모드를 켜고 빌드된 `dist/` 폴더를 **압축해제된 확장 프로그램으로 로드**한다. 전체 명령어(mock·로컬 테스트·문서 빌드 등)와 작업 절차는 [CONTRIBUTING.ko.md](./CONTRIBUTING.ko.md#2-개발-환경)를 참고한다.
 
 <br><br>
 
@@ -100,8 +102,8 @@ npm run build
 
 이 프로젝트는 **이슈 우선** 정책을 따른다. 모든 변경은 이슈를 먼저 등록하고 PR에서 참조해야 한다(`1 PR = 1 Issue`).
 
-- 시작하기 전에 [CONTRIBUTING.md](./CONTRIBUTING.md)를 읽어 주세요.
-- 커밋과 PR 제목은 [Conventional Commits](https://www.conventionalcommits.org/)를 따른다.
+- 시작하기 전에 [CONTRIBUTING.ko.md](./CONTRIBUTING.ko.md)를 읽어 주세요.
+- 커밋과 PR 제목은 [Conventional Commits](https://www.conventionalcommits.org/)를 따르며 영어로 작성한다.
 
 <br><br>
 
