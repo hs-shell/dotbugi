@@ -1,39 +1,72 @@
-# Googleカレンダー連携
+---
+title: Google カレンダー連携
+---
 
-## 連携する
+<div class="guide-row">
 
-1. ダッシュボードの**設定**タブを開きます。
-2. 「Google Calendar連携」の**ログイン**ボタンをクリックします。
-3. Googleアカウントでログインすると連携が完了します。
+## 接続
 
-<img src="/images/setting-tab.png" alt="更新" style="max-width:320px;" />
+<div class="guide-body">
+
+1. ダッシュボードの **設定** を開きます。
+2. Google Calendar 連携の **ログイン** を押します。
+3. Google アカウントでログインします。
+
+<CalendarSettingDrawing action="login" />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## 同期
 
-連携後、ドロップダウンメニューの**タスク同期**ボタンを押すと、タスクがGoogleカレンダーに追加されます。
+<div class="guide-body">
 
-<img src="/images/sync.png" alt="同期" style="max-width:320px;" />
+⋯ メニューの **カレンダー同期** を押すと、タスクが Google カレンダーに追加されます。
 
-同期結果の通知:
+<MenuDrawing target="sync" />
 
-- 「N件の予定が追加されました」 — 新しい項目が追加された
-- 「すでに最新の状態です」 — 追加する項目なし
-- 「N件の予定の追加に失敗しました」 — 一部失敗
+</div>
+</div>
 
-## カレンダーの色分け
+<div class="guide-row">
 
-| 色            | 項目           |
-| ------------- | -------------- |
-| 💜 ラベンダー | オンライン講義 |
-| 💙 ブルー     | 課題           |
-| 🧡 オレンジ   | クイズ         |
+## 予定の色
 
-## ログインの有効期限切れ
+<div class="guide-body">
 
-Googleログインの有効期限が切れると通知が表示されます。「再ログイン」ボタンを押して再接続してください。
+| 色                                                                       | タスク |
+| ------------------------------------------------------------------------ | ------ |
+| <span class="guide-swatch" style="background: #7986cb"></span>ラベンダー | 講義   |
+| <span class="guide-swatch" style="background: #3f51b5"></span>青         | 課題   |
+| <span class="guide-swatch" style="background: #f4511e"></span>オレンジ   | クイズ |
 
-<img src="/images/expired.png" alt="有効期限切れ" style="max-width:320px;" />
+</div>
+</div>
 
-## 連携解除
+<div class="guide-row">
 
-設定タブで**ログアウト**ボタンをクリックすると連携が解除されます。
+## ログインの期限切れ
+
+<div class="guide-body">
+
+ログインの期限が切れると、ドットブギボタンの上に通知が出ます。**再ログイン** を押します。
+
+<ExpiredDrawing />
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## 接続の解除
+
+<div class="guide-body">
+
+設定の Google Calendar 連携で **ログアウト** を押します。
+
+<CalendarSettingDrawing action="logout" />
+
+</div>
+</div>

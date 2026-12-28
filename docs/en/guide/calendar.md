@@ -1,39 +1,72 @@
-# Google Calendar Integration
+---
+title: Google Calendar
+---
+
+<div class="guide-row">
 
 ## Connect
 
-1. Open the **Settings** tab in the dashboard.
-2. Click the **Login** button under "Google Calendar Integration".
-3. Log in with your Google account to complete the integration.
+<div class="guide-body">
 
-<img src="/images/setting-tab.png" alt="Settings" style="max-width:320px;" />
+1. Open **Settings** in the dashboard.
+2. Click **Log In** under Google Calendar Sync.
+3. Log in with your Google account.
+
+<CalendarSettingDrawing action="login" />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Sync
 
-After connecting, press the **Sync Tasks** button in the dropdown menu to add tasks to Google Calendar.
+<div class="guide-body">
 
-<img src="/images/sync.png" alt="Sync" style="max-width:320px;" />
+Click **Sync calendar** in the ⋯ menu to add your tasks to Google Calendar.
 
-Sync result notifications:
+<MenuDrawing target="sync" />
 
-- "N events have been added" — New items were added
-- "Already up to date" — No items to add
-- "Failed to add N events" — Some items failed
+</div>
+</div>
 
-## Calendar Color Coding
+<div class="guide-row">
 
-| Color    | Item            |
-| -------- | --------------- |
-| Lavender | Online Lectures |
-| Blue     | Assignments     |
-| Orange   | Quizzes         |
+## Event colors
+
+<div class="guide-body">
+
+| Color                                                                  | Task        |
+| ---------------------------------------------------------------------- | ----------- |
+| <span class="guide-swatch" style="background: #7986cb"></span>Lavender | Lectures    |
+| <span class="guide-swatch" style="background: #3f51b5"></span>Blue     | Assignments |
+| <span class="guide-swatch" style="background: #f4511e"></span>Orange   | Quizzes     |
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Login Expiration
 
-A notification is displayed when your Google login expires. Click the "Log in again" button to reconnect.
+<div class="guide-body">
 
-<img src="/images/expired.png" alt="Expired" style="max-width:320px;" />
+When your login expires, a notice appears above the Dotbugi button. Click **Log in again**.
+
+<ExpiredDrawing />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Disconnect
 
-Click the **Logout** button in the Settings tab to disconnect the integration.
+<div class="guide-body">
+
+Click **Log Out** under Google Calendar Sync in Settings.
+
+<CalendarSettingDrawing action="logout" />
+
+</div>
+</div>

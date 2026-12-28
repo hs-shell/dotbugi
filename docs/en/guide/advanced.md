@@ -1,140 +1,103 @@
-# Advanced User Guide
+---
+title: Advanced guide
+---
 
-## Course Tracking Settings
+<div class="guide-row">
 
-A tracking toggle button is displayed on each course card on the LMS main page.
+## Choosing courses
 
-- **Blue check**: Tracking enabled — tasks will appear on the dashboard.
-- **Transparent**: Tracking disabled — hidden from the dashboard.
+<div class="guide-body">
 
-By default, all regular courses are tracked, and extracurricular courses are excluded.
+Use the check next to each course on the LMS main page to choose which courses appear on the dashboard. Extracurricular courses are off at first.
 
-|               Before Tracking                |           After Adding Tracking            |
-| :------------------------------------------: | :----------------------------------------: |
-| ![Before Tracking](/images/track-before.png) | ![After Tracking](/images/track-after.png) |
+<CoursePickerDrawing />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Search and Filter
 
-You can search by course name or title using the search bar at the top.
+<div class="guide-body">
 
-Filter options:
+Search by course name or title at the top, and use the filter to choose course, deadline, and status.
 
-- **By course**: Show only specific courses
-- **By status**: Filter completed/incomplete items
+<img class="guide-shot" src="/images/guide-filter.png" alt="Task list filtered by course and deadline" />
 
-When a filter is applied, a "Filter applied" indicator appears.
+</div>
+</div>
 
-<img src="/images/filter.png" alt="Filter" style="max-width:320px;" />
+<div class="guide-row">
 
 ## Hiding Tasks
 
-You can hide items that you have already checked or no longer need.
+<div class="guide-body">
 
-- **Right-click** a card → Select "Hide this task"
-- Right-click a course group header to hide all items for that course at once.
+**Right-click** a task and select Hide this task. Show hidden tasks again under **Hidden Tasks** in Settings.
 
-Hidden items can be viewed and restored in the "Hidden Tasks" section of the Settings tab.
-
-|           Hide            |            Unhide             |
-| :-----------------------: | :---------------------------: |
-| ![Hide](/images/hide.png) | ![Unhide](/images/unhide.png) |
-
-## Course Page Status Badges
-
-Status badges are displayed next to activities (lectures/assignments/quizzes) on each course page.
-
-### Lectures (VOD)
-
-<table>
-  <thead><tr><th>Badge</th><th>Status</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#dcfce7;color:#166534;border:1px solid #86efac;">Attended</span></td><td>Attended</td><td>Watched for the required attendance time or more</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:linear-gradient(to right, #93c5fd 0%, #93c5fd 45%, #dbeafe 45%, #dbeafe 100%);color:#1e40af;border:1px solid #93c5fd;">Watching · In 11 days</span></td><td>Watching</td><td>Partially watched (progress visualized)</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:linear-gradient(to right, #fca5a5 0%, #fca5a5 45%, #fee2e2 45%, #fee2e2 100%);color:#b91c1c;border:1px solid #fca5a5;">Watching · In 23 hours</span></td><td>Watching (urgent)</td><td>Partially watched + less than 24 hours until deadline</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Not Watched · In 6 days</span></td><td>Not Watched</td><td>Not yet watched</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">Not Watched · In 23 hours</span></td><td>Not Watched (urgent)</td><td>Less than 24 hours until deadline</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#450a0a;color:#fecaca;border:1px solid #7f1d1d;">Absent</span></td><td>Absent</td><td>Past due</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#f3f4f6;color:#6b7280;border:1px solid #d1d5db;">Hidden</span></td><td>Hidden</td><td>Item has been hidden</td></tr>
-  </tbody>
-</table>
-
-::: info Watching Badge
-The watching badge calculates and displays progress based on the study time data from the progress page.
-:::
-
-### Assignments / Quizzes
-
-<div style="display:flex;gap:16px;flex-wrap:wrap;">
-<div style="flex:1;min-width:280px;">
-
-**Assignments**
-
-<table>
-  <thead><tr><th>Badge</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#dcfce7;color:#166534;border:1px solid #86efac;">Submitted</span></td><td>Assignment submitted</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Not Submitted · In 6 days</span></td><td>More than 1 day until deadline</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">Not Submitted · In 23 hours</span></td><td>Less than 24 hours until deadline</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#450a0a;color:#fecaca;border:1px solid #7f1d1d;">Not Submitted (Closed)</span></td><td>Past due</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#f3f4f6;color:#6b7280;border:1px solid #d1d5db;">Hidden</span></td><td>Item has been hidden</td></tr>
-  </tbody>
-</table>
-
-</div>
-<div style="flex:1;min-width:280px;">
-
-**Quizzes**
-
-<table>
-  <thead><tr><th>Badge</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#dcfce7;color:#166534;border:1px solid #86efac;">Taken</span></td><td>Quiz completed</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Not Taken · In 6 days</span></td><td>More than 1 day until deadline</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">Not Taken · In 23 hours</span></td><td>Less than 24 hours until deadline</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#450a0a;color:#fecaca;border:1px solid #7f1d1d;">Not Taken (Closed)</span></td><td>Past due</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#f3f4f6;color:#6b7280;border:1px solid #d1d5db;">Hidden</span></td><td>Item has been hidden</td></tr>
-  </tbody>
-</table>
+<img class="guide-shot" src="/images/guide-hide.png" alt="The hide menu opened by right-clicking a task" />
 
 </div>
 </div>
 
-![Course Page](/images/page.png)
+<div class="guide-row">
 
-## Auto-Play Player
+## Tags on course pages
 
-![Player](/images/player.png)
+<div class="guide-body">
 
-::: tip How is this different from speed-up programs?
-Dotbugi's auto-play does not change video speed or manipulate playback time. It **plays at normal speed (1x)** and simply provides the convenience of playing multiple lectures in sequence without manual clicks. Since the playback time and study time recorded in the LMS are identical, it has no impact on attendance criteria.
-:::
+On a course page, the status appears next to each activity name.
 
-::: info Smart Playback
+| Tag                                                                                                      | Meaning                            |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| <StatusTag kind="done">Attended</StatusTag> <StatusTag kind="done">Submitted</StatusTag>                 | Watched, submitted, or taken       |
+| <StatusTag kind="open">Watching 40% · 6 days left</StatusTag>                                            | A partly watched lecture           |
+| <StatusTag kind="open">Not submitted · 6 days left</StatusTag>                                           | More than a day until the deadline |
+| <StatusTag kind="urgent">Not submitted · 22 hours left</StatusTag>                                       | Due within 24 hours                |
+| <StatusTag kind="closed">Absent</StatusTag> <StatusTag kind="closed">Not submitted · Expired</StatusTag> | The deadline has passed            |
+| <StatusTag kind="hidden">Hidden</StatusTag>                                                              | A hidden task                      |
 
-- Lectures already marked as attended are automatically skipped.
-- If there is a previous watch position, playback resumes from that point.
-  :::
+</div>
+</div>
 
-### Estimated End Time
+<div class="guide-row">
 
-During playback, the estimated end time for the remaining lectures is displayed on the button.
+## Back-to-back playback
 
-### Changing Playback Order
+<div class="guide-body">
 
-You can change the playback order by dragging and dropping lectures in the sidebar list.
+- Lectures already marked as attended are skipped.
+- A partly watched lecture resumes where you left off.
+- Drag lectures in the list to change the order.
+- During playback, the time when all lectures will finish is shown.
+- If you try to leave the page during playback, you are asked first.
 
-### Page Leave Warning
+</div>
+</div>
 
-A warning is displayed when you try to leave the page during auto-playback.
+<div class="guide-row">
 
 ## Refresh
 
-<img src="/images/refresh.png" alt="Refresh" style="max-width:320px;" />
+<div class="guide-body">
 
-You can refresh the data using the refresh button in the dropdown menu. A red dot appears when 5 minutes have passed since the last refresh. Data is automatically refreshed after 1 hour.
+The data refreshes automatically every hour. To refresh now, click Refresh at the top of the dashboard.
+
+<RefreshDrawing />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Contact
 
-<img src="/images/setting-tab.png" alt="Settings" style="max-width:320px;" />
+<div class="guide-body">
 
-You can contact us via email or KakaoTalk open chat at the bottom of the Settings tab.
+Contact us through [KakaoTalk open chat](https://open.kakao.com/o/sZBnxllh) or [email](mailto:hsu.dotbugi@gmail.com). You can also open them from **Contact Us** in Settings.
+
+<ContactDrawing />
+
+</div>
+</div>

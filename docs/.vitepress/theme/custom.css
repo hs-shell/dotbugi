@@ -1,4 +1,71 @@
 :root {
   --vp-font-family-base: 'Pretendard JP', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --site-ink: #26211c;
+  --site-paper: #fff;
+  --site-wine: #7b2f31;
+  --site-muted: #625a52;
+  --site-line: #d8d2ca;
+  --site-line-strong: #26211c;
+  --site-soft: #efe9e0;
+  --site-heading-font: var(--vp-font-family-base);
+  --site-heading-weight: 900;
+}
+
+:root:lang(ko) {
+  --site-heading-font: 'Black Han Sans', var(--vp-font-family-base);
+  --site-heading-weight: 400;
+}
+
+.site {
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.site:lang(ko) {
+  word-break: keep-all;
+}
+
+/* 일본어는 글자 단위로 끊기면 어색해 문절 단위 줄바꿈 사용 */
+.site:lang(ja) {
+  word-break: auto-phrase;
+}
+
+.site-section {
+  padding-right: clamp(20px, 5vw, 64px);
+  padding-left: clamp(20px, 5vw, 64px);
+}
+
+.site-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.site a:hover {
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+
+.site :is(a, button, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.site-link {
+  color: var(--site-wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-plaid {
+  background-color: #8a7558;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(38, 33, 28, 0.55) 0 14px, transparent 14px 72px),
+    repeating-linear-gradient(90deg, rgba(38, 33, 28, 0.55) 0 14px, transparent 14px 72px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 72px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 72px);
 }

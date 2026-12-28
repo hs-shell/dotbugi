@@ -1,0 +1,186 @@
+/* 사용법 문서: 왼쪽에 제목, 오른쪽에 본문. 각 절은 마크다운에서 .guide-row 로 감싼다 */
+.guide {
+  padding: 24px 0 88px;
+}
+
+.guide-row {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 720px);
+  gap: 14px 56px;
+  padding: 36px 0 40px;
+  border-top: 1px solid var(--site-line-strong);
+}
+
+.guide > div > .guide-row:first-child {
+  border-top: 0;
+}
+
+.guide h2 {
+  font-family: var(--site-heading-font);
+  font-size: 29px;
+  font-weight: var(--site-heading-weight);
+  line-height: 1.3;
+}
+
+.guide h2 + .guide-date {
+  margin-top: 8px;
+  color: var(--site-muted);
+  font-size: 14px;
+}
+
+.guide-body > * + * {
+  margin-top: 22px;
+}
+
+.guide ol {
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.guide ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.guide ul li {
+  padding: 3px 0;
+}
+
+.guide .guide-body a {
+  color: var(--site-wine);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.guide th,
+.guide td {
+  padding: 11px 16px 11px 0;
+  border-bottom: 1px solid var(--site-line);
+  text-align: left;
+}
+
+.guide th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom-color: var(--site-line-strong);
+}
+
+/* 좁은 화면에서는 내용에 맞춰 나눈다 */
+@media (min-width: 600px) {
+  .guide th:first-child {
+    width: 230px;
+  }
+}
+
+.guide-shot {
+  display: block;
+  width: 350px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--site-line-strong);
+  border-radius: 14px;
+}
+
+.guide-shot.wide {
+  width: 100%;
+  border-color: var(--site-line);
+  border-radius: 0;
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px 32px;
+  font-size: 16px;
+}
+
+.guide-steps > div > p {
+  margin-bottom: 10px;
+}
+
+.guide-step {
+  color: var(--site-wine);
+  font-weight: 700;
+}
+
+.guide-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  vertical-align: -1px;
+}
+
+/* 자주 묻는 질문: VitePress details 상자를 줄 목록으로 보이게 한다 */
+.guide .guide-body > .details.custom-block {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--site-line);
+  border-radius: 0;
+  background: none;
+}
+
+.guide .guide-body > .details.custom-block:last-child {
+  border-bottom: 0;
+}
+
+.guide .details.custom-block {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.guide .details.custom-block summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  margin: 0;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.guide .details summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide .details summary::after {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.guide .details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.guide .details.custom-block p {
+  margin: 0;
+  padding: 0 34px 20px 0;
+  line-height: inherit;
+}
+
+.guide-faq {
+  margin-top: -14px;
+}
+
+@media (max-width: 899px) {
+  .guide-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

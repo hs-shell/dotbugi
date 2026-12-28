@@ -1,59 +1,92 @@
-# Frequently Asked Questions
+---
+title: FAQ
+---
+
+<div class="guide-row">
 
 ## Installation & Setup
 
-::: details The Dotbugi button doesn't appear after installation
-Make sure you are logged in to the LMS (learn.hansung.ac.kr). Dotbugi only works on LMS pages. You may need to refresh the page after installation.
+<div class="guide-body guide-faq">
+
+::: details Can I use it on other browsers? {open}
+You can use it on Chromium-based browsers such as **Edge**, **Brave**, and **Dia**. Firefox and Safari are not supported.
 :::
 
-::: details Can I use it on other browsers?
-Currently supported on Chrome and Chromium-based browsers (Edge, Brave, Arc, etc.). Firefox, Safari, and others are not supported.
+::: details The Dotbugi button doesn't appear.
+Check that you are logged in to the LMS. If you have just installed it, refresh the page.
 :::
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Dashboard
 
-::: details Data isn't updating in real time
-Data is automatically refreshed every hour. To refresh immediately, click **⋮ Menu → Refresh**.
+<div class="guide-body guide-faq">
+
+::: details I submitted on the LMS, but nothing changed.
+It updates automatically every hour. To update it now, click Refresh on the dashboard.
 :::
 
-::: details A specific course isn't showing on the dashboard
-The tracking toggle for that course may be turned off. On the LMS main page, click the button at the top-right of the course card to enable tracking.
+::: details A specific course isn't showing.
+Turn on the check for that course on the LMS main page.
 :::
 
-::: details Can I track community (non-credit) courses?
-Yes. Enable the tracking toggle for community courses on the LMS main page. They are disabled by default.
+::: details Can I see extracurricular courses too?
+They appear once you turn on the check on the LMS main page.
 :::
 
-## Auto Player
+</div>
+</div>
 
-::: details Will using auto-play cause my attendance to be rejected?
-No. Dotbugi plays lectures at **normal speed (1x) without any speed manipulation or playback time tampering**. Unlike external speed-up programs, it does not change the video speed, so the playback time and study time recorded in the LMS are identical. It fully meets the attendance criteria (90% or more of playback time) and operates exactly as if you manually pressed the play button.
+<div class="guide-row">
+
+## Auto-Play Player
+
+<div class="guide-body guide-faq">
+
+::: details Could my attendance be rejected?
+It plays exactly as if you were watching it yourself, so there are no speed-related attendance issues.
 :::
 
-::: details Auto playback won't start
-The player only appears on course pages (course/view.php). Click the Dotbugi icon in the left sidebar, then press "Start Watching".
+::: details Playback won't start.
+On the course page, click the Dotbugi player in the left menu.
 :::
 
-::: details Does it replay already attended lectures?
-No. Already attended lectures are automatically skipped. Partially watched lectures resume from where you left off.
+::: details Does it replay lectures I already attended?
+They are skipped. A partly watched lecture resumes where you left off.
 :::
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## Google Calendar
 
-::: details Why does it request Google permissions?
-Write access to Google Calendar API is needed to add events. Dotbugi does not access any other data.
+<div class="guide-body guide-faq">
+
+::: details Why is permission needed?
+It is used only to add events to your calendar.
 :::
 
-::: details Events don't appear in my calendar after syncing
+::: details I synced, but the events don't appear.
 Events are added to the primary calendar of the Google account you signed in with, not to a separate Dotbugi calendar. Check that Google Calendar is open with the same account, and that your primary calendar is selected under "My calendars".
 :::
 
-## Other
+</div>
+</div>
 
-::: details Is my personal data sent to external servers?
-No. Dotbugi stores all data in the browser's local storage and does not transmit data to external servers. Communication with Google API only occurs during calendar sync.
+<div class="guide-row">
+
+## Privacy
+
+<div class="guide-body guide-faq">
+
+::: details Is my personal data sent anywhere?
+All data is stored only in your browser. It communicates with Google only when you have connected Google Calendar.
 :::
 
-::: details Badge colors don't match the actual attendance status
-Try **⋮ Menu → Refresh** to fetch the latest data. There may be a delay in LMS data reflection.
-:::
+</div>
+</div>

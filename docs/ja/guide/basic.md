@@ -1,82 +1,92 @@
-# 基本ガイド
+---
+title: はじめる
+---
+
+<div class="guide-row">
 
 ## インストール
 
-1. Chromeウェブストアで**HSU ドットブギ**を検索します。
-2. **Chromeに追加**ボタンをクリックします。
-3. インストール完了後、大学LMS（learn.hansung.ac.kr）にアクセスします。
+<div class="guide-body">
 
-![Chromeウェブストア](/images/web-store.png)
+1. Chromeウェブストアで [HSU ドットブギ](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) を開きます。
+2. **Chromeに追加** を押します。
+3. [大学LMS](https://learn.hansung.ac.kr/) にアクセスします。
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## 初回起動
 
-インストールが完了すると、LMSページの右下にドットブギボタンが表示されます。クリックするとダッシュボードが開きます。
+<div class="guide-body">
 
-![ダッシュボード](/images/onboard.png)
+LMS画面の右下にドットブギボタンが表示されます。押すとダッシュボードが開きます。
+
+<LauncherDrawing />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## ダッシュボード
 
-ダッシュボードは**オンライン講義**、**課題**、**クイズ**の3つのタブで構成されています。
+<div class="guide-body">
 
-各カードには科目名、タイトル、締切日が表示され、状態に応じて色が変わります。
+講義・課題・クイズが締切の近い順に表示されます。項目を押すと該当のページに移動します。
 
-<div style="display:flex;gap:16px;flex-wrap:wrap;">
-<div style="flex:1;min-width:250px;">
+| 表示                                            | 意味                   |
+| ----------------------------------------------- | ---------------------- |
+| <StatusTag kind="done">提出完了</StatusTag>     | 提出・受験・視聴が完了 |
+| <StatusTag kind="open">残り6日</StatusTag>      | 締切まで1日以上        |
+| <StatusTag kind="urgent">残り22時間</StatusTag> | 24時間以内に締切       |
+| <StatusTag kind="closed">締切</StatusTag>       | 期限切れ               |
 
-**オンライン講義**
-
-<table>
-  <thead><tr><th>バッジ</th><th>意味</th></tr></thead>
-  <tbody>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#dcfce7;color:#166534;border:1px solid #86efac;">出席</span></td><td>視聴完了</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:linear-gradient(to right, #93c5fd 0%, #93c5fd 45%, #dbeafe 45%, #dbeafe 100%);color:#1e40af;border:1px solid #93c5fd;">視聴中 · 11日後</span></td><td>一部視聴済み</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">未視聴 · 6日後</span></td><td>未視聴</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#450a0a;color:#fecaca;border:1px solid #7f1d1d;">欠席</span></td><td>期限切れ</td></tr>
-  </tbody>
-</table>
-
-</div>
-<div style="flex:1;min-width:250px;">
-
-**課題 / クイズ**
-
-<table>
-  <thead><tr><th>バッジ</th><th>意味</th></tr></thead>
-  <tbody>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#dcfce7;color:#166534;border:1px solid #86efac;">提出済み</span></td><td>提出/受験完了</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">未提出 · 6日後</span></td><td>締切まで1日以上</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">未受験 · 23時間後</span></td><td>24時間以内</td></tr>
-    <tr><td><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;background:#450a0a;color:#fecaca;border:1px solid #7f1d1d;">未提出 (締切)</span></td><td>期限切れ</td></tr>
-  </tbody>
-</table>
+<img class="guide-shot" src="/images/guide-dashboard.png" alt="ドットブギのダッシュボードのタスク一覧" />
 
 </div>
 </div>
 
-カードをクリックすると、該当の講義/課題/クイズページに直接移動します。
-
-データは**1時間ごと**に自動更新され、ブラウザタブを離れて戻った際も1時間が経過していれば即座に更新されます。すぐに更新したい場合は、右上の **⋮ メニュー → 更新** をクリックしてください。⋮ ボタンに赤い点が表示されている場合、データが古くなっていることを示しています。
-
-![ダッシュボード](/images/tasks.png)
+<div class="guide-row">
 
 ## 自動再生プレーヤー
 
-講義ページの左側に表示されるサイドバーから、未視聴の講義を自動で連続再生できます。
+<div class="guide-body">
 
-1. 講義ページで左側のドットブギトリガーをクリックします。
-2. **受講開始**ボタンを押すと、最初の未視聴講義から自動再生されます。
-3. すべての講義が終わると「受講完了」と表示されます。
+未視聴の講義を順番に続けて再生します。LMSの左メニューにあるドットブギプレーヤーを押すと開きます。
 
-::: tip 出席認定に影響はありませんか？
-ドットブギの自動再生は**倍速や動画操作なしで通常速度（1倍速）で再生**します。ユーザーが直接再生ボタンを押すのと同じように動作するため、LMSの出席認定基準（再生時間90%以上）を正常に満たします。外部の倍速プログラムとは根本的に異なりますので、安心してご利用ください。
-:::
+<PlayerButtonDrawing />
 
-![ダッシュボード](/images/player.png)
+<img class="guide-shot wide" src="/images/guide-player.png" alt="講義を続けて再生するプレーヤー" />
+
+</div>
+</div>
+
+<div class="guide-row">
 
 ## 言語変更
 
-設定タブで한국어、English、中文、日本語から選択できます。
+<div class="guide-body">
 
-|                                        |                                         |
-| -------------------------------------- | --------------------------------------- |
-| ![ダッシュボード](/images/setting.png) | ![ダッシュボード](/images/language.png) |
+ダッシュボードの設定で変更します。選ぶとすぐに反映されます。
+
+<div class="guide-steps">
+<div>
+
+<span class="guide-step">1.</span> ⋯ を押して **設定** を開きます。
+
+<MenuDrawing target="settings" />
+
+</div>
+<div>
+
+<span class="guide-step">2.</span> **言語** を押して一つ選びます。
+
+<LanguageDrawing />
+
+</div>
+</div>
+
+</div>
+</div>
