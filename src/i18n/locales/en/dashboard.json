@@ -156,7 +156,6 @@
   },
   "panel": {
     "loginTitle": "Login required",
-    "loginDesc": "Tasks load after you log in",
     "openLms": "Open LMS"
   }
 }

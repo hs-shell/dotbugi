@@ -154,7 +154,6 @@
   },
   "panel": {
     "loginTitle": "ログインが必要です",
-    "loginDesc": "ログインするとタスクを読み込みます",
     "openLms": "LMSを開く"
   }
 }
