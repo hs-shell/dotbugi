@@ -43,6 +43,8 @@ LMS 页面右下角会出现돋부기按钮。点击即可打开仪表盘。
 | <StatusTag kind="urgent">还剩 22 小时</StatusTag> | 24 小时内截止          |
 | <StatusTag kind="closed">已截止</StatusTag>       | 期限已过               |
 
+上次打开之后新增的任务会显示 **NEW**。剩余任务数也会显示在浏览器工具栏的돋부기图标上。
+
 <img class="guide-shot" src="/images/guide-dashboard.png" alt="돋부기仪表盘中的任务列表" />
 
 </div>

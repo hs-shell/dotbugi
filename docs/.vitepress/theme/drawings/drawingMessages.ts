@@ -2,6 +2,8 @@ import type { SiteLang } from '../paths';
 
 export interface DrawingMessages {
   launcher: { label: string; callout: string };
+  /** turned: 라틴 문자라 손잡이 글자를 눕힌다 */
+  sidePanel: { label: string; callout: string; close: string; turned?: boolean };
   player: { label: string; chip: string; count: string; callout: string };
   expired: { label: string; tag: string; text: string; action: string; callout: string };
   courses: { label: string; names: [string, string, string]; shown: string; hidden: string };
@@ -17,6 +19,7 @@ export interface DrawingMessages {
 export const drawingMessages: Record<SiteLang, DrawingMessages> = {
   'ko-KR': {
     launcher: { label: 'LMS 화면 오른쪽 아래에 있는 돋부기 버튼의 위치', callout: '돋부기 버튼' },
+    sidePanel: { label: 'LMS 화면 오른쪽에 열린 사이드 패널과 손잡이', callout: '손잡이', close: '닫기' },
     player: {
       label: 'LMS 왼쪽 메뉴 아래에 있는 플레이어 버튼의 위치',
       chip: '돋부기 플레이어',
@@ -58,6 +61,12 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
   },
   'en-US': {
     launcher: { label: 'Where the Dotbugi button is, at the bottom right of the LMS', callout: 'Dotbugi button' },
+    sidePanel: {
+      label: 'The side panel open on the right of the LMS, with its handle',
+      callout: 'Handle',
+      close: 'Close',
+      turned: true,
+    },
     player: {
       label: 'Where the player button is, at the bottom of the left menu of the LMS',
       chip: 'Dotbugi player',
@@ -99,6 +108,7 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
   },
   'ja-JP': {
     launcher: { label: 'LMS画面の右下にあるドットブギボタンの位置', callout: 'ドットブギボタン' },
+    sidePanel: { label: 'LMS画面の右側に開いたサイドパネルと取っ手', callout: '取っ手', close: '閉じる' },
     player: {
       label: 'LMSの左メニューの下にあるプレーヤーボタンの位置',
       chip: 'ドットブギプレーヤー',
@@ -140,6 +150,7 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
   },
   'zh-CN': {
     launcher: { label: '돋부기按钮在 LMS 页面右下角的位置', callout: '돋부기按钮' },
+    sidePanel: { label: 'LMS 页面右侧打开的侧边栏和拉手', callout: '拉手', close: '关闭' },
     player: {
       label: '播放器按钮在 LMS 左侧菜单下方的位置',
       chip: '돋부기播放器',

@@ -9,6 +9,7 @@ import LauncherDrawing from './drawings/LauncherDrawing.vue';
 import MenuDrawing from './drawings/MenuDrawing.vue';
 import PlayerButtonDrawing from './drawings/PlayerButtonDrawing.vue';
 import RefreshDrawing from './drawings/RefreshDrawing.vue';
+import SidePanelDrawing from './drawings/SidePanelDrawing.vue';
 import HomeLanding from './HomeLanding.vue';
 import Layout from './Layout.vue';
 import StatusTag from './StatusTag.vue';
@@ -27,6 +28,7 @@ const globalComponents = {
   MenuDrawing,
   PlayerButtonDrawing,
   RefreshDrawing,
+  SidePanelDrawing,
 };
 
 export default {

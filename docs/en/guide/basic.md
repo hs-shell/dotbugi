@@ -43,6 +43,8 @@ Lectures, assignments, and quizzes are listed nearest deadline first. Click an i
 | <StatusTag kind="urgent">22 hours left</StatusTag> | Due within 24 hours                |
 | <StatusTag kind="closed">Expired</StatusTag>       | The deadline has passed            |
 
+Tasks added since you last opened the dashboard are marked **NEW**. The number of remaining tasks also appears on the Dotbugi icon in the browser toolbar.
+
 <img class="guide-shot" src="/images/guide-dashboard.png" alt="Task list in the Dotbugi dashboard" />
 
 </div>

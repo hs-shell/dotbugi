@@ -30,6 +30,17 @@ Search by course name or title at the top, and use the filter to choose course, 
 
 <div class="guide-row">
 
+## Lectures with no due date
+
+<div class="guide-body">
+
+Lectures without a viewing period are hidden at first. Click **Show** at the bottom of the list, or turn them on under **Show** in the filter. The choice also applies to the player.
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## Hiding Tasks
 
 <div class="guide-body">
@@ -37,6 +48,22 @@ Search by course name or title at the top, and use the filter to choose course, 
 **Right-click** a task and select Hide this task. Show hidden tasks again under **Hidden Tasks** in Settings.
 
 <img class="guide-shot" src="/images/guide-hide.png" alt="The hide menu opened by right-clicking a task" />
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## Side panel
+
+<div class="guide-body">
+
+Keep the dashboard open on the right of the browser. It stays open when you change pages.
+
+1. In Settings, choose **Side panel** under **Dashboard location**.
+2. Open and close it with the handle on the right of the LMS, or with the Dotbugi icon in the toolbar.
+
+<SidePanelDrawing />
 
 </div>
 </div>

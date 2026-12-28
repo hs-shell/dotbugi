@@ -13,7 +13,7 @@ You can use it on Chromium-based browsers such as **Edge**, **Brave**, and **Dia
 :::
 
 ::: details The Dotbugi button doesn't appear.
-Check that you are logged in to the LMS. If you have just installed it, refresh the page.
+Check that you are logged in to the LMS. If you have just installed it, refresh the page. If the dashboard location is the side panel, a handle on the right of the page replaces the button.
 :::
 
 </div>

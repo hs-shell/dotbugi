@@ -43,6 +43,8 @@ LMS画面の右下にドットブギボタンが表示されます。押すと�
 | <StatusTag kind="urgent">残り22時間</StatusTag> | 24時間以内に締切       |
 | <StatusTag kind="closed">締切</StatusTag>       | 期限切れ               |
 
+前回開いた後に追加されたタスクには **NEW** が付きます。残りのタスク数は、ブラウザのツールバーのドットブギアイコンにも表示されます。
+
 <img class="guide-shot" src="/images/guide-dashboard.png" alt="ドットブギのダッシュボードのタスク一覧" />
 
 </div>

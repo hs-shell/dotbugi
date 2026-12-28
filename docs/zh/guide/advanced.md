@@ -30,6 +30,17 @@ title: 详细用法
 
 <div class="guide-row">
 
+## 无期限课程
+
+<div class="guide-body">
+
+没有观看期限的课程默认隐藏。点击列表最下方的 **显示**，或在筛选的 **显示** 中开启。该设置也适用于播放器。
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 隐藏任务
 
 <div class="guide-body">
@@ -37,6 +48,22 @@ title: 详细用法
 **右键点击** 任务并选择“隐藏此任务”。已隐藏的任务可在设置的 **已隐藏的任务** 中重新显示。
 
 <img class="guide-shot" src="/images/guide-hide.png" alt="右键点击任务打开的隐藏菜单" />
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## 侧边栏
+
+<div class="guide-body">
+
+将仪表盘固定在浏览器右侧，切换页面时也不会关闭。
+
+1. 在设置的 **看板位置** 中选择 **侧边栏**。
+2. 用 LMS 页面右侧的拉手或工具栏的돋부기图标打开和关闭。
+
+<SidePanelDrawing />
 
 </div>
 </div>
