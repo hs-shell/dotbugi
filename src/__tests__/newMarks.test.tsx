@@ -112,7 +112,7 @@ const go = async (screen: 'list' | 'week' | 'settings') => {
 const marked = () =>
   [...container.querySelectorAll('span')]
     .filter((s) => s.textContent === 'NEW')
-    .map((tag) => tag.parentElement!.previousElementSibling!.textContent);
+    .map((tag) => tag.parentElement!.parentElement!.children[1].textContent);
 
 const old = assign('old', DUE);
 const fresh = assign('fresh', DUE);

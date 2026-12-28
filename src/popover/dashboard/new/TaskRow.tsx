@@ -26,11 +26,11 @@ interface TaskRowProps extends TaskRowActions {
 }
 
 const ROW =
-  'grid min-h-[56px] w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_auto] items-start gap-[10px] px-[16px] py-[8px] text-left';
+  'grid min-h-[56px] w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_auto] content-start items-start gap-x-[10px] px-[16px] py-[8px] text-left';
 
 /** 모든 언어에서 같은 글자다 */
 const NEW_TAG = (
-  <span className="flex h-[16px] shrink-0 items-center bg-[#26211c] px-[4px] pt-[1px] text-[10px] font-bold leading-none text-white">
+  <span className="mr-[5px] flex h-[16px] shrink-0 items-center bg-[#26211c] px-[4px] pt-[1px] text-[10px] font-bold leading-none text-white">
     NEW
   </span>
 );
@@ -42,34 +42,30 @@ export default function TaskRow(props: TaskRowProps) {
   const open = openId === task.id;
   const showNote = week || tone !== 'left' || isExpired(task, now);
   const kind = t(`kind.${task.kind}`);
-  const newTag = isNew(task) && NEW_TAG;
 
   const content = (
     <>
       <span className="pt-[1px] text-[14px]">{timeLabel(task, now, t)}</span>
-      <span className="flex min-w-0 flex-col gap-[1px]">
-        <span className="text-[15px] font-semibold leading-[1.35] [overflow-wrap:anywhere]">{task.title}</span>
-        {week ? (
-          <span className={`text-[12px] text-[#625a52] ${newTag ? 'flex items-center gap-[5px]' : ''}`}>
-            {newTag}
-            <span className="min-w-0">
-              {task.courseTitle} · {kind}
-            </span>
-          </span>
-        ) : (
-          <span className="mt-[2px] flex items-center gap-[5px] text-[12px] text-[#625a52]">
-            {newTag}
-            <span
-              className={`flex h-[16px] shrink-0 items-center border px-[3px] pt-[1px] text-[10px] font-medium leading-none ${TONE_BOX[tone]}`}
-            >
-              {kind}
-            </span>
-            <span className="relative top-[0.75px] min-w-0">{task.courseTitle}</span>
-          </span>
-        )}
-      </span>
+      <span className="text-[15px] font-semibold leading-[1.35] [overflow-wrap:anywhere]">{task.title}</span>
       <span className={`pt-[3px] text-[12px] font-semibold ${TONE_TEXT[tone]}`}>
         {showNote ? noteLabel(task, now, t) : ''}
+      </span>
+      {/* 종류 이름이 긴 언어에서도 과목명이 한 줄에 들어가도록 남은 시간 칸 아래까지 쓴다 */}
+      <span
+        className={`col-span-2 col-start-2 flex min-w-0 items-center text-[12px] text-[#625a52] ${week ? 'mt-[1px]' : 'mt-[3px]'}`}
+      >
+        {isNew(task) && NEW_TAG}
+        {!week && (
+          <span
+            className={`mr-[5px] flex h-[16px] shrink-0 items-center border px-[3px] pt-[1px] text-[10px] font-medium leading-none ${TONE_BOX[tone]}`}
+          >
+            {kind}
+          </span>
+        )}
+        <span title={task.courseTitle} className={`min-w-0 truncate ${week ? '' : 'relative top-[0.75px]'}`}>
+          {task.courseTitle}
+        </span>
+        {week && <span className="shrink-0 whitespace-pre"> · {kind}</span>}
       </span>
     </>
   );
