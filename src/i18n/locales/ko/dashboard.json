@@ -1,0 +1,111 @@
+{
+  "view": {
+    "label": "보기 방식",
+    "list": "목록",
+    "week": "주간"
+  },
+  "header": {
+    "search": "검색",
+    "searchPlaceholder": "과목이나 제목",
+    "filter": "필터",
+    "refresh": "새로고침",
+    "more": "더보기",
+    "sync": "캘린더 동기화",
+    "settings": "설정"
+  },
+  "filter": {
+    "applied": "적용된 필터",
+    "remove": "{{name}} 필터 해제",
+    "course": "과목",
+    "due": "마감",
+    "status": "상태",
+    "dated": "기한 있음",
+    "undated": "기한 없음",
+    "todo": "미완료",
+    "done": "완료"
+  },
+  "tabs": {
+    "label": "종류",
+    "all": "전체",
+    "vod": "강의",
+    "assign": "과제",
+    "quiz": "퀴즈"
+  },
+  "kind": {
+    "vod": "강의",
+    "assign": "과제",
+    "quiz": "퀴즈"
+  },
+  "mark": {
+    "vod": "강",
+    "assign": "과",
+    "quiz": "퀴"
+  },
+  "group": {
+    "today": "오늘",
+    "tomorrow": "내일",
+    "dayAfter": "모레",
+    "inDays": "{{count}}일 뒤",
+    "later": "7일 이후",
+    "undated": "기한 없음",
+    "expired": "지난 마감"
+  },
+  "row": {
+    "daysLeft": "{{count}}일 남음",
+    "noTime": "없음",
+    "submitted": "제출 완료",
+    "attended": "출석",
+    "unwatched": "미시청",
+    "undated": "기한 없음",
+    "expired": "마감"
+  },
+  "list": {
+    "noMatch": "해당하는 할 일이 없습니다",
+    "allDone": "모두 완료했어요!",
+    "allDoneDesc": "남은 강의, 과제, 퀴즈가 없습니다",
+    "mascot": "돋보기 얼굴을 한 돋부기 캐릭터"
+  },
+  "done": {
+    "title": "완료",
+    "count": "{{count}}개",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "close": "완료 목록 닫기"
+  },
+  "week": {
+    "thisWeek": "이번 주",
+    "wholeWeek": "이번 주 전체",
+    "dayDue": "{{day}} 마감",
+    "searchResults": "검색 결과 {{count}}개",
+    "nothingDue": "마감이 없습니다",
+    "noItems": "없음",
+    "rest": "표에 없는 일: {{list}}",
+    "restExpired": "지난 마감 {{count}}",
+    "restLater": "7일 이후 {{count}}",
+    "restUndated": "기한 없음 {{count}}"
+  },
+  "hide": {
+    "hidden": "숨겼습니다",
+    "undo": "되돌리기"
+  },
+  "settings": {
+    "title": "설정",
+    "back": "할 일로 돌아가기",
+    "design": "화면 디자인",
+    "newDesign": "새 디자인",
+    "newDesignDesc": "마감순 목록과 주간 표",
+    "classicDesign": "이전 디자인",
+    "classicDesignDesc": "카드 목록과 하단 탭",
+    "designNote": "대시보드와 강의 플레이어에 함께 적용됩니다",
+    "useNew": "새 디자인 사용",
+    "calendar": "Google Calendar 연동",
+    "show": "다시 표시",
+    "kakao": "카카오톡 오픈채팅",
+    "newTab": "새 탭",
+    "email": "이메일",
+    "zip": "ZIP 파일",
+    "saved": "저장됨",
+    "starTitle": "수사비는\n별 하나면 됩니다",
+    "starAction": "GitHub에 별 남기기"
+  }
+}

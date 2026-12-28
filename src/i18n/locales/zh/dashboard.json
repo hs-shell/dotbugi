@@ -1,0 +1,111 @@
+{
+  "view": {
+    "label": "视图",
+    "list": "列表",
+    "week": "周视图"
+  },
+  "header": {
+    "search": "搜索",
+    "searchPlaceholder": "课程或标题",
+    "filter": "筛选",
+    "refresh": "刷新",
+    "more": "更多",
+    "sync": "同步日历",
+    "settings": "设置"
+  },
+  "filter": {
+    "applied": "已应用的筛选",
+    "remove": "取消筛选 {{name}}",
+    "course": "课程",
+    "due": "截止",
+    "status": "状态",
+    "dated": "有期限",
+    "undated": "无期限",
+    "todo": "未完成",
+    "done": "已完成"
+  },
+  "tabs": {
+    "label": "类型",
+    "all": "全部",
+    "vod": "课程",
+    "assign": "作业",
+    "quiz": "测验"
+  },
+  "kind": {
+    "vod": "课程",
+    "assign": "作业",
+    "quiz": "测验"
+  },
+  "mark": {
+    "vod": "课",
+    "assign": "作",
+    "quiz": "测"
+  },
+  "group": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "dayAfter": "后天",
+    "inDays": "{{count}}天后",
+    "later": "7天以后",
+    "undated": "无期限",
+    "expired": "已过期"
+  },
+  "row": {
+    "daysLeft": "剩余{{count}}天",
+    "noTime": "无",
+    "submitted": "已提交",
+    "attended": "出勤",
+    "unwatched": "未观看",
+    "undated": "无期限",
+    "expired": "已截止"
+  },
+  "list": {
+    "noMatch": "没有符合的任务",
+    "allDone": "全部完成了！",
+    "allDoneDesc": "没有剩余的课程、作业和测验",
+    "mascot": "放大镜脸的角色 Dotbugi"
+  },
+  "done": {
+    "title": "完成",
+    "count": "{{count}}个",
+    "expand": "展开",
+    "collapse": "收起",
+    "close": "关闭完成列表"
+  },
+  "week": {
+    "thisWeek": "本周",
+    "wholeWeek": "查看整周",
+    "dayDue": "{{day}}截止",
+    "searchResults": "搜索结果{{count}}个",
+    "nothingDue": "没有截止项",
+    "noItems": "无",
+    "rest": "表外任务：{{list}}",
+    "restExpired": "已过期{{count}}",
+    "restLater": "7天以后{{count}}",
+    "restUndated": "无期限{{count}}"
+  },
+  "hide": {
+    "hidden": "已隐藏",
+    "undo": "撤销"
+  },
+  "settings": {
+    "title": "设置",
+    "back": "返回任务",
+    "design": "界面设计",
+    "newDesign": "新版设计",
+    "newDesignDesc": "按截止时间排列的列表和周表",
+    "classicDesign": "旧版设计",
+    "classicDesignDesc": "卡片列表和底部标签",
+    "designNote": "同时应用于看板和课程播放器",
+    "useNew": "使用新版设计",
+    "calendar": "Google Calendar 连接",
+    "show": "重新显示",
+    "kakao": "KakaoTalk 公开聊天",
+    "newTab": "新标签页",
+    "email": "邮件",
+    "zip": "ZIP 文件",
+    "saved": "已保存",
+    "starTitle": "调查费\n一颗星就够了",
+    "starAction": "在 GitHub 上加星"
+  }
+}

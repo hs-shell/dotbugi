@@ -1,0 +1,113 @@
+{
+  "view": {
+    "label": "View",
+    "list": "List",
+    "week": "Week"
+  },
+  "header": {
+    "search": "Search",
+    "searchPlaceholder": "Course or title",
+    "filter": "Filter",
+    "refresh": "Refresh",
+    "more": "More",
+    "sync": "Sync calendar",
+    "settings": "Settings"
+  },
+  "filter": {
+    "applied": "Applied filters",
+    "remove": "Remove filter {{name}}",
+    "course": "Course",
+    "due": "Due",
+    "status": "Status",
+    "dated": "Has due date",
+    "undated": "No due date",
+    "todo": "To do",
+    "done": "Done"
+  },
+  "tabs": {
+    "label": "Type",
+    "all": "All",
+    "vod": "Videos",
+    "assign": "Assignments",
+    "quiz": "Quizzes"
+  },
+  "kind": {
+    "vod": "Video",
+    "assign": "Assignment",
+    "quiz": "Quiz"
+  },
+  "mark": {
+    "vod": "V",
+    "assign": "A",
+    "quiz": "Q"
+  },
+  "group": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "dayAfter": "In 2 days",
+    "inDays": "In {{count}} days",
+    "later": "In 7+ days",
+    "undated": "No due date",
+    "expired": "Past due"
+  },
+  "row": {
+    "daysLeft": "{{count}}d left",
+    "noTime": "None",
+    "submitted": "Submitted",
+    "attended": "Attended",
+    "unwatched": "Unwatched",
+    "undated": "No due date",
+    "expired": "Closed"
+  },
+  "list": {
+    "noMatch": "No matching tasks",
+    "allDone": "All done!",
+    "allDoneDesc": "No videos, assignments or quizzes left",
+    "mascot": "Dotbugi, a character with a magnifying glass face"
+  },
+  "done": {
+    "title": "Done",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "expand": "Show",
+    "collapse": "Hide",
+    "close": "Close done list"
+  },
+  "week": {
+    "thisWeek": "This week",
+    "wholeWeek": "Whole week",
+    "dayDue": "Due: {{day}}",
+    "searchResults_one": "{{count}} result",
+    "searchResults_other": "{{count}} results",
+    "nothingDue": "Nothing due",
+    "noItems": "nothing",
+    "rest": "Not in table: {{list}}",
+    "restExpired": "past due {{count}}",
+    "restLater": "later {{count}}",
+    "restUndated": "no date {{count}}"
+  },
+  "hide": {
+    "hidden": "Task hidden",
+    "undo": "Undo"
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back to tasks",
+    "design": "Design",
+    "newDesign": "New design",
+    "newDesignDesc": "Deadline list and week table",
+    "classicDesign": "Previous design",
+    "classicDesignDesc": "Card list and bottom tabs",
+    "designNote": "Applies to both the dashboard and the video player",
+    "useNew": "Use the new design",
+    "calendar": "Google Calendar",
+    "show": "Show again",
+    "kakao": "KakaoTalk open chat",
+    "newTab": "New tab",
+    "email": "Email",
+    "zip": "ZIP file",
+    "saved": "Saved",
+    "starTitle": "Our fee is\njust one star",
+    "starAction": "Star us on GitHub"
+  }
+}
