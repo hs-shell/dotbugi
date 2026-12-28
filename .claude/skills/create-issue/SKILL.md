@@ -2,7 +2,7 @@
 description: Use when the user asks to "create an issue" / "이슈 만들어", "report a bug" / "버그 등록", "open a feature request issue" / "기능 제안 이슈", "add a task" / "작업 추가", etc., or when new work or a report must be registered as a GitHub Issue
 ---
 
-Create a GitHub Issue by **filling in the issue template (`.github/ISSUE_TEMPLATE/`) as is**. (Repository: `hs-shell/dotbugi`) Write the title and body in English.
+Create a GitHub Issue by **filling in the issue template (`.github/ISSUE_TEMPLATE/`) as is**. (Repository: `hs-shell/dotbugi`) Write the title and body in English by default, or in Korean when the user explicitly asks for it.
 
 `gh issue create` does not apply YAML form templates, so read the template file and render the same body the web form would produce.
 
@@ -29,7 +29,7 @@ If there is a similar issue, show it to the user and ask whether to create a new
 1. Read the template file.
 2. Convert the `body:` items into what the GitHub form would output.
    - Do not include `markdown` (guidance text).
-   - `textarea`/`input`/`dropdown` → the answer, in English, under `### <label>`. An empty optional field is `_No response_`.
+   - `textarea`/`input`/`dropdown` → the answer, in the language of the issue, under `### <label>`. Keep logs and error messages verbatim, apart from the personal details removed in step 4 below; do not translate them. An empty optional field is `_No response_`.
    - `checkboxes` (validations) → `- [x] <option>`. Mark `x` only for what was actually checked, and ask the user about required items you could not check.
    - For fields with `render:`, wrap them in a code block of that language.
 3. Do not leave `required: true` fields empty; ask the user and fill them in.

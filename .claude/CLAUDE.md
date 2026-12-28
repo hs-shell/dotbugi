@@ -24,7 +24,7 @@
 - Branch strategy: GitHub Flow (main + feature branch).
 - Branch naming: `<type>/<short-description>` (e.g. `fix/vod-parse`; an issue number may be included: `fix/123-vod-parse`).
 - Commit messages: **Conventional Commits** (the allowed types are defined in `.github/workflows/pr-title.yml`: `feat`/`fix`/`docs`/`refactor`/`perf`/`test`/`chore`/`ci`/`style`/`build`/`revert`).
-- Language: issues, PR titles/bodies, commit messages, internal docs and new test descriptions are written in English. Code comments stay Korean, and Claude still answers the user in the user's language.
+- Language: issues, PR titles/bodies, commit messages, internal docs and new test descriptions are written in English by default. An issue may be written in Korean when the user explicitly asks for it. Code comments stay Korean, and Claude still answers the user in the user's language.
 - Create a PR: `/create-pr`. Apply reviews: `/apply-pr-reviews`. Catch up with main and resolve conflicts: `/rebase`.
 - **Only squash merge is allowed.** The squash commit title = PR title stays on main and **release-please reads it to compute the version**, so **PR titles must be Conventional Commits**.
 
