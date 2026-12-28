@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Vod, Assign, Quiz, CourseBase } from '@/types';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
-import { isCurrentDateByDate, isCurrentDateInRange } from '@/lib/utils';
+import { filterItemsForDisplay, filterVodsForDisplay } from '@/lib/displayFilter';
 import { makeItemKey, makeVodKey } from '@/lib/generateKey';
 import { mergeVodWithAttendance, mergeDueDateItems } from '@/lib/transformCourseData';
 import { deduplicateInto } from '@/lib/deduplicateInto';
@@ -19,17 +19,6 @@ import {
   setLastRequestTime,
   clearLastRequestTime,
 } from '@/lib/cache';
-
-const skipDateFilter = !!import.meta.env.VITE_MOCK_SKIP_DATE_FILTER;
-
-function filterVodsForDisplay(vods: Vod[]): Vod[] {
-  // 열람 기간이 없는 강의도 남긴다. 보일지는 화면(useDashboard)에서 설정에 따라 정한다
-  return skipDateFilter ? vods : vods.filter((v) => v.range === null || isCurrentDateInRange(v.range));
-}
-
-function filterItemsForDisplay<T extends { dueDate: string | null }>(items: T[]): T[] {
-  return skipDateFilter ? items : items.filter((item) => item.dueDate === null || isCurrentDateByDate(item.dueDate));
-}
 
 function ofCourses<T extends { courseId: string }>(items: T[], courses: CourseBase[]): T[] {
   const ids = new Set(courses.map((c) => c.courseId));

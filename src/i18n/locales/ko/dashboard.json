@@ -111,6 +111,11 @@
     "classicDesign": "이전 디자인",
     "classicDesignDesc": "카드 목록과 하단 탭",
     "designNote": "대시보드와 강의 플레이어에 함께 적용됩니다",
+    "place": "대시보드 위치",
+    "placePage": "LMS 화면 위",
+    "placePageDesc": "돋부기 버튼 위에 창으로 열림",
+    "placeSide": "사이드 패널",
+    "placeSideDesc": "브라우저 오른쪽에 열리고 페이지를 옮겨도 유지됨",
     "useNew": "새 디자인 사용",
     "calendar": "Google Calendar 연동",
     "show": "다시 표시",
@@ -142,5 +147,14 @@
     "olderDesc": "제목, 시간, 색이 할 일과 같습니다. 직접 만든 일정이면 선택하지 않습니다.",
     "note": "남은 할 일은 캘린더 동기화로 다시 추가할 수 있습니다.",
     "confirm": "{{count}}개 삭제"
+  },
+  "handle": {
+    "open": "열기",
+    "close": "닫기"
+  },
+  "panel": {
+    "loginTitle": "LMS 로그인이 필요합니다",
+    "loginDesc": "로그인하면 할 일을 불러옵니다",
+    "openLms": "LMS 열기"
   }
 }

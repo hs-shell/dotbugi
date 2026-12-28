@@ -8,6 +8,7 @@ import { createShadowRoot } from '@/popover/lib/createShadowRoot';
 import { ShadowRootContext } from '@/popover/lib/ShadowRootContext';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import PlayerApp from '@/popover/player/App';
+import { mountSideHandle } from '@/popover/handle/mountSideHandle';
 import { injectCourseToggles } from '@/lib/injectCourseToggles';
 import { injectCourseStatus } from '@/lib/courseStatus';
 import { relayConnectRequest } from '@/lib/mcpConnect/relayConnectRequest';
@@ -66,6 +67,11 @@ if (footer && url === HANSUNG_URL) {
       </React.StrictMode>
     </ShadowRootContext.Provider>
   );
+}
+
+// 사이드 패널을 쓰면 모든 LMS 페이지에 손잡이를 둔다 (쓰지 않으면 아무것도 그리지 않는다)
+if (url.startsWith(HANSUNG_URL)) {
+  mountSideHandle(styles);
 }
 
 const isCoursePage = url.includes('/course/view.php?id=') && url.startsWith(HANSUNG_URL);

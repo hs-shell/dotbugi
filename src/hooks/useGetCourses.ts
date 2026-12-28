@@ -20,7 +20,11 @@ const ENV_MOCK_COURSES = import.meta.env.VITE_MOCK ? getMockCourses() : null;
 
 // onInitialized: 과목 목록과 추적 과목이 처음 정해진 시점에 추적 과목·전체 과목으로 호출된다 (초기 데이터 로드 연결용).
 // 마운트 effect 의존성이므로 안정된 참조(useCallback)여야 한다 — 매 렌더 새 함수면 DOM 파싱·저장이 반복된다.
-export const useGetCourses = (onInitialized?: (trackedCourses: CourseBase[], allCourses: CourseBase[]) => void) => {
+export const useGetCourses = (
+  onInitialized?: (trackedCourses: CourseBase[], allCourses: CourseBase[]) => void,
+  // 강좌 목록을 읽을 문서. 확장 페이지(사이드 패널)는 가져온 LMS 메인 페이지를 넘긴다
+  root: Document = document
+) => {
   const [allCourses, setAllCourses] = useState<CourseBase[]>(() => ENV_MOCK_COURSES ?? []);
   const [trackedCourseIds, setTrackedCourseIdsState] = useState<string[] | null>(
     () => ENV_MOCK_COURSES?.map((c) => c.courseId) ?? null
@@ -90,9 +94,9 @@ export const useGetCourses = (onInitialized?: (trackedCourses: CourseBase[], all
       return;
     }
 
-    const parsed = parseCoursesFromDOM(document);
+    const parsed = parseCoursesFromDOM(root);
     initCourses(parsed);
-  }, [onInitialized]);
+  }, [onInitialized, root]);
 
   // DOM 토글에서 trackedCourseIds가 변경되면 React 상태 동기화
   useEffect(() => {

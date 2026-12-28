@@ -1,5 +1,6 @@
 import { markDesignChoicePending } from '@/lib/designChoice';
 import { registerConnectListener } from '@/lib/mcpConnect/registerConnectListener';
+import { registerSidePanel } from '@/lib/sidePanel/registerSidePanel';
 import { clearWebAuthToken, getWebAuthToken, isGoogleChrome } from '@/lib/webAuthFlow';
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -57,3 +58,4 @@ chrome.action.onClicked.addListener(() => {
 });
 
 registerConnectListener();
+registerSidePanel();

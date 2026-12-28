@@ -111,6 +111,11 @@
     "classicDesign": "旧版设计",
     "classicDesignDesc": "卡片列表和底部标签",
     "designNote": "同时应用于看板和课程播放器",
+    "place": "看板位置",
+    "placePage": "LMS页面上",
+    "placePageDesc": "在 Dotbugi 按钮上方以窗口打开",
+    "placeSide": "侧边栏",
+    "placeSideDesc": "在浏览器右侧打开，切换页面时保持显示",
     "useNew": "使用新版设计",
     "calendar": "Google Calendar 连接",
     "show": "重新显示",
@@ -142,5 +147,14 @@
     "olderDesc": "标题、时间和颜色与任务相同。如果是您自己创建的日程，请不要勾选。",
     "note": "剩余的任务可以通过日历同步重新添加。",
     "confirm": "删除{{count}}个"
+  },
+  "handle": {
+    "open": "打开",
+    "close": "关闭"
+  },
+  "panel": {
+    "loginTitle": "需要登录 LMS",
+    "loginDesc": "登录后加载任务",
+    "openLms": "打开 LMS"
   }
 }

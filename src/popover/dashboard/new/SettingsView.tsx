@@ -10,6 +10,7 @@ import { downloadLogs } from '@/lib/logger';
 import CalendarDeleteRow from './CalendarDeleteRow';
 import CalendarDeleteView from './CalendarDeleteView';
 import DesignRadios from './DesignRadios';
+import PlaceRadios from './PlaceRadios';
 import SettingsRow, { ROW_CLASS } from './SettingsRow';
 import StarBanner from './StarBanner';
 
@@ -54,6 +55,7 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
       </header>
       <main className="min-h-0 flex-1 overflow-y-auto">
         <DesignRadios />
+        <PlaceRadios />
         <SettingsRow
           label={t('common:language')}
           value={SUPPORTED_LANGUAGES.find((l) => l.code === i18n.language)?.label}

@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         // manifest 에 선언되지 않는 확장 페이지는 input 으로 등록해야 crx 플러그인이 빌드한다
         // (dotbugi-mcp 연결 확인 창 — 경로는 src/lib/mcpConnect/constants.ts 의 CONNECT_PAGE_PATH 와 동일)
-        input: { connect: 'src/connect/index.html' },
+        input: { connect: 'src/connect/index.html', sidepanel: 'src/sidepanel/index.html' },
         output: {
           codeSplitting: {
             groups: [

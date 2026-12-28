@@ -113,6 +113,11 @@
     "classicDesign": "Previous design",
     "classicDesignDesc": "Card list and bottom tabs",
     "designNote": "Applies to both the dashboard and the video player",
+    "place": "Dashboard location",
+    "placePage": "On the LMS page",
+    "placePageDesc": "Opens in a window above the Dotbugi button",
+    "placeSide": "Side panel",
+    "placeSideDesc": "Opens on the right of the browser and stays across pages",
     "useNew": "Use the new design",
     "calendar": "Google Calendar",
     "show": "Show again",
@@ -144,5 +149,14 @@
     "olderDesc": "Title, time and color match a task. Leave unticked if you made the event yourself.",
     "note": "You can add remaining tasks again with calendar sync.",
     "confirm": "Delete {{count}}"
+  },
+  "handle": {
+    "open": "Open",
+    "close": "Close"
+  },
+  "panel": {
+    "loginTitle": "LMS login required",
+    "loginDesc": "Tasks load after you log in",
+    "openLms": "Open LMS"
   }
 }
