@@ -1,6 +1,6 @@
 import type { CourseKey, ScreenMessages, TaskKey } from './screenMessages';
 
-export type DashboardView = 'list' | 'filter' | 'undated' | 'undatedFilter' | 'hide';
+export type DashboardView = 'list' | 'filter' | 'undated' | 'undatedFilter' | 'hide' | 'download';
 
 export interface SceneTask {
   key: TaskKey;
@@ -69,6 +69,7 @@ const FULL_LIST: Scene = { groups: [TODAY, TOMORROW, DAY_AFTER], counts: ALL_COU
 export const DASHBOARD_SCENES: Record<DashboardView, Scene> = {
   list: FULL_LIST,
   hide: FULL_LIST,
+  download: FULL_LIST,
   filter: { groups: [DAY_AFTER, LATER], counts: { all: 3, vod: 0, assign: 2, quiz: 1 }, done: 'one' },
   undated: { groups: [IN_SIX_DAYS, LATER, UNDATED], counts: ALL_COUNTS, done: 'three' },
   undatedFilter: { groups: [TODAY, TOMORROW], counts: { ...ALL_COUNTS, all: 11, vod: 4 }, done: 'three' },

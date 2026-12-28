@@ -12,6 +12,8 @@ const props = defineProps<{ view: DashboardView; label: string }>();
 const { siteLang } = useSiteLang();
 const msg = computed(() => screenMessages[siteLang.value]);
 const scene = computed(() => DASHBOARD_SCENES[props.view]);
+/** 우클릭 메뉴를 연 할 일 */
+const menuTask = computed(() => ({ hide: 'erd', download: 'week7' })[props.view as string]);
 const showsFilter = computed(() => props.view === 'filter' || props.view === 'undatedFilter');
 
 const TABS = ['all', 'vod', 'assign', 'quiz'] as const;
@@ -56,12 +58,7 @@ const formatDate = (date: number) =>
           <b>{{ msg.days[group.day] }}</b>
           <span v-if="group.date">{{ formatDate(group.date) }}</span>
         </div>
-        <div
-          v-for="task in group.tasks"
-          :key="task.key"
-          class="task"
-          :class="{ picked: view === 'hide' && task.key === 'erd' }"
-        >
+        <div v-for="task in group.tasks" :key="task.key" class="task" :class="{ picked: task.key === menuTask }">
           <span>{{ task.time ?? msg.noTime }}</span>
           <div class="title">{{ msg.tasks[task.key] }}</div>
           <span class="left">{{ task.left ? msg.left[task.left] : '' }}</span>
@@ -70,7 +67,10 @@ const formatDate = (date: number) =>
             <span class="tag" :class="{ urgent: task.left }">{{ msg.kinds[task.kind] }}</span>
             <span>{{ msg.courses[task.course] }}</span>
           </div>
-          <span v-if="view === 'hide' && task.key === 'erd'" class="menu">{{ msg.hideTask }}</span>
+          <div v-if="task.key === menuTask" class="menu">
+            <div v-if="view === 'download'">{{ msg.downloadAll }}</div>
+            <div>{{ msg.hideTask }}</div>
+          </div>
         </div>
       </div>
       <div v-if="view === 'undated'" class="undated">
@@ -254,12 +254,19 @@ const formatDate = (date: number) =>
   z-index: 1;
   box-sizing: border-box;
   min-width: 148px;
-  padding: 11px 12px;
   border: 1px solid #26211c;
   background: #fff;
   box-shadow: 0 4px 14px rgba(38, 33, 28, 0.18);
   font-size: 13px;
   white-space: nowrap;
+}
+
+.menu div {
+  padding: 11px 12px;
+}
+
+.menu div + div {
+  border-top: 1px solid #d8d2ca;
 }
 
 .undated {

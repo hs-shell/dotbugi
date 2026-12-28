@@ -18,6 +18,7 @@ export interface ScreenMessages {
   filter: { course: string; due: string; status: string; dated: string; undated: string; todo: string; done: string };
   undated: { group: string; count: string; show: string };
   hideTask: string;
+  downloadAll: string;
   courses: Record<CourseKey, string>;
   tasks: Record<TaskKey, string>;
   player: {
@@ -61,6 +62,7 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
     },
     undated: { group: '표시', count: '기한 없는 강의 2개', show: '보기' },
     hideTask: '이 태스크 숨기기',
+    downloadAll: '전체 다운로드',
     courses: { database: '데이터베이스', structures: '자료구조', os: '운영체제', network: '컴퓨터네트워크' },
     tasks: {
       erd: 'ERD 설계 과제',
@@ -111,6 +113,7 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
     },
     undated: { group: 'Show', count: 'Videos with no due date: 2', show: 'Show' },
     hideTask: 'Hide this task',
+    downloadAll: 'Download all',
     courses: { database: 'Database', structures: 'Data Structures', os: 'Operating Systems', network: 'Networks' },
     tasks: {
       erd: 'ERD design',
@@ -161,6 +164,7 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
     },
     undated: { group: '表示', count: '期限なしの講義2件', show: '表示' },
     hideTask: 'このタスクを非表示',
+    downloadAll: 'すべてダウンロード',
     courses: {
       database: 'データベース',
       structures: 'データ構造',
@@ -216,6 +220,7 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
     },
     undated: { group: '显示', count: '无期限课程 2个', show: '显示' },
     hideTask: '隐藏此任务',
+    downloadAll: '全部下载',
     courses: { database: '数据库', structures: '数据结构', os: '操作系统', network: '计算机网络' },
     tasks: {
       erd: 'ERD 设计作业',

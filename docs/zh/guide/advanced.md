@@ -58,6 +58,24 @@ title: 详细用法
 
 <div class="guide-row">
 
+## 下载课程
+
+<div class="guide-body">
+
+将课程保存为 MP4 文件。加密的视频无法保存。
+
+- 在仪表盘中 **右键点击** 每周课程并选择“全部下载”。选择一次文件夹后，会依次保存。
+- 展开每周课程并右键点击视频，可只保存一个。
+- 在课程页面，点击状态标签旁的下载标签。
+- 下载完成前请不要关闭 LMS 页面。
+
+<DashboardDrawing view="download" label="右键点击每周课程打开的“全部下载”菜单" />
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 隐藏任务
 
 <div class="guide-body">

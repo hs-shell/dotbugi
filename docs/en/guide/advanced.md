@@ -58,6 +58,24 @@ Or turn them on under **Show** in the filter.
 
 <div class="guide-row">
 
+## Downloading lectures
+
+<div class="guide-body">
+
+Save lectures as MP4 files. Encrypted videos cannot be saved.
+
+- **Right-click** a weekly lecture on the dashboard and select Download all. Choose a folder once and the videos are saved one after another.
+- To save a single video, open the weekly lecture and right-click the video.
+- On a course page, click the download tag next to the status tag.
+- Keep the LMS page open until the download finishes.
+
+<DashboardDrawing view="download" label="The Download all menu opened by right-clicking a weekly lecture" />
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## Hiding Tasks
 
 <div class="guide-body">
