@@ -34,7 +34,24 @@ Search by course name or title at the top, and use the filter to choose course, 
 
 <div class="guide-body">
 
-Lectures without a viewing period are hidden at first. Click **Show** at the bottom of the list, or turn them on under **Show** in the filter. The choice also applies to the player.
+Lectures without a viewing period are hidden at first. Once shown, they also appear in the player.
+
+<div class="guide-steps">
+<div>
+
+Click **Show** at the bottom of the list.
+
+<img class="guide-shot" src="/images/guide-undated.png" alt="The line at the bottom of the list with the Show button for lectures with no due date" />
+
+</div>
+<div>
+
+Or turn them on under **Show** in the filter.
+
+<img class="guide-shot" src="/images/guide-undated-filter.png" alt="The filter with lectures with no due date turned on" />
+
+</div>
+</div>
 
 </div>
 </div>

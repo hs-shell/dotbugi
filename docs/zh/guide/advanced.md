@@ -34,7 +34,24 @@ title: 详细用法
 
 <div class="guide-body">
 
-没有观看期限的课程默认隐藏。点击列表最下方的 **显示**，或在筛选的 **显示** 中开启。该设置也适用于播放器。
+没有观看期限的课程默认隐藏。显示后也会出现在播放器中。
+
+<div class="guide-steps">
+<div>
+
+点击列表最下方的 **显示**。
+
+<img class="guide-shot" src="/images/guide-undated.png" alt="列表最下方无期限课程的显示按钮" />
+
+</div>
+<div>
+
+或在筛选的 **显示** 中开启。
+
+<img class="guide-shot" src="/images/guide-undated-filter.png" alt="在筛选中开启无期限课程的页面" />
+
+</div>
+</div>
 
 </div>
 </div>

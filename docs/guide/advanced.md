@@ -34,7 +34,24 @@ LMS 메인 화면의 과목 옆 체크로, 대시보드에 표시할 과목을 �
 
 <div class="guide-body">
 
-열람 기간이 없는 강의는 처음에 가려져 있습니다. 목록 맨 아래의 **보기**를 누르거나, 필터의 **표시**에서 켭니다. 한 번 고르면 플레이어에도 적용됩니다.
+열람 기간이 없는 강의는 처음에 가려져 있습니다. 표시하면 플레이어에도 나옵니다.
+
+<div class="guide-steps">
+<div>
+
+목록 맨 아래의 **보기**를 누릅니다.
+
+<img class="guide-shot" src="/images/guide-undated.png" alt="목록 맨 아래에 있는 기한 없는 강의 2개와 보기 버튼" />
+
+</div>
+<div>
+
+또는 필터의 **표시**에서 켭니다.
+
+<img class="guide-shot" src="/images/guide-undated-filter.png" alt="필터의 표시에서 기한 없는 강의를 켠 화면" />
+
+</div>
+</div>
 
 </div>
 </div>

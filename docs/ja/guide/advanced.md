@@ -34,7 +34,24 @@ LMSのメイン画面で科目の横にあるチェックを使い、ダッシ�
 
 <div class="guide-body">
 
-視聴期間のない講義は、最初は表示されません。リストの一番下の **表示** を押すか、フィルターの **表示** でオンにします。プレーヤーにも適用されます。
+視聴期間のない講義は、最初は表示されません。表示するとプレーヤーにも出ます。
+
+<div class="guide-steps">
+<div>
+
+リストの一番下の **表示** を押します。
+
+<img class="guide-shot" src="/images/guide-undated.png" alt="リストの一番下にある期限なしの講義の表示ボタン" />
+
+</div>
+<div>
+
+または、フィルターの **表示** でオンにします。
+
+<img class="guide-shot" src="/images/guide-undated-filter.png" alt="フィルターで期限なしの講義をオンにした画面" />
+
+</div>
+</div>
 
 </div>
 </div>
