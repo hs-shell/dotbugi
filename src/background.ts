@@ -33,16 +33,18 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
+const BASE_URL = 'https://hs-shell.github.io/dotbugi/';
+const LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/' };
+
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
-    chrome.tabs.create({ url: 'https://hs-shell.github.io/dotbugi/' });
+    // 막 설치해 저장된 언어가 없으므로 브라우저 언어를 따른다
+    const langPath = LANG_PATHS[navigator.language.split('-')[0]] ?? '';
+    chrome.tabs.create({ url: `${BASE_URL}${langPath}welcome` });
   }
 });
 
 chrome.action.onClicked.addListener(() => {
-  const BASE_URL = 'https://hs-shell.github.io/dotbugi/';
-  const LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/' };
-
   chrome.storage.local.get<{ language?: string }>('language', (result) => {
     const langPath = LANG_PATHS[result.language ?? ''] ?? '';
     chrome.tabs.create({ url: BASE_URL + langPath });
