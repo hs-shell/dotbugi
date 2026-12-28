@@ -1,57 +1,57 @@
 ---
-description: 사용자가 "PR 만들어", "PR 생성", "push and create PR" 등을 요청하거나, 구현 완료 후 PR 생성이 필요할 때 사용
+description: Use when the user asks to "make a PR" / "PR 만들어", "create a PR" / "PR 생성", "push and create PR", etc., or when a PR must be created after implementation is done
 ---
 
-현재 브랜치로 Pull Request 를 만든다. (저장소: `hs-shell/dotbugi`)
+Create a Pull Request from the current branch. (Repository: `hs-shell/dotbugi`) Write the commit messages, PR title and body in English.
 
-## 0단계: 리팩토링
+## Step 0: Refactoring
 
-`/refactor` 스킬로 변경 코드가 `.claude/rules/` 에 맞는지 검사·수정한다. 수정이 생기면 커밋에 포함한다.
+Use the `/refactor` skill to check that the changed code follows `.claude/rules/` and fix it. If there are fixes, include them in the commit.
 
-## 1단계: 상태 파악
+## Step 1: Check the state
 
-병렬로 실행한다:
+Run in parallel:
 
 - `git status`
 - `git log origin/main..HEAD --oneline`
 - `git diff origin/main...HEAD --stat`
 
-main 브랜치라면 멈추고 `<type>/<설명>` 브랜치를 먼저 만든다.
+If on the main branch, stop and create a `<type>/<description>` branch first.
 
-## 2단계: PR 전 검사 (CI 와 같은 조건)
+## Step 2: Pre-PR checks (same conditions as CI)
 
 ```
 npx prettier --check . && npm run lint && npm run build && npm run test:coverage
 ```
 
-- 실패하면 고치고 다시 돌린다.
-- **테스트 필수**: `src/` 를 바꿨는데 `*.test.ts(x)` 변경이 없으면 `테스트 필수` 검사가 실패한다. `/write-test`(버그는 `/repro-test`)로 먼저 테스트를 쓴다. 정말 필요 없는 변경이면 본문에 이유를 적고 메인테이너에게 `no-test` 라벨을 요청한다.
-- `/ponytail-review` 로 변경을 훑고 필요 없는 코드는 지운다.
+- On failure, fix and run again.
+- **Tests required**: if `src/` changed but no `*.test.ts(x)` changed, the `테스트 필수` check fails. Write tests first with `/write-test` (`/repro-test` for bugs). If the change truly needs none, state why in the body and ask a maintainer for the `no-test` label.
+- Skim the changes with `/ponytail-review` and delete unneeded code.
 
-## 3단계: PR 제목
+## Step 3: PR title
 
-스쿼시 머지만 쓰므로 **PR 제목 = main 커밋 제목**이고 release-please 가 이걸로 버전을 정한다.
+Only squash merge is used, so the **PR title = main commit title**, and release-please determines the version from it.
 
-- `<type>: <설명>` (Conventional Commits). type 은 `.github/workflows/pr-title.yml` 목록: `feat`/`fix`/`docs`/`refactor`/`perf`/`test`/`chore`/`ci`/`style`/`build`/`revert`
-- 예: `feat: 과제 마감 D-day 알림 추가`. `feat` → minor, `fix` → patch, `feat!:`/`BREAKING CHANGE` → major.
-- 타입 라벨은 `pr-autolabel` 이 붙인다.
+- `<type>: <description>` (Conventional Commits), in English. type is from the `.github/workflows/pr-title.yml` list: `feat`/`fix`/`docs`/`refactor`/`perf`/`test`/`chore`/`ci`/`style`/`build`/`revert`
+- Example: `feat: add assignment deadline D-day notification`. `feat` → minor, `fix` → patch, `feat!:`/`BREAKING CHANGE` → major.
+- `pr-autolabel` adds the type label.
 
-## 4단계: 본문
+## Step 4: Body
 
-`.github/PULL_REQUEST_TEMPLATE.md` 는 주석으로 된 안내다. 주석 속 질문에 답하는 본문을 쓴다 (한국어 가능, 주석은 지워도 된다).
+`.github/PULL_REQUEST_TEMPLATE.md` is guidance written as comments. Write a body, in English, that answers the questions in the comments (the comments may be deleted).
 
-- 무엇을 해결하는지, 검토한 다른 방법, 리뷰어가 볼 부분, 추가·수정한 테스트. UI 변경이면 전후 스크린샷.
-- **`Closes #<번호>` 필수**. `issue-link` 검사는 주석 밖의 본문만 본다. 이슈가 없으면 `/create-issue` 로 먼저 만든다.
-- 브랜치·본문에서 이슈 번호를 찾으면 `gh issue view <번호> --json labels` 로 이슈 라벨을 상속한다.
-- 끝에 시스템이 지정한 attribution 줄이 있으면 붙인다.
+- What it solves, other approaches considered, parts for reviewers to look at, tests added or changed. Before/after screenshots for UI changes.
+- **`Closes #<number>` is required**. The `issue-link` check only looks at the body outside comments. If there is no issue, create one first with `/create-issue`.
+- If you find an issue number in the branch or body, inherit the issue labels with `gh issue view <number> --json labels`.
+- If the system specified an attribution line for the end, append it.
 
-## 5단계: push + 생성
+## Step 5: push + create
 
 ```
 git push -u origin HEAD
-gh pr create --repo hs-shell/dotbugi --base main --title "<제목>" --body-file <본문 파일> --assignee @me --label "<상속한 라벨>"
+gh pr create --repo hs-shell/dotbugi --base main --title "<title>" --body-file <body file> --assignee @me --label "<inherited labels>"
 ```
 
-## 6단계: 결과
+## Step 6: Result
 
-PR URL 을 알려 준다. CodeRabbit 리뷰와 커버리지 댓글이 자동으로 달리고, `verify`·`issue-link`·`CodeRabbit`·`test-required` 통과 + 승인 1 이면 스쿼시 머지할 수 있다고 안내한다.
+Give the PR URL. Tell the user that the CodeRabbit review and coverage comment are posted automatically, and that it can be squash merged once `verify`, `issue-link`, `CodeRabbit` and `test-required` pass and there is 1 approval.

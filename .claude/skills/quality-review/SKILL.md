@@ -1,51 +1,52 @@
 ---
-description: 사용자가 "품질 리뷰", "보안 안정 확장 성능 점검", "구현 보강", "취약점 점검해서 반영", "고칠 부분 없는지 봐줘" 등을 요청하거나, 현재 구현을 보안·안정성·확장성·성능 관점에서 점검해 반영해야 할 때 사용
+description: Use when the user asks for a "quality review" / "품질 리뷰", a "security, stability, scalability, performance check" / "보안 안정 확장 성능 점검", to "harden the implementation" / "구현 보강", to "check for vulnerabilities and fix them" / "취약점 점검해서 반영", to "see if there is anything to fix" / "고칠 부분 없는지 봐줘", etc., or when the current implementation must be inspected for security, stability, scalability and performance and the findings applied
 ---
 
-현재 구현(브랜치 diff)을 **보안·안정성·확장성·성능** 네 관점에서 점검하고, 타당한 지적을 검증해 코드에 반영하는 스킬.
+A skill that inspects the current implementation (branch diff) from four perspectives, **security, stability, scalability, performance**, verifies the valid findings and applies them to the code.
 
-점검은 기존 스킬을 재사용한다 — 중복 구현하지 않는다.
+The inspection reuses existing skills — do not reimplement them.
 
-## 1단계: 변경 범위 파악
+## Step 1: Understand the scope of changes
 
 ```
 git diff main...HEAD --stat
 git diff main...HEAD
 ```
 
-- 변경이 없으면 알리고 종료. PR이 있으면 PR diff 기준으로 봐도 된다.
+- If there are no changes, say so and stop. If there is a PR, you may use the PR diff.
 
-## 2단계: 점검 (기존 스킬 재사용)
+## Step 2: Inspect (reuse existing skills)
 
-| 관점   | 사용 스킬           | 비고                                      |
-| ------ | ------------------- | ----------------------------------------- |
-| 보안   | `/security-review`  | injection, 권한, 비밀정보 노출, 입력 검증 |
-| 안정성 | `/code-review high` | 정확성 버그, 엣지케이스, 에러 처리, 회귀  |
-| 성능   | `/code-review high` | 불필요한 재계산, 메모리, 비효율 경로      |
-| 확장성 | 본 스킬에서 보강    | 결합도, 하드코딩된 한계, 인터페이스 경계  |
+| Perspective | Skill used            | Notes                                                     |
+| ----------- | --------------------- | --------------------------------------------------------- |
+| Security    | `/security-review`    | injection, permissions, secret exposure, input validation |
+| Stability   | `/code-review high`   | correctness bugs, edge cases, error handling, regressions |
+| Performance | `/code-review high`   | unnecessary recomputation, memory, inefficient paths      |
+| Scalability | covered in this skill | coupling, hardcoded limits, interface boundaries          |
 
-- `/code-review`는 `--fix` 없이 호출해 findings만 받는다.
-- 확장성 직접 점검 시 dotbugi 함정을 본다: LMS HTML 파싱의 셀렉터/키워드 의존성(LMS 개편 시 깨짐), 캐시 TTL·키 생성기(`makeVodKey` 등) 가정, Shadow DOM 격리 경계, 메시지 패싱 계약.
+- Call `/code-review` without `--fix` to get findings only.
+- When inspecting scalability directly, look at dotbugi pitfalls: dependence on selectors/keywords in LMS HTML parsing (breaks when the LMS is revamped), assumptions about the cache TTL and key generators (`makeVodKey`, etc.), the Shadow DOM isolation boundary, the message passing contract.
 
-## 3단계: 타당성 검증
+## Step 3: Verify validity
 
-수집한 findings를 코드 맥락에서 검증한다.
+Verify the collected findings in the context of the code.
 
-- **타당함** → 반영 대상.
-- **오탐/스코프 밖/트레이드오프 큼** → 보류, 근거 기록.
-- 추측 금지 — 실제 코드·동작으로 확인.
+- **Valid** → to be applied.
+- **False positive/out of scope/large trade-off** → hold it and record the reason.
+- No guessing — confirm with actual code and behavior.
 
-## 4단계: 반영 (검증 후 자동 반영)
+## Step 4: Apply (automatically after verification)
 
-- 변경 코드에 해당하는 `.claude/rules/` 준수.
-- 수정 후 CI 동일 조건 검증(`common.md`: `npm run lint` / `npm run build` / `npm run test`).
-- 보류 항목은 반영하지 않는다.
+- Follow the `.claude/rules/` that apply to the changed code.
+- After changes, run the same checks as CI (`common.md`: `npm run lint` / `npm run build` / `npm run test`).
+- Do not apply held items.
 
-## 5단계: 보고
+## Step 5: Report
 
-관점별·항목별 한 줄: **반영 / 보류(사유)**. 사용자 판단이 필요한 트레이드오프는 명시 질문.
+One line per perspective and item: **applied / held (reason)**. Ask explicitly about trade-offs that need the user's judgment.
 
-## 주의
+## Notes
 
-- "현재 구현 보강"이 목적 — 스코프 밖 대규모 리팩토링은 별도 이슈로 분리 제안(1 PR = 1 Issue).
-- 변경이 크면 관점별로 나눠 커밋한다.
+- The goal is to "harden the current implementation" — propose large out-of-scope refactoring as a separate issue (1 PR = 1 Issue).
+- If the changes are large, commit them separately by perspective.
+- Write commit messages and proposed issues in English.

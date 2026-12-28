@@ -1,52 +1,52 @@
 ---
 name: refactor
-description: 사용자가 "리팩토링해줘", "refactor", "규칙 맞춰줘", "컨벤션 적용" 등을 요청하거나, PR 생성 전 코드 정리가 필요할 때 사용
+description: Use when the user asks to "refactor this" / "리팩토링해줘", "refactor", "make it follow the rules" / "규칙 맞춰줘", "apply the conventions" / "컨벤션 적용", etc., or when code must be tidied before creating a PR
 ---
 
-변경된 파일에 해당하는 프로젝트 rules를 로드하고, 컨벤션 위반을 찾아 수정하는 스킬.
+A skill that loads the project rules applying to the changed files, then finds and fixes convention violations.
 
-## 1단계: 변경 파일 수집
+## Step 1: Collect changed files
 
 ```
 git diff --name-only
 git diff --staged --name-only
 ```
 
-두 결과를 합쳐 중복 제거한다. 변경 파일이 없으면 알리고 종료한다.
+Merge the two results and remove duplicates. If there are no changed files, say so and stop.
 
-## 2단계: 적용할 rules 결정
+## Step 2: Decide which rules apply
 
-| 파일 경로 패턴                               | rules 파일                    |
+| File path pattern                            | rules file                    |
 | -------------------------------------------- | ----------------------------- |
 | `src/**/*.ts`, `src/**/*.tsx`, `*.config.ts` | `.claude/rules/typescript.md` |
 
-- **항상** `.claude/rules/common.md`를 포함한다.
-- 매칭되는 rules 파일을 모두 읽는다.
+- **Always** include `.claude/rules/common.md`.
+- Read all matching rules files.
 
-## 3단계: 변경 내용 분석
+## Step 3: Analyze the changes
 
 ```
 git diff
 git diff --staged
 ```
 
-변경된 코드를 rules와 대조해 위반을 목록화한다.
+Compare the changed code with the rules and list the violations.
 
-## 4단계: 리팩토링 수행
+## Step 4: Refactor
 
-발견된 위반을 수정한다. 수정 범위는 **변경된 코드에 한정** — 변경하지 않은 기존 코드는 건드리지 않는다.
+Fix the violations found. The scope is **limited to changed code** — do not touch existing code that did not change.
 
-수정 대상 예시:
+Examples of what to fix:
 
-- 주석 언어 (한국어)
-- import 순서
-- 매직 넘버/문자열
-- TODO/FIXME 형식 (`// TODO(이슈번호): 내용`)
-- 파일 역할 분리 위반
-- Prettier 포맷 (single quote / semi / 120 / 2-space / es5 trailing comma)
+- Comment language (Korean)
+- Import order
+- Magic numbers/strings
+- TODO/FIXME format (`// TODO(issue number): content`)
+- File responsibility violations
+- Prettier format (single quote / semi / 120 / 2-space / es5 trailing comma)
 
-## 5단계: 결과 보고
+## Step 5: Report the result
 
-- 적용한 rules 파일
-- 수정 항목별 한 줄
-- 위반이 없으면 "위반 없음"
+- Rules files applied
+- One line per fix
+- If there are no violations, "no violations"

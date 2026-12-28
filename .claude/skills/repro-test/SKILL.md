@@ -1,43 +1,43 @@
 ---
-description: 사용자가 "재현 테스트", "repro test", "버그 재현 테스트 먼저", "failing test 만들어", "이 버그 테스트로 잡아" 등을 요청하거나, 버그를 고치기 전에 재현하는 실패 테스트를 작성해야 할 때 사용
+description: Use when the user asks for a "reproduction test" / "재현 테스트", "repro test", "write the bug reproduction test first" / "버그 재현 테스트 먼저", to "write a failing test" / "failing test 만들어", to "catch this bug with a test" / "이 버그 테스트로 잡아", etc., or when a failing test that reproduces a bug must be written before fixing it
 ---
 
-버그를 고치기 전에 **그 버그를 재현하는 실패 테스트(vitest)를 먼저 작성**하는 스킬. (Goal-Driven: 버그는 재현 테스트부터 → 통과시키기)
+A skill that **first writes a failing test (vitest) reproducing a bug** before fixing it. (Goal-Driven: for bugs, reproduction test first → then make it pass)
 
-이슈/제보의 원인 위치는 먼저 `/analyze-issue`로 파악한 뒤 이 스킬로 넘어오면 좋다.
+It helps to find the location of the cause of the issue/report first with `/analyze-issue` and then move on to this skill.
 
-## 1단계: 재현 조건 확정
+## Step 1: Pin down the reproduction conditions
 
-- 버그 이슈면 `gh issue view <번호> --repo hs-shell/dotbugi --json title,body`로 증상·입력을 읽는다.
-- "어떤 입력에서 / 무엇을 기대했는데 / 실제로 무엇이 나오는지"를 한 문장으로 정리한다.
+- For a bug issue, read the symptom and input with `gh issue view <number> --repo hs-shell/dotbugi --json title,body`.
+- Summarize in one sentence "with what input / what was expected / what actually happens".
 
-## 2단계: 테스트 작성 (이 프로젝트 패턴)
+## Step 2: Write the test (this project's pattern)
 
-- 위치: `src/__tests__/<대상>.test.ts` (기존 파일에 케이스 추가 우선, 없으면 새 파일).
-- 프레임워크: **vitest** (`import { describe, it, expect } from 'vitest'`), 대상은 `@/` 별칭으로 import.
-- **HTML 파싱 버그**: 픽스처 디렉토리는 없다 — **HTML 스니펫을 인라인으로 만들어 DOMParser로 Document를 생성**해 파서에 넣는다. (LMS 파서 자체 버그는 `@dotbugi/lms-parser` 저장소에서 재현 테스트를 작성한다)
+- Location: `src/__tests__/<target>.test.ts` (prefer adding a case to an existing file; otherwise create a new one).
+- Framework: **vitest** (`import { describe, it, expect } from 'vitest'`); import the target with the `@/` alias.
+- **HTML parsing bugs**: there is no fixture directory — **write an inline HTML snippet, create a Document with DOMParser** and feed it to the parser. (For bugs in the LMS parser itself, write the reproduction test in the `@dotbugi/lms-parser` repository)
   ```ts
   function makeDoc(html: string): Document {
     return new DOMParser().parseFromString(html, 'text/html');
   }
   ```
-- **로직 버그**(중복 제거/날짜/키 생성 등): 해당 함수(`makeVodKey`, `deduplicateInto`, `dateUtils` 등)를 버그 유발 입력으로 직접 호출해 단언한다.
-- 단언은 **기대 동작**(고쳐졌을 때의 결과)으로 작성한다 — 지금은 실패해야 정상.
+- **Logic bugs** (deduplication/dates/key generation, etc.): call the function (`makeVodKey`, `deduplicateInto`, `dateUtils`, etc.) directly with the bug-triggering input and assert.
+- Write assertions for the **expected behavior** (the result once fixed) — it should fail now.
 
-## 3단계: 실패 확인 (Red)
+## Step 3: Confirm failure (Red)
 
 ```
 npm run test
 ```
 
-- 새 테스트가 **실패하는지** 확인한다. 실패하지 않으면 재현이 안 된 것 — 조건을 다시 좁힌다(이미 통과하면 버그가 다른 곳이거나 이미 고쳐졌을 수 있음 → 사용자에게 알림).
+- Confirm that the new test **fails**. If it does not, the bug was not reproduced — narrow the conditions again (if it already passes, the bug may be elsewhere or already fixed → tell the user).
 
-## 4단계: 인계
+## Step 4: Hand off
 
-- 재현 테스트가 빨갛게 뜨는 것을 확인했으면, `/implement <번호>`(또는 바로 수정)로 넘어가 **이 테스트를 통과(Green)시키는 방향**으로 고친다.
-- 수정 후 `npm run test`로 해당 테스트 + 전체(298+)가 통과하는지 확인한다.
+- Once you have confirmed the reproduction test is red, move on to `/implement <number>` (or fix directly) and fix it **so that this test passes (Green)**.
+- After the fix, confirm with `npm run test` that this test and the whole suite (298+) pass.
 
-## 주의
+## Notes
 
-- 재현 테스트는 버그 케이스에 **최소**로 집중한다 — 관련 없는 케이스를 같이 넣지 않는다.
-- 테스트 설명은 한국어로, "왜 이게 버그인지"가 드러나게 적는다.
+- Keep the reproduction test **minimal**, focused on the bug case — do not add unrelated cases.
+- Write new test descriptions in English, so that "why this is a bug" is clear. Leave existing Korean ones as they are.
