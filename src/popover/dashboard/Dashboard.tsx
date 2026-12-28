@@ -200,20 +200,33 @@ export default function Dashboard() {
   // 새로고침 시작/완료 시 NotificationBubble 표시
   const refreshNotifRef = useRef<string | null>(null);
   const prevIsPendingRef = useRef(false);
+  const refreshTimeAtStartRef = useRef<number | null>(null);
   useEffect(() => {
     if (isPending && !prevIsPendingRef.current) {
       if (refreshNotifRef.current) dismissNotification(refreshNotifRef.current);
       refreshNotifRef.current = pushNotification({ type: 'loading', messageKey: 'refreshing' });
+      refreshTimeAtStartRef.current = refreshTime;
     } else if (!isPending && prevIsPendingRef.current && refreshNotifRef.current) {
-      updateNotification(refreshNotifRef.current, {
-        type: 'success',
-        messageKey: 'refreshSuccess',
-        autoDismiss: true,
-      });
+      if (isError) {
+        updateNotification(refreshNotifRef.current, {
+          type: 'error',
+          messageKey: 'autoRefresh.banner.error',
+          autoDismiss: true,
+        });
+      } else if (refreshTime !== refreshTimeAtStartRef.current) {
+        updateNotification(refreshNotifRef.current, {
+          type: 'success',
+          messageKey: 'refreshSuccess',
+          autoDismiss: true,
+        });
+      } else {
+        // 페이지 이동으로 중단되면 오류도 새 새로고침 시각도 없다. 성공으로 알리지 않고 알림만 치운다
+        dismissNotification(refreshNotifRef.current);
+      }
       refreshNotifRef.current = null;
     }
     prevIsPendingRef.current = isPending;
-  }, [isPending, pushNotification, dismissNotification, updateNotification]);
+  }, [isPending, isError, refreshTime, pushNotification, dismissNotification, updateNotification]);
 
   const showTokenExpiredNotif = useCallback(() => {
     if (tokenExpiredNotifRef.current) return;
