@@ -33,12 +33,13 @@ export const useGetCourses = (onInitialized?: (trackedCourses: CourseBase[], all
 
   useEffect(() => {
     const initCourses = (courses: CourseBase[]) => {
+      // 강의 목록이 없는 페이지는 '과목이 모두 사라짐'이 아니다. 저장하면 다른 컨텍스트가 추적 과목의 데이터까지 지운다
+      if (courses.length === 0) return;
+
       setAllCourses(courses);
       saveDataToStorage('courses', JSON.stringify(courses));
 
       loadDataFromStorage<string[]>('trackedCourseIds', (savedIds) => {
-        if (!savedIds && courses.length === 0) return;
-
         loadDataFromStorage<string[]>('knownCourseIds', (knownIds) => {
           const knownSet = new Set(knownIds ?? []);
 
@@ -59,7 +60,7 @@ export const useGetCourses = (onInitialized?: (trackedCourses: CourseBase[], all
             if (filtered.length !== savedIds.length || newTrackableIds.length > 0) {
               saveDataToStorage('trackedCourseIds', mergedIds);
             }
-          } else if (courses.length > 0) {
+          } else {
             // 최초 사용: 비교과(커뮤니티)와 이전 학기 과목 제외하고 전부 트래킹
             const defaultIds = courses.filter((c) => !c.isCommunity).map((c) => c.courseId);
             setTrackedCourseIdsState(defaultIds);
@@ -71,10 +72,8 @@ export const useGetCourses = (onInitialized?: (trackedCourses: CourseBase[], all
           }
 
           // 현재 과목 목록을 knownCourseIds로 저장
-          if (courses.length > 0) {
-            const updatedKnown = [...new Set([...knownSet, ...courses.map((c) => c.courseId)])];
-            saveDataToStorage('knownCourseIds', updatedKnown);
-          }
+          const updatedKnown = [...new Set([...knownSet, ...courses.map((c) => c.courseId)])];
+          saveDataToStorage('knownCourseIds', updatedKnown);
         });
       });
     };

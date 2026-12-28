@@ -8,6 +8,7 @@ import { loadAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
 import { saveDataToStorage } from '@/lib/storage';
 import { CACHE_TTL_MS, getLastRequestTime, setLastRequestTime } from '@/lib/cache';
 import type { CourseBase, Vod } from '@/types';
+import { stubChromeStorage } from './renderHook';
 
 vi.mock('@/lib/fetchCourseData', () => ({ scrapeCourseData: vi.fn() }));
 vi.mock('@/lib/autoRefreshSetting', async (importOriginal) => ({
@@ -35,6 +36,9 @@ const EMPTY_SCRAPE = { vodDataArray: [], vodAttendanceArray: [], assignDataArray
 // 캐시 만료(1시간 초과) 상태
 const STALE_TIME = Date.now() - CACHE_TTL_MS - 60_000;
 
+const chromeStore: Record<string, unknown> = {};
+let emitChange: ReturnType<typeof stubChromeStorage>['emitChange'];
+
 let root: Root;
 let result: ReturnType<typeof useCourseData>;
 
@@ -56,13 +60,16 @@ async function mountAndLoad() {
   await settle();
 }
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.clearAllMocks();
+  Object.keys(chromeStore).forEach((k) => delete chromeStore[k]);
+  const stub = stubChromeStorage(chromeStore);
+  emitChange = stub.emitChange;
+  vi.stubGlobal('chrome', stub.chromeStub);
   Object.keys(stored).forEach((k) => delete stored[k]);
   stored.vod = [STORED_VOD];
-  localStorage.clear();
   sessionStorage.clear();
-  setLastRequestTime(STALE_TIME);
+  await setLastRequestTime(STALE_TIME);
   vi.mocked(scrapeCourseData).mockResolvedValue(EMPTY_SCRAPE as never);
 });
 
@@ -110,7 +117,7 @@ describe('useCourseData — 페이지 이동 시 중단', () => {
     expect(result.vods).toEqual([STORED_VOD]);
     expect(result.isPending).toBe(false);
     expect(result.isError).toBe(false);
-    expect(getLastRequestTime()).toBe(STALE_TIME);
+    expect(await getLastRequestTime()).toBe(STALE_TIME);
   });
 });
 
@@ -145,7 +152,7 @@ describe('useCourseData — 새로고침 결과 반영', () => {
     expect(result.assigns.map((a) => a.title)).toEqual(['진행중 과제']);
     expect(result.isPending).toBe(false);
     expect(result.remainingTime).toBe(0);
-    expect(getLastRequestTime()).toBeGreaterThan(STALE_TIME);
+    expect(await getLastRequestTime()).toBeGreaterThan(STALE_TIME);
   });
 
   // #225: 중복 제거 키가 제목 기반이라 같은 주차·같은 제목 강의가 하나로 합쳐지면 안 된다
@@ -176,13 +183,13 @@ describe('useCourseData — 새로고침 결과 반영', () => {
 
     expect(result.isError).toBe(true);
     expect(result.isPending).toBe(false);
-    expect(getLastRequestTime()).toBeNull();
+    expect(await getLastRequestTime()).toBeNull();
     expect(saveDataToStorage).not.toHaveBeenCalled();
   });
 
   it('캐시가 아직 유효하면 가져오지 않고 경과 시간(분)을 이어서 센다', async () => {
     vi.mocked(loadAutoRefresh).mockResolvedValue(true);
-    setLastRequestTime(Date.now() - 10 * 60_000);
+    await setLastRequestTime(Date.now() - 10 * 60_000);
     await mountAndLoad();
 
     expect(scrapeCourseData).not.toHaveBeenCalled();
@@ -192,16 +199,195 @@ describe('useCourseData — 새로고침 결과 반영', () => {
 
   it('탭이 다시 보일 때 캐시가 만료됐으면 바로 새로고침한다', async () => {
     vi.mocked(loadAutoRefresh).mockResolvedValue(true);
-    setLastRequestTime(Date.now() - 10 * 60_000);
+    await setLastRequestTime(Date.now() - 10 * 60_000);
     await mountAndLoad();
 
-    setLastRequestTime(STALE_TIME);
+    await setLastRequestTime(STALE_TIME);
     const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
     await act(async () => document.dispatchEvent(new Event('visibilitychange')));
     await settle();
     visibility.mockRestore();
 
     expect(scrapeCourseData).toHaveBeenCalledTimes(1);
+  });
+
+  it('refreshes when the cache TTL expires on the timer', async () => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+    await setLastRequestTime(Date.now() - CACHE_TTL_MS + 60_000);
+    vi.useFakeTimers();
+    try {
+      root = createRoot(document.createElement('div'));
+      await act(async () => root.render(<Harness courses={[COURSE]} />));
+      await act(async () => result.loadInitialData([COURSE]));
+      expect(scrapeCourseData).not.toHaveBeenCalled();
+      await act(() => vi.advanceTimersByTimeAsync(60_000));
+      await act(() => vi.advanceTimersByTimeAsync(10));
+      expect(scrapeCourseData).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+// 다른 컨텍스트(다른 탭·패널)가 저장소에 쓴 상황. set 은 이벤트를 내지 않으므로 이벤트 유무를 테스트가 정한다
+const writeElsewhere = (items: Record<string, unknown>) => chrome.storage.local.set(items);
+const notify = (items: Record<string, unknown>) =>
+  emitChange(Object.fromEntries(Object.entries(items).map(([k, v]) => [k, { newValue: v }])));
+const OTHER_VOD = { ...STORED_VOD, title: 'from another context' };
+const showTab = async () => {
+  const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+  await act(async () => document.dispatchEvent(new Event('visibilitychange')));
+  await settle();
+  visibility.mockRestore();
+};
+
+describe('useCourseData — refresh dedupe across contexts', () => {
+  beforeEach(() => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+  });
+
+  it('does not scrape on timer expiry if another context refreshed within the TTL', async () => {
+    await setLastRequestTime(Date.now() - CACHE_TTL_MS + 60_000);
+    vi.useFakeTimers();
+    try {
+      root = createRoot(document.createElement('div'));
+      await act(async () => root.render(<Harness courses={[COURSE]} />));
+      await act(async () => result.loadInitialData([COURSE]));
+
+      const otherTime = Date.now();
+      writeElsewhere({ lastRequestTime: String(otherTime) });
+      stored.vod = [OTHER_VOD];
+      await act(() => vi.advanceTimersByTimeAsync(60_000));
+      await act(() => vi.advanceTimersByTimeAsync(10));
+
+      expect(scrapeCourseData).not.toHaveBeenCalled();
+      expect(result.vods).toEqual([OTHER_VOD]);
+      expect(result.refreshTime).toBe(otherTime);
+      expect(Math.floor(result.remainingTime)).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('does not scrape on visibility if another context refreshed within the TTL', async () => {
+    await setLastRequestTime(Date.now() - 10 * 60_000);
+    await mountAndLoad();
+
+    const otherTime = Date.now() - 2 * 60_000;
+    writeElsewhere({ lastRequestTime: String(otherTime) });
+    await showTab();
+
+    expect(scrapeCourseData).not.toHaveBeenCalled();
+    expect(result.refreshTime).toBe(otherTime);
+    expect(Math.floor(result.remainingTime)).toBe(2);
+  });
+
+  it('scrapes on a manual refresh even within the TTL', async () => {
+    await setLastRequestTime(Date.now());
+    await mountAndLoad();
+
+    await act(async () => result.refreshCourseData());
+
+    expect(scrapeCourseData).toHaveBeenCalledTimes(1);
+  });
+
+  it('runs one scrape when a refresh is started twice', async () => {
+    await setLastRequestTime(Date.now());
+    await mountAndLoad();
+
+    await act(async () => {
+      await Promise.all([result.refreshCourseData(), result.refreshCourseData()]);
+    });
+
+    expect(scrapeCourseData).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not refresh after unmounting while the shared time is being read', async () => {
+    await setLastRequestTime(Date.now() - 10 * 60_000);
+    await mountAndLoad();
+    await setLastRequestTime(STALE_TIME);
+
+    const get = chrome.storage.local.get.bind(chrome.storage.local);
+    const held: (() => void)[] = [];
+    vi.spyOn(chrome.storage.local, 'get').mockImplementation(((keys: string[], cb: (r: object) => void) => {
+      held.push(() => get(keys, cb));
+    }) as never);
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    await act(async () => document.dispatchEvent(new Event('visibilitychange')));
+    await act(async () => root.unmount());
+    await act(async () => held.forEach((release) => release()));
+    await settle();
+    visibility.mockRestore();
+
+    expect(held).toHaveLength(1);
+    expect(scrapeCourseData).not.toHaveBeenCalled();
+  });
+});
+
+describe('useCourseData — follows storage written by another context', () => {
+  beforeEach(async () => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+    await setLastRequestTime(Date.now() - 10 * 60_000);
+  });
+
+  it('updates data and refresh time with the same tracked and display filters, without writing back', async () => {
+    await mountAndLoad();
+    const set = vi.spyOn(chrome.storage.local, 'set');
+    const otherTime = Date.now() - 60_000;
+
+    await notify({
+      vod: [OTHER_VOD, { ...OTHER_VOD, courseId: '2' }],
+      assign: [
+        { courseId: '1', title: 'open', dueDate: '2099-01-01 00:00' },
+        { courseId: '1', title: 'past', dueDate: '2020-01-01 00:00' },
+      ],
+      quiz: [{ courseId: '1', title: 'quiz', dueDate: null }],
+      lastRequestTime: String(otherTime),
+    });
+
+    expect(result.vods).toEqual([OTHER_VOD]);
+    expect(result.assigns.map((a) => a.title)).toEqual(['open']);
+    expect(result.quizzes.map((q) => q.title)).toEqual(['quiz']);
+    expect(result.refreshTime).toBe(otherTime);
+    expect(Math.floor(result.remainingTime)).toBe(1);
+    expect(set).not.toHaveBeenCalled();
+    expect(saveDataToStorage).not.toHaveBeenCalled();
+  });
+
+  it('keeps the same state when the value only differs in key order', async () => {
+    await mountAndLoad();
+    const before = result.vods;
+
+    await notify({ vod: [Object.fromEntries(Object.entries(STORED_VOD).reverse())] });
+
+    expect(result.vods).toBe(before);
+  });
+
+  it('ignores changes while this context is refreshing', async () => {
+    await mountAndLoad();
+    let finish!: () => void;
+    vi.mocked(scrapeCourseData).mockImplementation(
+      () => new Promise((resolve) => (finish = () => resolve(scrapeWith('mine') as never)))
+    );
+    await act(async () => void result.refreshCourseData());
+    const { refreshTime } = result;
+
+    await notify({ vod: [OTHER_VOD], lastRequestTime: String(Date.now()) });
+    expect(result.vods).toEqual([STORED_VOD]);
+    expect(result.refreshTime).toBe(refreshTime);
+
+    await act(async () => finish());
+    expect(result.vods.map((v) => v.title)).toEqual(['mine']);
+  });
+
+  it('shows stored data after a failed refresh, so changes ignored during it are not lost', async () => {
+    await mountAndLoad();
+    vi.mocked(scrapeCourseData).mockRejectedValue(new Error('500'));
+    stored.vod = [OTHER_VOD];
+
+    await act(async () => result.refreshCourseData());
+
+    expect(result.vods).toEqual([OTHER_VOD]);
   });
 });
 

@@ -9,6 +9,7 @@ import { deduplicateInto } from '@/lib/deduplicateInto';
 import { loadMockData } from '@/mocks/loadMockData';
 import { logger } from '@/lib/logger';
 import { abortOnLeave } from '@/lib/abortOnLeave';
+import { isSameData } from '@/lib/isSameData';
 import { loadAutoRefresh, saveAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
 import {
   REFRESH_INTERVAL_MS,
@@ -29,6 +30,17 @@ function filterVodsForDisplay(vods: Vod[]): Vod[] {
 function filterItemsForDisplay<T extends { dueDate: string | null }>(items: T[]): T[] {
   return skipDateFilter ? items : items.filter((item) => item.dueDate === null || isCurrentDateByDate(item.dueDate));
 }
+
+function ofCourses<T extends { courseId: string }>(items: T[], courses: CourseBase[]): T[] {
+  const ids = new Set(courses.map((c) => c.courseId));
+  return items.filter((item) => ids.has(item.courseId));
+}
+
+/** 내용이 같으면 이전 배열을 유지해, 이 컨텍스트가 쓴 값이 되돌아와도 다시 그리지 않는다 */
+const replaceIfChanged =
+  <T,>(next: T[]) =>
+  (prev: T[]) =>
+    isSameData(prev, next) ? prev : next;
 
 export function useCourseData(courses: CourseBase[]) {
   const [vods, setVods] = useState<Vod[]>([]);
@@ -59,6 +71,8 @@ export function useCourseData(courses: CourseBase[]) {
   }, []);
   // 초기 로드(또는 그에 준하는 첫 과목 추가)가 끝났는지
   const initialLoadDone = useRef(false);
+  // 새로고침 중복 실행을 막고, 진행 중에는 저장소 변경을 화면에 반영하지 않는다
+  const refreshingRef = useRef(false);
 
   const useMockData = import.meta.env.VITE_MOCK && !import.meta.env.VITE_MOCK_COURSES;
 
@@ -85,22 +99,49 @@ export function useCourseData(courses: CourseBase[]) {
     };
   }, [useMockData]);
 
-  // 저장된 데이터를 추적 과목만 골라 화면에 올린다 (캐시 사용·새로고침 중단 시 이전 상태 복원)
-  const showStoredData = useCallback((targetCourses: CourseBase[]) => {
-    const trackedIds = new Set(targetCourses.map((c) => c.courseId));
-    const byTracked = <T extends { courseId: string }>(items: T[]) =>
-      items.filter((item) => trackedIds.has(item.courseId));
+  // 저장 형태의 데이터를 추적 과목·표시 기간으로 걸러 화면에 올린다
+  const showData = useCallback(
+    (targetCourses: CourseBase[], data: { vod?: Vod[] | null; assign?: Assign[] | null; quiz?: Quiz[] | null }) => {
+      const { vod, assign, quiz } = data;
+      if (vod) setVods(replaceIfChanged(filterVodsForDisplay(ofCourses(vod, targetCourses))));
+      if (assign) setAssigns(replaceIfChanged(filterItemsForDisplay(ofCourses(assign, targetCourses))));
+      if (quiz) setQuizzes(replaceIfChanged(filterItemsForDisplay(ofCourses(quiz, targetCourses))));
+    },
+    []
+  );
 
-    loadDataFromStorage<Vod[]>('vod', (data) => {
-      if (data) setVods(filterVodsForDisplay(byTracked(data)));
-    });
-    loadDataFromStorage<Assign[]>('assign', (data) => {
-      if (data) setAssigns(filterItemsForDisplay(byTracked(data)));
-    });
-    loadDataFromStorage<Quiz[]>('quiz', (data) => {
-      if (data) setQuizzes(filterItemsForDisplay(byTracked(data)));
-    });
-  }, []);
+  // 저장된 데이터를 화면에 올린다 (캐시 사용·새로고침 중단 시 이전 상태 복원)
+  const showStoredData = useCallback(
+    (targetCourses: CourseBase[]) => {
+      loadDataFromStorage<Vod[]>('vod', (vod) => showData(targetCourses, { vod }));
+      loadDataFromStorage<Assign[]>('assign', (assign) => showData(targetCourses, { assign }));
+      loadDataFromStorage<Quiz[]>('quiz', (quiz) => showData(targetCourses, { quiz }));
+    },
+    [showData]
+  );
+
+  // 다른 컨텍스트(다른 탭·패널)가 쓴 데이터와 새로고침 시각을 따라간다. 여기서는 저장소에 쓰지 않는다
+  useEffect(() => {
+    if (useMockData) return;
+    const listener = (changes: { [key: string]: chrome.storage.StorageChange }) => {
+      if (refreshingRef.current) return;
+      showData(coursesRef.current, {
+        vod: changes.vod?.newValue as Vod[] | undefined,
+        assign: changes.assign?.newValue as Assign[] | undefined,
+        quiz: changes.quiz?.newValue as Quiz[] | undefined,
+      });
+      // 실패로 지워진 경우(newValue 없음)는 보이던 시각을 그대로 둔다
+      const time = changes.lastRequestTime?.newValue as string | undefined;
+      if (time) {
+        const lastRequest = parseInt(time, 10);
+        setRefreshTime(lastRequest);
+        // 분 단위로 내려, 방금 이 컨텍스트가 쓴 시각이면 0 그대로라 다시 그리지 않는다
+        setRemainingTime(Math.floor((Date.now() - lastRequest) / REFRESH_INTERVAL_MS));
+      }
+    };
+    chrome.storage.onChanged.addListener(listener);
+    return () => chrome.storage.onChanged.removeListener(listener);
+  }, [useMockData, showData]);
 
   // 초기 로드는 과목 목록 state 가 반영되기 전에 시작되므로 대상 과목을 인자로 받는다.
   const refreshCourseData = useCallback(
@@ -112,6 +153,10 @@ export function useCourseData(courses: CourseBase[]) {
         setIsPending(false);
         return;
       }
+
+      // 추적 과목이 없으면(강의 목록이 없는 페이지 포함) 가져올 것이 없고, 아래 병합이 저장 데이터를 모두 지운다
+      if (targetCourses.length === 0 || refreshingRef.current) return;
+      refreshingRef.current = true;
 
       const { signal, dispose } = abortOnLeave();
       try {
@@ -189,7 +234,6 @@ export function useCourseData(courses: CourseBase[]) {
         setRefreshTime(fetchedAt);
         setRemainingTime(0);
         setLastRequestTime(fetchedAt);
-        saveDataToStorage('lastRequestTime', fetchedAt.toString());
       } catch (error) {
         // 페이지 이동으로 중단: 아무것도 쓰지 않았으니 저장된 데이터로 되돌리고, 마지막 새로고침 시각도 그대로 둔다
         if (signal.aborted) {
@@ -199,7 +243,10 @@ export function useCourseData(courses: CourseBase[]) {
         logger.course.error('강의 데이터 새로고침 실패:', error);
         clearLastRequestTime();
         setIsError(true);
+        // 새로고침 중에 무시한 다른 컨텍스트의 변경을 반영한다
+        showStoredData(coursesRef.current);
       } finally {
+        refreshingRef.current = false;
         dispose();
         setIsPending(false);
       }
@@ -271,7 +318,6 @@ export function useCourseData(courses: CourseBase[]) {
         setRefreshTime(fetchedAt);
         setRemainingTime(0);
         setLastRequestTime(fetchedAt);
-        saveDataToStorage('lastRequestTime', fetchedAt.toString());
       }
     } catch (error) {
       if (!signal.aborted) logger.course.warn('강의 추가 데이터 fetch 실패:', error);
@@ -321,28 +367,50 @@ export function useCourseData(courses: CourseBase[]) {
     // effect 안에서 직접 상태를 바꾸지 않도록 두 경우 모두 타이머 콜백에서 처리한다.
     // 자동 새로고침을 끄면 경과 시간만 센다
     const expired = autoRefresh && remainingTime >= CACHE_TTL_MINUTES;
+    let cancelled = false;
+    const refreshUnlessFresh = async () => {
+      const lastRequest = await getLastRequestTime();
+      if (cancelled || refreshingRef.current) return;
+      const elapsed = lastRequest ? Date.now() - lastRequest : null;
+      if (lastRequest && elapsed !== null && elapsed < CACHE_TTL_MS) {
+        // 다른 컨텍스트가 TTL 안에 새로고침했으면 조회하지 않고 저장 데이터를 보여 준다
+        setRefreshTime(lastRequest);
+        setRemainingTime(elapsed / REFRESH_INTERVAL_MS);
+        showStoredData(coursesRef.current);
+      } else {
+        refreshCourseData();
+      }
+    };
     const timer = setTimeout(
-      () => (expired ? refreshCourseData() : setRemainingTime((prev) => prev + 1)),
+      () => (expired ? refreshUnlessFresh() : setRemainingTime((prev) => prev + 1)),
       expired ? 0 : REFRESH_INTERVAL_MS
     );
-    return () => clearTimeout(timer);
-  }, [remainingTime, refreshCourseData, autoRefresh]);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [remainingTime, refreshCourseData, autoRefresh, showStoredData]);
 
   // 탭이 다시 보일 때 캐시 만료 확인 후 즉시 갱신
   useEffect(() => {
-    const handleVisibility = () => {
+    let cancelled = false;
+    const handleVisibility = async () => {
       if (document.visibilityState !== 'visible') return;
-      const lastRequest = getLastRequestTime();
-      if (!lastRequest) return;
+      const lastRequest = await getLastRequestTime();
+      if (cancelled || refreshingRef.current || !lastRequest) return;
       const elapsed = Date.now() - lastRequest;
       if (autoRefresh && elapsed >= CACHE_TTL_MS) {
         refreshCourseData();
       } else {
+        setRefreshTime(lastRequest);
         setRemainingTime(elapsed / REFRESH_INTERVAL_MS);
       }
     };
     document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [refreshCourseData, autoRefresh]);
 
   // 초기 로드: 캐시 확인 후 fetch 또는 캐시 사용 (최초 1회만 실행)
@@ -359,7 +427,7 @@ export function useCourseData(courses: CourseBase[]) {
       const requested = sessionStorage.getItem(REFRESH_REQUEST_KEY) !== null;
       sessionStorage.removeItem(REFRESH_REQUEST_KEY);
 
-      const lastRequest = getLastRequestTime();
+      const lastRequest = await getLastRequestTime();
       const now = Date.now();
 
       if (lastRequest) {

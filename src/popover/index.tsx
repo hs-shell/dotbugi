@@ -77,9 +77,9 @@ if (isCoursePage) {
 
 // 대시보드·강의 페이지는 각자 배너를 띄운다. 그 밖의 페이지에서는 메인 페이지로 가서 새로고침한다
 if (url !== HANSUNG_URL && !isCoursePage && url.startsWith(HANSUNG_URL)) {
-  Promise.all([loadAutoRefresh(), designReady]).then(([enabled]) => {
+  Promise.all([loadAutoRefresh(), getLastRequestTime(), designReady]).then(([enabled, lastRefreshed]) => {
     if (enabled) return;
-    renderAutoRefreshBanner(getLastRequestTime(), 'idle', () => {
+    renderAutoRefreshBanner(lastRefreshed, 'idle', () => {
       sessionStorage.setItem(REFRESH_REQUEST_KEY, '1');
       location.href = HANSUNG_URL;
     });
