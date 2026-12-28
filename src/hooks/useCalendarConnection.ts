@@ -23,6 +23,7 @@ export function useCalendarConnection(
   const { pushNotification, dismissNotification, updateNotification } = notifications;
   const [calendarToken, setCalendarToken] = useState<string | null>(null);
   const tokenExpiredNotifRef = useRef<string | null>(null);
+  const syncingRef = useRef(false);
 
   const isCalendarConnected = calendarToken !== null;
 
@@ -102,7 +103,7 @@ export function useCalendarConnection(
     chrome.storage.local.remove('calendarLoggedIn');
   };
 
-  const handleCalendarSync = async () => {
+  const syncEvents = async () => {
     // 로그인 전에 동기화를 누르면(새 디자인) 로그인 상태까지 남긴다
     const token = calendarToken ?? (await handleCalendarLogin());
     if (!token) return;
@@ -115,7 +116,7 @@ export function useCalendarConnection(
       ...visibleQuizzes.map((q) => dueDateItemToEvent(q, 'quiz')),
     ];
 
-    const { events: existingEvents, tokenExpired: fetchExpired } = await getCalendarEvents(token);
+    const { events: existingEvents, tokenExpired: fetchExpired, failed: fetchFailed } = await getCalendarEvents(token);
     if (fetchExpired) {
       dismissNotification(syncId);
       await handleTokenExpired();
@@ -123,6 +124,17 @@ export function useCalendarConnection(
     }
 
     const newEventsData = convertCalendarEventsToGoogleEvents(calendarEvents);
+
+    // 이미 있는 일정을 모르면 중복으로 추가하게 되므로 아무것도 추가하지 않는다
+    if (fetchFailed && newEventsData.length > 0) {
+      updateNotification(syncId, {
+        type: 'error',
+        messageKey: 'calendar.syncFailed',
+        messageParams: { failed: newEventsData.length },
+        autoDismiss: true,
+      });
+      return;
+    }
 
     const eventKey = (event: {
       summary?: string;
@@ -168,6 +180,17 @@ export function useCalendarConnection(
         messageParams: { added: result.added, failed: result.failed },
         autoDismiss: true,
       });
+    }
+  };
+
+  // 겹쳐 실행되면 서로가 추가한 일정을 모른 채 같은 일정을 두 번 추가한다
+  const handleCalendarSync = async () => {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    try {
+      await syncEvents();
+    } finally {
+      syncingRef.current = false;
     }
   };
 
