@@ -18,7 +18,9 @@ const KEYS = [
   'calendar.syncPartial',
   'calendar.syncFailed',
   'calendar.tokenExpired',
-  ...['started', 'done', 'cancelled', 'busy', 'failed', 'encrypted', 'unsupported'].map((k) => `vodDownload.${k}`),
+  ...['started', 'done', 'cancelled', 'busy', 'failed', 'encrypted', 'unsupported', 'allDone', 'partial'].map(
+    (k) => `vodDownload.${k}`
+  ),
 ];
 
 describe('new design notice wording', () => {

@@ -5,10 +5,10 @@ import { isAttended } from '@/lib/attendance';
 import type { TaskTone } from '@/lib/dueStatus';
 import type { Vod } from '@/types';
 
-import VodDownloadButton from '../components/VodDownloadButton';
-import HideMenu from './HideMenu';
 import LmsLink from './LmsLink';
+import ProgressTag from './ProgressTag';
 import { TONE_BOX } from './statusStyle';
+import TaskMenu from './TaskMenu';
 
 interface VideoRowProps {
   vod: Vod;
@@ -22,10 +22,14 @@ export default function VideoRow({ vod, groupTone, download, onHide }: VideoRowP
   const { t } = useTranslation('dashboard');
   const attended = isAttended(vod.isAttendance);
   const tone: TaskTone = attended ? 'done' : groupTone === 'soon' ? 'soon' : 'left';
+  const downloading = download.activeUrl === vod.url;
+  const menuItem = downloading
+    ? { label: t('common:vodDownload.cancel'), onSelect: download.cancel }
+    : { label: t('common:vodDownload.menu.download'), onSelect: () => download.start(vod) };
 
   return (
-    <HideMenu onHide={() => onHide([vod.url])}>
-      <div className="ml-[70px] mr-[10px] flex items-center gap-[4px] border-t border-[#d8d2ca]">
+    <TaskMenu onHide={() => onHide([vod.url])} download={menuItem}>
+      <div className="ml-[70px] mr-[16px] flex items-center gap-[8px] border-t border-[#d8d2ca]">
         <LmsLink
           url={vod.url.replace('view', 'viewer')}
           target="VodContentWindow"
@@ -34,15 +38,20 @@ export default function VideoRow({ vod, groupTone, download, onHide }: VideoRowP
           <span className="min-w-0 [overflow-wrap:anywhere]">{vod.title}</span>
           <span className="flex shrink-0 items-center gap-[8px] text-[12px] text-[#625a52]">
             <span>{vod.length}</span>
-            <span
-              className={`flex h-[21px] min-w-[50px] items-center justify-center border px-[5px] pt-[1px] font-medium leading-none ${TONE_BOX[tone]}`}
-            >
-              {t(attended ? 'row.attended' : 'row.unwatched')}
-            </span>
+            {!downloading && (
+              <span
+                className={`flex h-[21px] min-w-[50px] items-center justify-center border px-[5px] pt-[1px] font-medium leading-none ${TONE_BOX[tone]}`}
+              >
+                {t(attended ? 'row.attended' : 'row.unwatched')}
+              </span>
+            )}
           </span>
         </LmsLink>
-        <VodDownloadButton vod={vod} download={download} />
+        {/* 눌러도 영상이 열리지 않도록 링크 밖에 둔다 */}
+        {downloading && (
+          <ProgressTag percent={download.percent} label={`${download.percent}%`} onCancel={download.cancel} />
+        )}
       </div>
-    </HideMenu>
+    </TaskMenu>
   );
 }

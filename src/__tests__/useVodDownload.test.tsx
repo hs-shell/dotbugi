@@ -2,7 +2,12 @@ import { act } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useVodDownload } from '@/hooks/useVodDownload';
-import { runVodDownload, type VodDownloadResult } from '@/lib/vodDownload/controller';
+import {
+  runVodDownload,
+  runVodDownloads,
+  type VodBatchResult,
+  type VodDownloadResult,
+} from '@/lib/vodDownload/controller';
 import type { Vod } from '@/types';
 import { renderHook } from './renderHook';
 
@@ -17,6 +22,7 @@ vi.mock('@/lib/vodDownload/controller', () => ({
   getActiveVodDownload: () => ACTIVE,
   getSavedCmids: () => SAVED,
   runVodDownload: vi.fn(),
+  runVodDownloads: vi.fn(),
   subscribeVodDownload: () => () => {},
 }));
 
@@ -73,5 +79,55 @@ describe('useVodDownload', () => {
   it('저장 대화상자를 닫으면(dismissed) 결과를 알리지 않는다', async () => {
     const { notify } = await startWith('dismissed');
     expect(notify.mock.calls.map(([n]) => n.messageKey)).toEqual(['vodDownload.started']);
+  });
+});
+
+async function startAllWith(result: VodBatchResult) {
+  vi.mocked(runVodDownloads).mockImplementation(async (_files, onStart) => {
+    if (typeof result !== 'string') onStart();
+    return result;
+  });
+  const notify = vi.fn();
+  const hook = await renderHook(useVodDownload, notify);
+  await act(async () => hook.result.current.startAll([VOD, { ...VOD, title: '강의 2' }]));
+  return notify;
+}
+
+describe('useVodDownload startAll', () => {
+  it('names every file and reports how many were saved', async () => {
+    const notify = await startAllWith({ done: 2, failed: 0 });
+
+    expect(vi.mocked(runVodDownloads).mock.calls[0][0].map((f) => f.fileName)).toEqual([
+      '자료구조-1주차-강의_1.mp4',
+      '자료구조-1주차-강의 2.mp4',
+    ]);
+    expect(notify.mock.calls.map(([n]) => [n.type, n.messageKey, n.messageParams])).toEqual([
+      ['loading', 'vodDownload.started', undefined],
+      ['success', 'vodDownload.allDone', { count: 2 }],
+    ]);
+  });
+
+  it('reports a partial failure with the failed and total counts', async () => {
+    const notify = await startAllWith({ done: 1, failed: 1 });
+
+    expect(notify).toHaveBeenLastCalledWith({
+      type: 'error',
+      messageKey: 'vodDownload.partial',
+      messageParams: { failed: 1, total: 2 },
+      autoDismiss: true,
+    });
+  });
+
+  it.each([
+    ['cancelled', 'warning'],
+    ['busy', 'warning'],
+    ['unsupported', 'error'],
+  ] as const)('reports %s like a single download', async (outcome, type) => {
+    const notify = await startAllWith(outcome);
+    expect(notify).toHaveBeenLastCalledWith({ type, messageKey: `vodDownload.${outcome}`, autoDismiss: true });
+  });
+
+  it('stays silent when the folder picker is closed', async () => {
+    expect(await startAllWith('dismissed')).not.toHaveBeenCalled();
   });
 });

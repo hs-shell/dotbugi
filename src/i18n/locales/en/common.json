@@ -86,7 +86,22 @@
     "failed": "Download failed",
     "encrypted": "This video is encrypted and cannot be downloaded",
     "unsupported": "This browser does not support saving files",
-    "busy": "Another download is already in progress"
+    "busy": "Another download is already in progress",
+    "allDone": "Downloads complete: {{count}}",
+    "partial": "Downloads failed: {{failed}} of {{total}}",
+    "menu": {
+      "download": "Download",
+      "downloadAll": "Download all"
+    },
+    "tag": {
+      "started": "Downloading",
+      "done": "Download complete",
+      "cancelled": "Download cancelled",
+      "busy": "Another lecture is downloading",
+      "failed": "Download failed",
+      "encrypted": "This video is encrypted and cannot be downloaded",
+      "unsupported": "This browser does not support saving files"
+    }
   },
   "calendar": {
     "bannerTitle": "Google Calendar Sync",
@@ -210,6 +225,8 @@
     "unsupported": "Unsupported browser",
     "deleting": "Deleting from calendar",
     "eventsDeleted": "Events deleted: {{count}}",
-    "eventsLeft": "Events left: {{failed}} of {{total}}"
+    "eventsLeft": "Events left: {{failed}} of {{total}}",
+    "downloads": "Lecture downloads: {{count}}",
+    "downloadsPartial": "Lecture downloads: {{failed}} of {{total}}"
   }
 }
