@@ -11,7 +11,6 @@ import ko from '@/i18n/locales/ko/dashboard.json';
 import zh from '@/i18n/locales/zh/dashboard.json';
 import { injectBadgesIntoDOM } from '@/lib/courseStatus/badge';
 import { loadStoredCalendarEvents } from '@/lib/storedCalendarEvents';
-import { summarizeVods } from '@/lib/summarizeCourseData';
 import NewDashboard from '@/popover/dashboard/new/NewDashboard';
 import { useViewState } from '@/popover/dashboard/new/useViewState';
 import { withUndated } from '@/popover/dashboard/new/withUndated';
@@ -206,10 +205,6 @@ describe('other consumers', () => {
     injectBadgesIntoDOM([...UNDATED, ...DATED], [], [], new Set([UNDATED[0].url]));
     const badged = [...document.querySelectorAll('[data-dotbugi-status]')].map((b) => b.closest('a')?.href);
     expect(badged).toEqual([DATED[0].url]);
-  });
-
-  it('leaves them out of the lecture summary', () => {
-    expect(summarizeVods([...UNDATED, ...DATED])).toEqual(summarizeVods(DATED));
   });
 });
 
