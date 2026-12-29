@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { convertCalendarEventsToGoogleEvents } from '@/lib/calendarUtils';
 import { findDotbugiEvents } from '@/lib/findDotbugiEvents';
-import { dueDateItemToEvent } from '@/lib/transformCalendarEvents';
+import { dueDateItemToEvent, vodGroupsToEvents } from '@/lib/transformCalendarEvents';
 
-import { markedEvent, reply, storedAssign, unmarkedEvent } from './calendarFixtures';
+import { markedEvent, reply, storedAssign, storedVod, unmarkedEvent } from './calendarFixtures';
 
 const known = convertCalendarEventsToGoogleEvents([dueDateItemToEvent(storedAssign, 'assign')]);
 
@@ -104,6 +104,25 @@ describe('finding events added by Dotbugi', () => {
     const deadline = { dateTime: new Date(2026, 8, 11, 22).toISOString() };
     const moved = unmarkedEvent('moved', { start: deadline, end: deadline });
     await expect(find([], [unmarkedEvent('old'), moved])).resolves.toEqual({ marked: [], older: ['old', 'moved'] });
+  });
+
+  it('finds old lecture bars and one already moved to the closing time', async () => {
+    const vods = [storedVod, { ...storedVod, range: '2026-10-09 09:00:00 ~ 2026-10-14 23:00:00' }];
+    const lectures = convertCalendarEventsToGoogleEvents(vodGroupsToEvents(vods));
+    const time = (day: number, hours: number) => ({ dateTime: new Date(2026, 9, day, hours).toISOString() });
+    const lecture = (id: string, start: object) => {
+      const { summary, colorId } = lectures[0];
+      return { id, status: 'confirmed', summary, colorId, start, end: time(14, 23) };
+    };
+    const fetchMock = stubList(
+      [],
+      [lecture('bar1', time(7, 9)), lecture('bar2', time(9, 9)), lecture('moved', time(14, 23))]
+    );
+    const found = await findDotbugiEvents('tok', lectures);
+    expect(found).toMatchObject({ older: [{ id: 'bar1' }, { id: 'bar2' }, { id: 'moved' }] });
+    // 막대가 시작하는 날부터 찾아야 한다
+    const timeMin = new URL(fetchMock.mock.calls[1][0]).searchParams.get('timeMin')!;
+    expect(Date.parse(timeMin)).toBeLessThan(new Date(2026, 9, 7, 9).getTime());
   });
 
   it.each([

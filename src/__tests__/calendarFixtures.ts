@@ -1,6 +1,6 @@
 import { convertCalendarEventsToGoogleEvents } from '@/lib/calendarUtils';
 import { dueDateItemToEvent } from '@/lib/transformCalendarEvents';
-import type { Assign } from '@/types';
+import type { Assign, Vod } from '@/types';
 
 export const storedAssign: Assign = {
   courseId: '1',
@@ -31,3 +31,17 @@ export const markedEvent = (id: string, changes: object = {}) => ({
 
 export const reply = (status: number, body: unknown = {}) =>
   ({ status, ok: status >= 200 && status < 300, json: async () => body }) as Response;
+
+export const storedVod: Vod = {
+  courseId: '1',
+  courseTitle: 'Databases',
+  prof: 'P',
+  week: 1,
+  subject: 'Week 1',
+  title: 'Intro',
+  url: 'https://learn.hansung.ac.kr/mod/vod/view.php?id=1',
+  range: '2026-10-07 09:00:00 ~ 2026-10-14 23:00:00',
+  length: '30:00',
+  isAttendance: 'X',
+  weeklyAttendance: 'X',
+};

@@ -37,6 +37,28 @@ describe('vodGroupsToEvents', () => {
     expect(events[0].end).toBeInstanceOf(Date);
   });
 
+  it('puts a lecture at its closing time and remembers the range that older versions sent', () => {
+    const [event] = vodGroupsToEvents([makeVod()]);
+    const closing = new Date(2024, 0, 7, 23, 59);
+    expect([event.start, event.end]).toEqual([closing, closing]);
+    expect(event.older).toEqual([{ start: new Date(2024, 0, 1, 9), end: closing }]);
+  });
+
+  it('makes one event of two ranges with the same title and closing time, keeping both ranges', () => {
+    const closing = new Date(2024, 0, 7, 23, 59);
+    const events = vodGroupsToEvents([makeVod(), makeVod({ range: '2024-01-03 09:00 ~ 2024-01-07 23:59' })]);
+    expect(events).toHaveLength(1);
+    expect(events[0].older).toEqual([
+      { start: new Date(2024, 0, 1, 9), end: closing },
+      { start: new Date(2024, 0, 3, 9), end: closing },
+    ]);
+  });
+
+  it('keeps leaving out a lecture that has only a closing time', () => {
+    const [event] = vodGroupsToEvents([makeVod({ range: ' ~ 2024-01-07 23:59' })]);
+    expect([event.start, event.end]).toEqual([null, null]);
+  });
+
   it('range가 null이면 start/end도 null', () => {
     const events = vodGroupsToEvents([makeVod({ range: null })]);
     expect(events[0].start).toBeNull();
