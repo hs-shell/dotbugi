@@ -10,6 +10,7 @@ import {
   removeCachedAuthToken,
 } from '@/lib/calendarUtils';
 import { logger } from '@/lib/logger';
+import { planCalendarSync } from '@/lib/planCalendarSync';
 import { dueDateItemToEvent, vodGroupsToEvents } from '@/lib/transformCalendarEvents';
 import type { Assign, Quiz, Vod } from '@/types';
 
@@ -136,22 +137,8 @@ export function useCalendarConnection(
       return;
     }
 
-    const eventKey = (event: {
-      summary?: string;
-      start: { dateTime?: string; date?: string };
-      end: { dateTime?: string; date?: string };
-    }) =>
-      `${(event.summary || '').trim().toLowerCase()}|${new Date(event.start.dateTime || event.start.date || '').getTime()}|${new Date(event.end.dateTime || event.end.date || '').getTime()}`;
-
-    const existingKeys = new Set(existingEvents.map(eventKey));
-    const uniqueNewEvents = newEventsData.filter((e) => !existingKeys.has(eventKey(e)));
-
-    if (uniqueNewEvents.length === 0) {
-      updateNotification(syncId, { type: 'success', messageKey: 'calendar.syncNoNew', autoDismiss: true });
-      return;
-    }
-
-    const result = await addCalendarEventsBatch(uniqueNewEvents, token);
+    const { adds, moves } = planCalendarSync(newEventsData, existingEvents);
+    const result = await addCalendarEventsBatch(adds, token, moves);
 
     if (result.tokenExpired) {
       dismissNotification(syncId);
@@ -159,7 +146,9 @@ export function useCalendarConnection(
       return;
     }
 
-    if (result.failed === 0) {
+    if (result.failed === 0 && result.added === 0) {
+      updateNotification(syncId, { type: 'success', messageKey: 'calendar.syncNoNew', autoDismiss: true });
+    } else if (result.failed === 0) {
       updateNotification(syncId, {
         type: 'success',
         messageKey: 'calendar.syncSuccess',

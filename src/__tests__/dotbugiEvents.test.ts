@@ -100,6 +100,12 @@ describe('finding events added by Dotbugi', () => {
     ).resolves.toEqual({ marked: [], older: ['same'] });
   });
 
+  it('finds an unmarked event at 00:00 and one already moved to the deadline', async () => {
+    const deadline = { dateTime: new Date(2026, 8, 11, 22).toISOString() };
+    const moved = unmarkedEvent('moved', { start: deadline, end: deadline });
+    await expect(find([], [unmarkedEvent('old'), moved])).resolves.toEqual({ marked: [], older: ['old', 'moved'] });
+  });
+
   it.each([
     ['recurring', { recurrence: ['RRULE:FREQ=WEEKLY'] }],
     ['an instance of a series', { recurringEventId: 's' }],

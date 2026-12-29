@@ -11,6 +11,8 @@ export type CalendarEvent = {
   subject: string;
   start: Date | null;
   end: Date | null;
+  /** 이전 버전이 같은 할 일을 넣었던 시각들. 그때 넣은 일정을 옮기거나 지울 때 알아보는 데 쓴다 */
+  older?: { start: Date; end: Date }[];
 };
 
 export function vodGroupsToEvents(vods: Vod[]): CalendarEvent[] {
@@ -38,12 +40,15 @@ export function dueDateItemToEvent(
   item: { courseId: string; courseTitle: string; title: string; dueDate: string | null },
   type: 'assign' | 'quiz'
 ): CalendarEvent {
-  const normalizedDate = item.dueDate ? startOfDay(new Date(item.dueDate)) : null;
+  const deadline = item.dueDate ? new Date(item.dueDate) : null;
+  // 이전 버전은 마감 시각을 버리고 그날 0시에 넣었다
+  const midnight = deadline ? startOfDay(deadline) : null;
   return {
     id: item.courseId + item.title + item.dueDate,
     type,
-    start: normalizedDate,
-    end: normalizedDate,
+    start: deadline,
+    end: deadline,
+    older: midnight ? [{ start: midnight, end: midnight }] : undefined,
     title: removeSquareBrackets(item.courseTitle),
     subject: removeSquareBrackets(item.title),
   };

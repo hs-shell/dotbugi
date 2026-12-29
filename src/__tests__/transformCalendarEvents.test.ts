@@ -107,11 +107,17 @@ describe('dueDateItemToEvent', () => {
     expect(event.id).toBe('C1과제12024-06-30');
   });
 
-  it('dueDate가 startOfDay로 정규화됨', () => {
+  it('keeps the real deadline time', () => {
     const item = { courseId: 'C1', courseTitle: '수학', title: '과제1', dueDate: '2024-06-30 15:30:00' };
     const event = dueDateItemToEvent(item, 'assign');
-    expect(event.start!.getHours()).toBe(0);
-    expect(event.start!.getMinutes()).toBe(0);
+    expect(event.start).toEqual(new Date(2024, 5, 30, 15, 30));
+    expect(event.end).toEqual(new Date(2024, 5, 30, 15, 30));
+  });
+
+  it('remembers the 00:00 time that older versions sent', () => {
+    const item = { courseId: 'C1', courseTitle: '수학', title: '과제1', dueDate: '2024-06-30 15:30:00' };
+    const midnight = new Date(2024, 5, 30);
+    expect(dueDateItemToEvent(item, 'quiz').older).toEqual([{ start: midnight, end: midnight }]);
   });
 
   it('start와 end가 동일한 Date 값', () => {
