@@ -19,10 +19,10 @@ interface NoticesProps {
   onDismiss: (id: string) => void;
 }
 
-/** 새 디자인의 알림. 돋부기 버튼 위에 오른쪽으로 맞춰 쌓고, 폭은 가장 긴 것에 맞춘다 */
+/** 새 디자인의 알림. 돋부기 버튼 위에 오른쪽으로 맞춰 쌓는다 */
 export default function Notices({ notifications, onDismiss }: NoticesProps) {
   return (
-    <div className="grid gap-[6px]">
+    <div className="flex w-max flex-col items-end gap-[6px]">
       {notifications.map((n) => (
         <NoticeItem key={n.id} notification={n} onDismiss={onDismiss} />
       ))}
@@ -55,14 +55,14 @@ function NoticeItem({ notification, onDismiss }: { notification: Notification; o
   return (
     <div
       role="status"
-      className={`relative flex h-[40px] max-w-[340px] items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
+      className={`relative inline-flex h-[40px] max-w-[340px] items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
     >
       {tag && (
         <span className={`flex shrink-0 items-center self-stretch px-[11px] font-bold ${TAG_COLORS[tag]}`}>
           {t(`notice.tag.${tag}`)}
         </span>
       )}
-      <span className="flex-1 truncate px-[14px] py-[2px]">{t(key, params)}</span>
+      <span className="truncate px-[14px] py-[2px]">{t(key, params)}</span>
       {button && (
         <button
           type="button"

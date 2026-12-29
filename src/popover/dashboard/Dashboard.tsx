@@ -89,12 +89,12 @@ export default function Dashboard() {
   );
   // 새 디자인의 다운로드 막대는 목록을 가리지 않도록 알림과 같은 자리에 띄운다
   const downloadBar = design === 'new' && data.download.activeUrl !== null && (
-    <div className="min-w-[280px]">
+    <div className="w-[200px]">
       <DownloadToast {...data.download} />
     </div>
   );
   const noticeList = downloadBar ? (
-    <div className="grid gap-[6px]">
+    <div className="flex flex-col items-end gap-[6px]">
       {notices}
       {downloadBar}
     </div>
