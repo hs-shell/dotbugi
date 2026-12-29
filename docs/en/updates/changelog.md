@@ -1,5 +1,22 @@
 # Update Log
 
+## v6.0.0
+
+- Redesigned the dashboard, video player and course pages. The previous design is still available in the settings
+- Added a list ordered by due date, a week view and filters
+- Added a setting to keep the dashboard in Chrome's side panel
+- Partly watched videos now show how much was watched
+- New tasks are marked NEW, and the toolbar icon shows how many tasks are left
+- Right-click a weekly lecture to download all of its videos
+- Added a setting to show lectures with no due date
+- Added a way to delete all Google Calendar events added by Dotbugi, and fixed events being added twice
+- Fixed the player stopping early or skipping videos
+- Fixed new courses being turned off when the semester changes
+
+## v5.4.2
+
+- Fixed a failed refresh being shown as complete
+
 ## v5.4.1
 
 - Fixed only one video lecture being shown when several have the same title
