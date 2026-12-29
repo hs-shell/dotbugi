@@ -102,12 +102,7 @@ export default function NewDashboard({ data, view, downloadInside = false }: New
               undated={undated}
             />
           ) : (
-            <WeekView
-              {...common}
-              pick={view.pick}
-              onPickChange={view.setPick}
-              onShowList={() => view.setScreen('list')}
-            />
+            <WeekView {...common} />
           )}
           {(canUndo || downloading) && (
             <div className="absolute bottom-[58px] left-[12px] right-[12px] z-[3] grid gap-[6px]">

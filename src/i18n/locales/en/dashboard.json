@@ -85,16 +85,13 @@
   },
   "week": {
     "thisWeek": "This week",
-    "wholeWeek": "Whole week",
-    "dayDue": "Due: {{day}}",
-    "searchResults_one": "{{count}} result",
-    "searchResults_other": "{{count}} results",
+    "nextWeek": "Next week",
+    "weeksLater": "In {{count}} weeks",
+    "later": "Later",
+    "goPrev": "Go to the previous week",
+    "goNext": "Go to the next week",
     "nothingDue": "Nothing due",
-    "noItems": "nothing",
-    "rest": "Not in table: {{list}}",
-    "restExpired": "past due {{count}}",
-    "restLater": "later {{count}}",
-    "restUndated": "no date {{count}}"
+    "noItems": "nothing"
   },
   "download": {
     "running": "Downloading",

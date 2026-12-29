@@ -84,15 +84,13 @@
   },
   "week": {
     "thisWeek": "本周",
-    "wholeWeek": "查看整周",
-    "dayDue": "{{day}}截止",
-    "searchResults": "搜索结果{{count}}个",
+    "nextWeek": "下周",
+    "weeksLater": "{{count}}周后",
+    "later": "更晚",
+    "goPrev": "上一周",
+    "goNext": "下一周",
     "nothingDue": "没有截止项",
-    "noItems": "无",
-    "rest": "表外任务：{{list}}",
-    "restExpired": "已过期{{count}}",
-    "restLater": "7天以后{{count}}",
-    "restUndated": "无期限{{count}}"
+    "noItems": "无"
   },
   "download": {
     "running": "下载中",

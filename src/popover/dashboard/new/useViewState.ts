@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import type { TaskKind } from '@/lib/dashboardTasks';
 import { EMPTY_FILTER, type TaskFilter } from '@/lib/taskFilters';
-import type { WeekPick } from '@/lib/weekTable';
 
 import type { MainScreen } from './Header';
 
@@ -14,8 +13,6 @@ export function useViewState() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [filter, setFilter] = useState<TaskFilter>(EMPTY_FILTER);
   const [kind, setKind] = useState<TaskKind | 'all'>('all');
-  // 주간 보기는 오늘을 고른 상태로 시작한다
-  const [pick, setPick] = useState<WeekPick>({ day: 0, course: null });
   const [openId, setOpenId] = useState<string | null>(null);
 
   return {
@@ -34,8 +31,6 @@ export function useViewState() {
     setFilter,
     kind,
     setKind,
-    pick,
-    setPick,
     openId,
     toggleOpen: (id: string) => setOpenId((prev) => (prev === id ? null : id)),
   };

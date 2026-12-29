@@ -84,15 +84,13 @@
   },
   "week": {
     "thisWeek": "이번 주",
-    "wholeWeek": "이번 주 전체",
-    "dayDue": "{{day}} 마감",
-    "searchResults": "검색 결과 {{count}}개",
+    "nextWeek": "다음 주",
+    "weeksLater": "{{count}}주 뒤",
+    "later": "그 이후",
+    "goPrev": "이전 주로 이동",
+    "goNext": "다음 주로 이동",
     "nothingDue": "마감이 없습니다",
-    "noItems": "없음",
-    "rest": "표에 없는 일: {{list}}",
-    "restExpired": "지난 마감 {{count}}",
-    "restLater": "7일 이후 {{count}}",
-    "restUndated": "기한 없음 {{count}}"
+    "noItems": "없음"
   },
   "download": {
     "running": "다운로드 중",

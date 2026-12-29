@@ -84,15 +84,13 @@
   },
   "week": {
     "thisWeek": "今週",
-    "wholeWeek": "今週すべて",
-    "dayDue": "{{day}}締切",
-    "searchResults": "検索結果{{count}}件",
+    "nextWeek": "来週",
+    "weeksLater": "{{count}}週間後",
+    "later": "それ以降",
+    "goPrev": "前の週へ",
+    "goNext": "次の週へ",
     "nothingDue": "締切はありません",
-    "noItems": "なし",
-    "rest": "表にないもの: {{list}}",
-    "restExpired": "締切済み{{count}}",
-    "restLater": "7日以降{{count}}",
-    "restUndated": "期限なし{{count}}"
+    "noItems": "なし"
   },
   "download": {
     "running": "ダウンロード中",
