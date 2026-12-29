@@ -2,28 +2,28 @@
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 
-import { GUIDE_PAGES, guidePath, stripLocale } from './paths';
-import { siteMessages } from './siteMessages';
+import { stripLocale } from './paths';
 import { useSiteLang } from './useSiteLang';
 
+defineProps<{ title: string; navLabel: string; tabs: { path: string; label: string }[] }>();
+
 const { page } = useData();
-const { siteLang, pageLink } = useSiteLang();
-const msg = computed(() => siteMessages[siteLang.value]);
-const current = computed(() => stripLocale(page.value.relativePath));
+const { pageLink } = useSiteLang();
+const current = computed(() => `/${stripLocale(page.value.relativePath).replace(/\.md$/, '')}`);
 </script>
 
 <template>
   <div class="site-plaid site-section">
     <div class="site-inner band">
-      <h1>{{ msg.guide }}</h1>
-      <nav :aria-label="msg.tabsNav">
+      <h1>{{ title }}</h1>
+      <nav :aria-label="navLabel">
         <a
-          v-for="key in GUIDE_PAGES"
-          :key="key"
-          :href="pageLink(guidePath(key))"
-          :aria-current="current === `guide/${key}.md` ? 'page' : undefined"
+          v-for="tab in tabs"
+          :key="tab.path"
+          :href="pageLink(tab.path)"
+          :aria-current="current === tab.path ? 'page' : undefined"
         >
-          {{ msg.tabs[key] }}
+          {{ tab.label }}
         </a>
       </nav>
     </div>

@@ -13,6 +13,8 @@ export interface SiteMessages {
   tabsNav: string;
   tabs: Record<GuidePage, string>;
   footer: Record<FooterKey, string>;
+  legalNav: string;
+  effective: string;
   updateTitle: string;
   latest: string;
   notFound: string;
@@ -45,6 +47,8 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
       privacy: '개인정보 처리방침',
       terms: '이용약관',
     },
+    legalNav: '서비스 정보',
+    effective: '시행일',
     updateTitle: '{version}에서 바뀐 점',
     latest: '최신',
     notFound: '페이지를 찾을 수 없습니다.',
@@ -75,6 +79,8 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
     },
+    legalNav: 'Service information',
+    effective: 'Effective',
     updateTitle: 'What changed in {version}',
     latest: 'Latest',
     notFound: 'Page not found.',
@@ -105,6 +111,8 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
       privacy: 'プライバシーポリシー',
       terms: '利用規約',
     },
+    legalNav: 'サービス情報',
+    effective: '施行日',
     updateTitle: '{version} の変更点',
     latest: '最新',
     notFound: 'ページが見つかりません。',
@@ -135,6 +143,8 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
       privacy: '隐私政策',
       terms: '服务条款',
     },
+    legalNav: '服务信息',
+    effective: '生效日期',
     updateTitle: '{version} 有哪些变化',
     latest: '最新',
     notFound: '找不到页面。',

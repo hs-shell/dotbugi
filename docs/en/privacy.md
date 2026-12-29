@@ -1,16 +1,24 @@
-# Dotbugi Privacy Policy
+---
+title: Privacy Policy
+effective: 2025/03/08
+---
 
-::: info
-[**Dotbugi**](https://github.com/hs-shell/dotbugi) Privacy Policy
-:::
-
-**Effective Date:** 2025/03/08
+<div class="guide-row">
 
 ## 1. Introduction
 
+<div class="guide-body">
+
 The Hansung University LMS Consolidation Extension is designed to aggregate lectures, assignments, quizzes, and course notices from the Hansung University LMS into a single view, enabling users to easily check their attendance and submission statuses. This Privacy Policy explains what information is collected, how it is used, and how it is stored.
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 2. Information Collection
+
+<div class="guide-body">
 
 ### Website Content
 
@@ -29,7 +37,14 @@ In particular, the extension gathers:
 - **Google Calendar Integration Credentials:** Authentication tokens and credentials required to synchronize with Google Calendar.
 - **LMS Login Session (Authentication Information):** The Hansung University LMS session cookie (`MoodleSession`), read when a dotbugi-mcp connection is requested, kept briefly inside the extension only, and handed to the same PC only if the user approves the connection.
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 3. Data Storage and Security
+
+<div class="guide-body">
 
 ### Local Storage
 
@@ -54,7 +69,14 @@ Only when the user runs `dotbugi-mcp login` on their own PC and clicks **Connect
 - A pending request is kept briefly in the browser's session storage and is deleted as soon as the confirmation window opens.
 - The confirmation window shows the same confirmation code as the terminal, and users are told to approve only when they match. `127.0.0.1` refers to the user's own PC.
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 4. Use of Collected Data
+
+<div class="guide-body">
 
 The collected data is used exclusively to:
 
@@ -64,15 +86,39 @@ The collected data is used exclusively to:
 
 The data is not used for tracking, analytics, or any other external purposes. Google Calendar integration credentials are used only within your local environment for synchronization purposes.
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 5. User Consent
+
+<div class="guide-body">
 
 By installing and using the Hansung University LMS Consolidation Extension, you consent to the collection and local storage of the LMS web content and Google Calendar integration credentials as described in this Privacy Policy. No data will be shared without your explicit consent.
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 6. Changes to This Policy
+
+<div class="guide-body">
 
 This Privacy Policy may be updated from time to time. Any significant changes will be communicated through appropriate channels. We encourage you to review this policy periodically for any modifications.
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 7. Contact Information
+
+<div class="guide-body">
 
 For questions or concerns regarding this Privacy Policy, please contact us at:
 **Email:** 6ukeem@gmail.com
+
+</div>
+</div>

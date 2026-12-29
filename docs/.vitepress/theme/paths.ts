@@ -19,6 +19,8 @@ export const FOOTER_PATHS: Record<FooterKey, string> = {
   terms: '/terms',
 };
 
+export const LEGAL_PAGES = ['overview', 'privacy', 'terms'] as const;
+
 export const UPDATES_PATH = '/updates/changelog';
 export const guidePath = (page: GuidePage) => `/guide/${page}`;
 

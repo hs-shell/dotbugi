@@ -1,16 +1,24 @@
-# Dotbugi 隐私政策
+---
+title: 隐私政策
+effective: 2025/03/08
+---
 
-::: info
-[**Dotbugi**](https://github.com/hs-shell/dotbugi) 隐私政策
-:::
-
-**生效日期:** 2025/03/08
+<div class="guide-row">
 
 ## 1. 简介
 
+<div class="guide-body">
+
 汉城大学 LMS 信息整合扩展程序旨在将汉城大学 LMS 系统提供的课程、作业、测验和公告信息集中展示给用户,使学生能够方便地查看出勤情况以及作业/测验的提交状态。本隐私政策说明本程序所收集的信息及其使用和存储方式。
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 2. 信息收集
+
+<div class="guide-body">
 
 ### 网站内容
 
@@ -29,7 +37,14 @@
 - **Google 日历集成所需的凭证:** 与 Google 日历连接所需的身份认证令牌和凭证
 - **LMS 登录会话(认证信息):** 汉城大学 LMS 的会话 Cookie(`MoodleSession`)。在 dotbugi-mcp 请求连接时读取,仅在扩展程序内部短暂保存,并且只有在用户批准连接后才会传递到同一台电脑
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 3. 数据存储与安全
+
+<div class="guide-body">
 
 ### 本地存储
 
@@ -55,7 +70,14 @@
 - 等待中的请求会短暂保存在浏览器的会话存储中,确认窗口打开后立即删除。
 - 确认窗口会显示与终端相同的确认码,并提示用户仅在一致时批准。`127.0.0.1` 指用户自己的电脑。
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 4. 收集数据的使用
+
+<div class="guide-body">
 
 收集到的数据仅用于以下目的:
 
@@ -65,15 +87,39 @@
 
 收集的数据不会用于跟踪、分析或其他外部用途,凭证仅在用户的本地环境中用于 Google 日历连接。
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 5. 用户同意
+
+<div class="guide-body">
 
 通过安装和使用汉城大学 LMS 信息整合扩展程序,即视为您同意按照本隐私政策收集网站内容和 Google 日历集成所需的凭证,并将其保存在用户的浏览器中。未经用户明确同意,任何数据都不会在外部共享。
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 6. 政策变更
+
+<div class="guide-body">
 
 本隐私政策可能会随时更新,重要的变更将通过适当方式告知。建议您定期查阅本政策以了解任何变化。
 
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 7. 联系方式
+
+<div class="guide-body">
 
 如对本隐私政策有任何疑问,请通过以下方式联系我们:
 **邮箱:** 6ukeem@gmail.com
+
+</div>
+</div>
