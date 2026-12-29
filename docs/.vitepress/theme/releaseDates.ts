@@ -1,4 +1,4 @@
-/** `git log -1 --format=%as vX.Y.Z` 의 값. 태그가 없는 버전은 넣지 않는다 (날짜를 표시하지 않음) */
+/** v5.4.2 까지의 날짜. 이후 버전은 changelog.data.ts 가 릴리즈 커밋에서 읽으므로 더 넣지 않는다 */
 export const RELEASE_DATES: Record<string, string> = {
   'v5.4.2': '2026-12-29',
   'v5.4.1': '2026-11-20',

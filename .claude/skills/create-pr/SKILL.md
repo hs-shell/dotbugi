@@ -42,6 +42,7 @@ Only squash merge is used, so the **PR title = main commit title**, and release-
 
 - What it solves, other approaches considered, parts for reviewers to look at, tests added or changed. Before/after screenshots for UI changes.
 - **`Closes #<number>` is required**. The `issue-link` check only looks at the body outside comments. If there is no issue, create one first with `/create-issue`.
+- If users will notice the change, add a `## Release note` section with `- ko:`, `- en:`, `- ja:` and `- zh:`, one short line each (nouns or -습니다, no HTML). It goes to the update log on release. Leave the section out for internal changes.
 - If you find an issue number in the branch or body, inherit the issue labels with `gh issue view <number> --json labels`.
 - If the system specified an attribution line for the end, append it.
 

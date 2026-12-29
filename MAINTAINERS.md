@@ -63,6 +63,7 @@ flowchart TD
 Releases are managed with **release-please** (integration and release are separate).
 
 - Merging an ordinary PR into main does not release anything. release-please reads the Conventional Commits and automatically creates and updates a **Release PR** (version bump + CHANGELOG).
+- The update log in the docs is filled in on the Release PR from the `## Release note` section of each PR. To change a line, edit `docs/**/updates/changelog.md` on the Release PR just before merging; the next merge into main rebuilds that branch.
 - To publish, **merge the Release PR** → tag + GitHub Release + (if enabled) publish to the Chrome Web Store after stable environment approval.
 - The version is derived automatically from commit types (`feat` → minor, `fix` → patch, `feat!`/`BREAKING CHANGE` → major). `build`/`ci`/`docs`/`chore` do not bump the version.
 - **Beta**: running the `Release Beta` workflow manually publishes a `vX.Y.Z-beta.N` prerelease (the store manifest version is `X.Y.Z.N`). There is no separate beta branch.
