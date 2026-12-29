@@ -127,6 +127,14 @@ describe('DesignChoiceDialog', () => {
     expect(link.rel).toBe('noopener noreferrer');
   });
 
+  it.each(['ko', 'en', 'ja', 'zh'])('shows both designs in %s', async (language) => {
+    i18n.language = language;
+    const { dialog } = await render({ designChoicePending: true });
+    const sources = [...dialog()!.querySelectorAll('img')].map((img) => img.getAttribute('src'));
+    expect(sources[0]).toContain(`design-classic-${language}.webp`);
+    expect(sources[1]).toContain(`design-new-${language}.webp`);
+  });
+
   it('has the copy in all four languages', () => {
     for (const locale of [ko, en, ja, zh]) {
       expect(Object.keys(locale.designChoice)).toEqual(Object.keys(ko.designChoice));
