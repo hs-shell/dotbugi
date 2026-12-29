@@ -7,6 +7,7 @@ import { abortOnLeave } from '@/lib/abortOnLeave';
 import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
+import { startRefreshRecord } from '@/lib/refreshRecorder';
 
 import {
   load,
@@ -60,11 +61,13 @@ async function fetchAndInject(
     load<Quiz[]>('quiz').then((all) => (all ?? []).filter((q) => q.courseId === courseId)),
   ]);
 
+  const record = startRefreshRecord('coursePage');
   try {
     const scraped = await scrapeCourseData(courseId, cachedQuizzes, isCommunity, signal);
     // 이전 데이터는 조회 뒤에 읽는다. 조회 중 다른 탭이 저장한 값을 옛 값으로 덮지 않기 위해
     const all = isTracked ? await loadAllData() : null;
     const previous = all ?? loadSessionCourseData(courseId);
+    record.add(course, scraped, { vod: previous?.vods, assign: previous?.assigns, quiz: previous?.quizzes });
     // 읽기에 실패한 종류는 빈 값으로 오므로, 저장과 배지 모두 이전 데이터를 쓴다
     const keepFailed = <T extends { courseId: string }>(kind: ScrapeKind, fresh: T[], old: T[] = []) =>
       scraped.failed.includes(kind) ? old.filter((item) => item.courseId === courseId) : fresh;
@@ -91,13 +94,16 @@ async function fetchAndInject(
     injectBadgesIntoDOM(newVods, newAssigns, newQuizzes, new Set(hiddenUrls ?? []));
     setFetchCache(courseId);
     report('success');
+    record.finish();
   } catch (error) {
     // 페이지 이동으로 중단: 아무것도 저장하지 않았으므로 이미 표시한 저장 데이터가 그대로 이전 상태다
     if (signal.aborted) {
+      record.abort();
       report('aborted');
       return;
     }
-    logger.course.error('강의 데이터 로드 오류:', error);
+    logger.course.error(`course:${courseId}`, '강의 데이터 로드 오류:', error);
+    record.fail(error);
     report('error');
   } finally {
     dispose();
