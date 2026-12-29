@@ -46,6 +46,10 @@ export default function SidePanelApp() {
   if (page?.status === 'ready') return <PanelDashboard coursesDocument={page.doc} onError={recheck} />;
 
   return (
-    <PanelFrame>{page?.status === 'loggedOut' ? <PanelLogin /> : <LoadStatus isPending={page === null} />}</PanelFrame>
+    <PanelFrame>
+      {/* 헤더와 탭이 들어올 자리를 비워, 대시보드로 바뀔 때 빈 칸이 움직이지 않게 한다 */}
+      {page === null && <div className="h-[97px] shrink-0" />}
+      {page?.status === 'loggedOut' ? <PanelLogin /> : <LoadStatus isPending={page === null} />}
+    </PanelFrame>
   );
 }

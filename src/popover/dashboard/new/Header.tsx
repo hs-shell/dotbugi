@@ -13,6 +13,7 @@ interface HeaderProps {
   filterActive: boolean;
   onToggleFilter: () => void;
   stale: boolean;
+  refreshing: boolean;
   onRefresh: () => void;
   onSync: () => void;
   onOpenSettings: () => void;
@@ -59,11 +60,17 @@ export default function Header(props: HeaderProps) {
           type="button"
           aria-label={t('header.refresh')}
           title={t('header.refresh')}
+          aria-busy={props.refreshing}
           onClick={props.onRefresh}
           className={ICON_BUTTON}
         >
-          <RotateCw aria-hidden size={18} strokeWidth={1.8} />
-          {props.stale && (
+          <RotateCw
+            aria-hidden
+            size={18}
+            strokeWidth={1.8}
+            className={props.refreshing ? 'animate-spin motion-reduce:animate-none' : ''}
+          />
+          {props.stale && !props.refreshing && (
             <span data-stale className="absolute right-[8px] top-[10px] h-[8px] w-[8px] rounded-full bg-red-500" />
           )}
         </button>

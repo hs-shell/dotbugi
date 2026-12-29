@@ -4,7 +4,8 @@ import { TASK_KINDS, type TaskKind } from '@/lib/dashboardTasks';
 
 interface KindTabsProps {
   active: TaskKind | 'all';
-  counts: Record<TaskKind | 'all', number>;
+  /** 불러오는 중에는 null. 0 이면 할 일이 없는 것으로 읽힌다 */
+  counts: Record<TaskKind | 'all', number> | null;
   onSelect: (kind: TaskKind | 'all') => void;
 }
 
@@ -26,7 +27,7 @@ export default function KindTabs({ active, counts, onSelect }: KindTabsProps) {
           }`}
         >
           <span>{t(`tabs.${kind}`)}</span>
-          <span>{counts[kind]}</span>
+          {counts && <span>{counts[kind]}</span>}
         </button>
       ))}
     </nav>

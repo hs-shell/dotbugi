@@ -21,7 +21,8 @@ interface ListViewProps {
   query: string;
   kind: TaskKind | 'all';
   onKindChange: (kind: TaskKind | 'all') => void;
-  isPending: boolean;
+  /** 보여 줄 것이 없는 채로 불러오는 중 */
+  isLoading: boolean;
   isError: boolean;
   row: TaskRowActions;
   /** 기한 없는 강의 줄 (설정과 상관없이 센다) */
@@ -29,7 +30,7 @@ interface ListViewProps {
 }
 
 export default function ListView(props: ListViewProps) {
-  const { tasks, now, filter, query, kind, onKindChange, isPending, isError, row, undated } = props;
+  const { tasks, now, filter, query, kind, onKindChange, isLoading, isError, row, undated } = props;
   const { t, i18n } = useTranslation('dashboard');
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -42,7 +43,7 @@ export default function ListView(props: ListViewProps) {
   const doneOnly = isDoneOnly(filter);
   const allDone = !doneOnly && tasks.every((task) => task.done);
   const noMatch = !allDone && groups.length === 0 && !(doneOnly && done.length > 0);
-  const ready = !isPending && !isError;
+  const ready = !isLoading && !isError;
   const hasSheet = ready && !doneOnly && done.length > 0;
   // 미완료만 센다. '완료'나 '기한 있음'만 고르면 남는 것이 없어 줄이 사라진다
   const undatedCount =
@@ -52,9 +53,9 @@ export default function ListView(props: ListViewProps) {
 
   return (
     <>
-      <KindTabs active={kind} counts={countByKind(tasks, filter)} onSelect={onKindChange} />
+      <KindTabs active={kind} counts={isLoading ? null : countByKind(tasks, filter)} onSelect={onKindChange} />
       {!ready ? (
-        <LoadStatus isPending={isPending} />
+        <LoadStatus isPending={isLoading} />
       ) : (
         <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           {groups.map((group) => {

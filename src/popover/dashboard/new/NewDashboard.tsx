@@ -47,7 +47,8 @@ export default function NewDashboard({ data, view, downloadInside = false }: New
     now,
     filter: view.filter,
     query: view.query,
-    isPending: data.isPending,
+    // 새로고침 중에는 보던 목록을 그대로 둔다
+    isLoading: data.isPending && tasks.length === 0,
     isError: data.isError,
     row: { download: data.download, onHide: hide, openId: view.openId, onToggle: view.toggleOpen, isNew },
   };
@@ -69,6 +70,7 @@ export default function NewDashboard({ data, view, downloadInside = false }: New
             filterActive={hasFilter(view.filter)}
             onToggleFilter={view.toggleFilter}
             stale={isStaleData(data.remainingTime)}
+            refreshing={data.isPending}
             onRefresh={data.handleRefresh}
             onSync={data.calendar.handleCalendarSync}
             onOpenSettings={() => view.setScreen('settings')}
