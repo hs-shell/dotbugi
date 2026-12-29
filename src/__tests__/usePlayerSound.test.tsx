@@ -82,6 +82,29 @@ describe('usePlayerSound', () => {
     expect(tabMuted).toBe(false);
   });
 
+  it('mutes the tab again when the page comes back from the back/forward cache', async () => {
+    const { result } = await mount();
+    await run(() => void window.dispatchEvent(new Event('pagehide')));
+    expect(result.current.videoVolume).toBe(QUIET_VOLUME);
+
+    // 되살아난 직후에는 음소거를 다시 걸기 전에 확인 타이머가 먼저 돌 수 있다
+    await act(async () => void (await vi.advanceTimersByTimeAsync(3_000)));
+    expect(result.current.isMuted).toBe(true);
+
+    await run(() => void window.dispatchEvent(new Event('pageshow')));
+    expect(tabMuted).toBe(true);
+    expect(result.current).toMatchObject({ isMuted: true, videoVolume: LISTEN_VOLUME });
+  });
+
+  it('keeps the sound on when the page comes back unmuted', async () => {
+    const { result } = await mount();
+    await run(() => result.current.changeVolume(0.4));
+    await run(() => void window.dispatchEvent(new Event('pagehide')));
+    await run(() => void window.dispatchEvent(new Event('pageshow')));
+    expect(tabMuted).toBe(false);
+    expect(result.current).toMatchObject({ isMuted: false, videoVolume: 0.4 });
+  });
+
   it('is always muted in the classic design', async () => {
     const { result, rerender } = await mount();
     await run(() => result.current.changeMuted(false));
