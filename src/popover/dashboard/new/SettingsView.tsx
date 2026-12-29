@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import type { DeletableEvents } from '@/hooks/useCalendarDelete';
 import type { DashboardData } from '@/hooks/useDashboard';
-import { useHidePopupsSetting } from '@/hooks/useHidePopupsSetting';
+import { useStorageFlag } from '@/hooks/useStorageFlag';
 import { changeLanguage, SUPPORTED_LANGUAGES } from '@/i18n';
-import { saveHidePopups } from '@/lib/hidePopupsSetting';
+import { HIDE_POPUPS_KEY, saveHidePopups } from '@/lib/hidePopupsSetting';
 import { downloadLogs } from '@/lib/logger';
 
 import CalendarDeleteRow from './CalendarDeleteRow';
@@ -25,7 +25,7 @@ const CONTACT_LINK = 'flex min-h-[36px] items-center justify-between gap-[8px] t
 
 export default function SettingsView({ data, onBack }: { data: DashboardData; onBack: () => void }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
-  const hidePopups = useHidePopupsSetting();
+  const hidePopups = useStorageFlag(HIDE_POPUPS_KEY, false);
   const [logSaved, setLogSaved] = useState(false);
   // 확인 화면을 연 시점의 목록. 화면에 보인 것만 지운다
   const [confirming, setConfirming] = useState<DeletableEvents | null>(null);
@@ -60,6 +60,8 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
       <main className="min-h-0 flex-1 overflow-y-auto">
         <DesignRadios />
         <PlaceRadios />
+        <SwitchRow label={t('common:autoRefresh.label')} on={autoRefresh} onChange={setAutoRefresh} />
+        <SwitchRow label={t('settings.hidePopups')} on={hidePopups} onChange={saveHidePopups} />
         <SettingsRow
           label={t('common:language')}
           value={SUPPORTED_LANGUAGES.find((l) => l.code === i18n.language)?.label}
@@ -78,8 +80,6 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
             ))}
           </div>
         </SettingsRow>
-        <SwitchRow label={t('common:autoRefresh.label')} on={autoRefresh} onChange={setAutoRefresh} />
-        <SwitchRow label={t('settings.hidePopups')} on={hidePopups} onChange={saveHidePopups} />
         <div className={ROW_CLASS}>
           <a href={CALENDAR_LINK} target="_blank" rel="noopener noreferrer" className="hover:underline">
             {t('settings.calendar')}
