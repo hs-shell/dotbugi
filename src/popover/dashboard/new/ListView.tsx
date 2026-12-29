@@ -6,6 +6,7 @@ import { countByKind, filterTasks, isDoneOnly, searchTasks, type TaskFilter } fr
 import { groupByDeadline } from '@/lib/taskGroups';
 
 import AllDone from './AllDone';
+import Announcements from './Announcements';
 import DoneSheet from './DoneSheet';
 import DoneToggle from './DoneToggle';
 import KindTabs from './KindTabs';
@@ -25,12 +26,14 @@ interface ListViewProps {
   isLoading: boolean;
   isError: boolean;
   row: TaskRowActions;
+  /** 공지를 보일 과목 */
+  courseIds: string[];
   /** 기한 없는 강의 줄 (설정과 상관없이 센다) */
   undated: { tasks: Task[]; show: boolean; toggle: () => void };
 }
 
 export default function ListView(props: ListViewProps) {
-  const { tasks, now, filter, query, kind, onKindChange, isLoading, isError, row, undated } = props;
+  const { tasks, now, filter, query, kind, onKindChange, isLoading, isError, row, courseIds, undated } = props;
   const { t, i18n } = useTranslation('dashboard');
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -58,6 +61,7 @@ export default function ListView(props: ListViewProps) {
         <LoadStatus isPending={isLoading} />
       ) : (
         <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          {query.trim() === '' && <Announcements courseIds={courseIds} now={now} />}
           {groups.map((group) => {
             const heading = groupHeading(group.key, now, i18n.language, t);
             return (

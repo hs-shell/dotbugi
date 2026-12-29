@@ -24,6 +24,10 @@
     "todo": "未完成",
     "done": "已完成"
   },
+  "announcements": {
+    "count": "公告 {{count}}",
+    "period": "最近7天"
+  },
   "undated": {
     "count": "无期限课程 {{count}}个",
     "show": "显示",
@@ -118,6 +122,7 @@
     "placeSide": "侧边栏",
     "placeNote": "切换页面时侧边栏保持打开",
     "useNew": "使用新版设计",
+    "showAnnouncements": "显示公告",
     "hidePopups": "隐藏 LMS 弹窗",
     "hidePopupsNote": "可能会错过重要通知",
     "calendar": "Google Calendar 连接",

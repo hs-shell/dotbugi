@@ -36,7 +36,13 @@ vi.mock('@/lib/courseStatus/storage', () => ({
 
 const COURSE_ID = '42';
 const STORED_VOD = { courseId: COURSE_ID, title: '저장된 강의' };
-const EMPTY_SCRAPE = { vodDataArray: [], vodAttendanceArray: [], assignDataArray: [], quizDataArray: [] };
+const EMPTY_SCRAPE = {
+  vodDataArray: [],
+  vodAttendanceArray: [],
+  assignDataArray: [],
+  quizDataArray: [],
+  announcementArray: [],
+};
 
 const chromeStore: Record<string, unknown> = {};
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));

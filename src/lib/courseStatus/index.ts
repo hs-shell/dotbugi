@@ -1,6 +1,7 @@
 import { CourseBase, Quiz } from '@/types';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
-import { mergeVodWithAttendance, mergeDueDateItems } from '@/lib/transformCourseData';
+import { mergeVodWithAttendance, mergeDueDateItems, withCourse } from '@/lib/transformCourseData';
+import { storeAnnouncements } from '@/lib/announcements';
 import { logger } from '@/lib/logger';
 import { abortOnLeave } from '@/lib/abortOnLeave';
 import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
@@ -69,6 +70,7 @@ async function fetchAndInject(
       // 트래킹 강좌: chrome.storage에 영구 저장
       const all = await loadAllData();
       saveCourseData(courseId, newVods, newAssigns, newQuizzes, all);
+      storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([courseId]));
     } else {
       // 비트래킹 강좌: sessionStorage에 임시 캐시 (탭 닫으면 소멸)
       saveSessionCourseData(courseId, newVods, newAssigns, newQuizzes);

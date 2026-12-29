@@ -6,6 +6,7 @@ import type { DeletableEvents } from '@/hooks/useCalendarDelete';
 import type { DashboardData } from '@/hooks/useDashboard';
 import { useStorageFlag } from '@/hooks/useStorageFlag';
 import { changeLanguage, SUPPORTED_LANGUAGES } from '@/i18n';
+import { saveShowAnnouncements, SHOW_ANNOUNCEMENTS_KEY } from '@/lib/announcements';
 import { HIDE_POPUPS_KEY, saveHidePopups } from '@/lib/hidePopupsSetting';
 import { downloadLogs } from '@/lib/logger';
 
@@ -25,6 +26,7 @@ const CONTACT_LINK = 'flex min-h-[36px] items-center justify-between gap-[8px] t
 
 export default function SettingsView({ data, onBack }: { data: DashboardData; onBack: () => void }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
+  const showAnnouncements = useStorageFlag(SHOW_ANNOUNCEMENTS_KEY, true);
   const hidePopups = useStorageFlag(HIDE_POPUPS_KEY, false);
   const [logSaved, setLogSaved] = useState(false);
   // 확인 화면을 연 시점의 목록. 화면에 보인 것만 지운다
@@ -61,6 +63,7 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
         <DesignRadios />
         <PlaceRadios />
         <SwitchRow label={t('common:autoRefresh.label')} on={autoRefresh} onChange={setAutoRefresh} />
+        <SwitchRow label={t('settings.showAnnouncements')} on={showAnnouncements} onChange={saveShowAnnouncements} />
         <SwitchRow
           label={t('settings.hidePopups')}
           note={t('settings.hidePopupsNote')}

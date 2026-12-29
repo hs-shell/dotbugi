@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Vod, Assign, Quiz, CourseBase } from '@/types';
+import { Announcement, Vod, Assign, Quiz, CourseBase } from '@/types';
+import { storeAnnouncements } from '@/lib/announcements';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
 import { filterItemsForDisplay, filterVodsForDisplay } from '@/lib/displayFilter';
 import { makeItemKey, makeVodKey } from '@/lib/generateKey';
-import { mergeVodWithAttendance, mergeDueDateItems } from '@/lib/transformCourseData';
+import { mergeVodWithAttendance, mergeDueDateItems, withCourse } from '@/lib/transformCourseData';
 import { deduplicateInto } from '@/lib/deduplicateInto';
 import { loadMockData } from '@/mocks/loadMockData';
 import { logger } from '@/lib/logger';
@@ -156,6 +157,7 @@ export function useCourseData(courses: CourseBase[]) {
         const vods: Vod[] = [];
         const assigns: Assign[] = [];
         const quizzes: Quiz[] = [];
+        const announcements: Announcement[] = [];
         const seenVods = new Set<string>();
         const seenAssigns = new Set<string>();
         const seenQuizzes = new Set<string>();
@@ -177,6 +179,7 @@ export function useCourseData(courses: CourseBase[]) {
               signal
             );
 
+            announcements.push(...withCourse(course, scraped.announcementArray));
             deduplicateInto(
               vods,
               mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray),
@@ -205,6 +208,7 @@ export function useCourseData(courses: CourseBase[]) {
         loadDataFromStorage<Vod[]>('vod', (stored) => saveDataToStorage('vod', merge(stored, vods)));
         loadDataFromStorage<Assign[]>('assign', (stored) => saveDataToStorage('assign', merge(stored, assigns)));
         loadDataFromStorage<Quiz[]>('quiz', (stored) => saveDataToStorage('quiz', merge(stored, quizzes)));
+        storeAnnouncements(announcements, refreshedCourseIds, isTracked);
 
         // State: 대시보드 표시용 날짜 필터링 적용. 새로고침 도중 끈 과목은 이미 state 에서 지워졌으므로 되살리지 않는다
         setVods((prev) => {
@@ -272,6 +276,7 @@ export function useCourseData(courses: CourseBase[]) {
         deduplicateInto(all, newQuizzes, seen, (q) => makeItemKey(q.courseId, q.title, q.dueDate ?? ''));
         saveDataToStorage('quiz', all);
       });
+      storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([course.courseId]));
 
       // State: 대시보드 표시용 필터링된 데이터만
       const filteredNewVods = filterVodsForDisplay(newVods);
@@ -343,6 +348,8 @@ export function useCourseData(courses: CourseBase[]) {
           stored.filter((q) => q.courseId !== courseId)
         );
     });
+
+    storeAnnouncements([], new Set([courseId]));
 
     // State: 대시보드에서 제거
     setVods((prev) => prev.filter((v) => v.courseId !== courseId));

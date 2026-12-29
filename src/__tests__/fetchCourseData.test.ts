@@ -18,7 +18,10 @@ describe('scrapeCourseData 주입', () => {
     const warn = vi.spyOn(logger.course, 'warn').mockImplementation(() => {});
     const quizzes = [{ url: 'q1', isSubmit: true }] as never;
 
-    await scrapeCourseData('123', quizzes, true);
+    vi.mocked(scrapeLmsCourseData).mockResolvedValue({} as never);
+    const result = await scrapeCourseData('123', quizzes, true);
+    // 공지를 주지 않는 파서 버전
+    expect(result.announcementArray).toEqual([]);
 
     const [passedFetch, courseId, options] = vi.mocked(scrapeLmsCourseData).mock.calls[0];
     expect(passedFetch).toBe(fetchHtml);
