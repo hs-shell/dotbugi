@@ -64,6 +64,7 @@ Releases are managed with **release-please** (integration and release are separa
 
 - Merging an ordinary PR into main does not release anything. release-please reads the Conventional Commits and automatically creates and updates a **Release PR** (version bump + CHANGELOG).
 - To publish, **merge the Release PR** → tag + GitHub Release + (if enabled) publish to the Chrome Web Store after stable environment approval.
+- **To open a release on a chosen day**, run `gh variable set CWS_STAGED_PUBLISH --body true` before approving the stable environment. After the review passes, publish it by hand in the store developer dashboard **within 30 days**; after that it goes back to a draft and needs a new review. Remove the variable afterwards with `gh variable delete CWS_STAGED_PUBLISH`, or later releases wait too. Beta is not affected.
 - The version is derived automatically from commit types (`feat` → minor, `fix` → patch, `feat!`/`BREAKING CHANGE` → major). `build`/`ci`/`docs`/`chore` do not bump the version.
 - **Beta**: running the `Release Beta` workflow manually publishes a `vX.Y.Z-beta.N` prerelease (the store manifest version is `X.Y.Z.N`). There is no separate beta branch.
 
