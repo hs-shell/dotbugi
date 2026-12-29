@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import type { DragEndEvent } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 
@@ -16,9 +16,13 @@ interface PlaylistOptions {
 
 /** 재생 목록의 진행 상태: 지금 순번, 기준 시각, 완료 여부, 순서 바꾸기, 다음 영상 */
 export function usePlaylist({ vods, setVods, isPlaying, setIsPlaying }: PlaylistOptions) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  // 목록이 줄어 순번이 끝을 넘으면 처음부터
-  const currentVideoIndex = selectedIndex < vods.length ? selectedIndex : 0;
+  // 순번으로 기억하면 순서를 바꾸거나 본 영상이 목록에서 빠질 때 다른 영상으로 바뀐다
+  const [selectedKey, setSelectedKey] = useState<string>();
+  // 고른 영상이 목록에서 빠지면 처음부터
+  const currentVideoIndex = Math.max(
+    0,
+    vods.findIndex((vod) => vodSortId(vod) === selectedKey)
+  );
   const currentKey = vods[currentVideoIndex] && vodSortId(vods[currentVideoIndex]);
   const endTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   // 예상 종료 시각의 기준 시각. 렌더 중 현재 시각을 읽지 않도록 재생 시작·영상 전환 시점에 기록한다.
@@ -34,24 +38,32 @@ export function usePlaylist({ vods, setVods, isPlaying, setIsPlaying }: Playlist
     [currentKey, isPlaying]
   );
 
-  const onNextVideo = useCallback(() => {
-    if (currentVideoIndex + 1 >= vods.length) {
-      // 마지막 영상: LMS 수강기록 전송(30초 간격)을 위해 60초 대기 후 종료
-      if (endTimerRef.current) return;
-      endTimerRef.current = setTimeout(() => {
-        setIsPlaying(false);
-        setIsDone(true);
-      }, 60_000);
-      return;
-    }
-
-    setSelectedIndex(currentVideoIndex + 1);
+  const next = vods[currentVideoIndex + 1];
+  const goNext = () => {
+    setSelectedKey(vodSortId(next));
     setPlaybackBaseTime(Date.now());
-  }, [vods, currentVideoIndex, setIsPlaying]);
+  };
 
-  const selectVideo: Dispatch<SetStateAction<number>> = (index) => {
+  const finish = () => {
+    // 기다리는 동안 순서가 바뀌어 뒤에 영상이 생겼으면 이어서 재생
+    if (next) return goNext();
+    setIsPlaying(false);
+    setIsDone(true);
+  };
+  const finishRef = useRef(finish);
+  useEffect(() => {
+    finishRef.current = finish;
+  });
+
+  const onNextVideo = () => {
+    if (next) return goNext();
+    // 마지막 영상: LMS 수강기록 전송(30초 간격)을 위해 60초 대기 후 종료
+    endTimerRef.current ??= setTimeout(() => finishRef.current(), 60_000);
+  };
+
+  const selectVideo = (index: number) => {
     if (index !== currentVideoIndex) setIsDone(false);
-    setSelectedIndex(index);
+    setSelectedKey(vodSortId(vods[index]));
     setPlaybackBaseTime(Date.now());
   };
 
@@ -59,6 +71,7 @@ export function usePlaylist({ vods, setVods, isPlaying, setIsPlaying }: Playlist
     if (!isPlaying) {
       setPlaybackBaseTime(Date.now());
       setIsDone(false);
+      setSelectedKey(currentKey);
     }
     setIsPlaying((prev) => !prev);
   };
@@ -70,9 +83,6 @@ export function usePlaylist({ vods, setVods, isPlaying, setIsPlaying }: Playlist
       const oldIndex = vods.findIndex((v) => vodSortId(v) === active.id);
       const newIndex = vods.findIndex((v) => vodSortId(v) === over.id);
       setVods((items) => arrayMove(items, oldIndex, newIndex));
-      // 재정렬로 지금 순번의 영상이 바뀌면 예상 종료 시각의 기준도 새 영상 시작으로 옮긴다
-      const moved = arrayMove(vods, oldIndex, newIndex);
-      if (isPlaying && moved[currentVideoIndex] !== vods[currentVideoIndex]) setPlaybackBaseTime(Date.now());
     }
   };
 

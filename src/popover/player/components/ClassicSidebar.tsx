@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useState } from 'react';
+import { useState } from 'react';
 import type { DragEndEvent } from '@dnd-kit/core';
 import { useTranslation } from 'react-i18next';
 
@@ -16,7 +16,7 @@ interface ClassicSidebarProps {
   playbackBaseTime: number;
   isPlaying: boolean;
   isDone: boolean;
-  onSelect: Dispatch<SetStateAction<number>>;
+  onSelect: (index: number) => void;
   onToggle: () => void;
   onDragEnd: (event: DragEndEvent) => void;
 }

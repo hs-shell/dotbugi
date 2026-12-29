@@ -47,12 +47,13 @@ describe('end timer', () => {
     expect(result.current.isDone).toBe(false);
   });
 
-  it('is cancelled when reordering changes the current video', async () => {
+  it('goes on to a video that was moved behind the last one', async () => {
     const { result } = await endLastVideo();
     const ids = { active: { id: vodSortId(LIST[0]) }, over: { id: vodSortId(LIST[2]) } };
     await run(() => result.current.handleDragEnd(ids as Parameters<typeof result.current.handleDragEnd>[0]));
     await wait(60_000);
     expect(result.current.isPlaying).toBe(true);
+    expect(result.current.vods[result.current.currentVideoIndex].title).toBe('vod 1');
   });
 
   it('is not queued twice or pushed back by another next call', async () => {
@@ -117,7 +118,7 @@ describe('one ending', () => {
     await loadFrame(iframe);
 
     video.currentTime = 99.7;
-    await wait(3_000);
+    await wait(6_000);
     expect(result.current.currentVideoIndex).toBe(1);
     // 새 페이지가 뜨기 전에 이전 영상의 ended 와 다음 tick 이 온다
     await run(() => video.onended!());

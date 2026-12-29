@@ -68,6 +68,7 @@ export function usePlayer(initial: Vod[]) {
 /** 두 훅을 PlayerPopoverContent 와 같은 방식으로 잇는다 */
 export function useWiredPlayer(initial: Vod[]) {
   const player = usePlayer(initial);
-  const control = useVideoControl(player.isPlaying, player.onNextVideo, QUIET_VOLUME);
-  return { ...player, setIframeRef: control.setIframeRef };
+  const src = player.vods[player.currentVideoIndex]?.url ?? '';
+  const control = useVideoControl(player.isPlaying, player.onNextVideo, QUIET_VOLUME, src);
+  return { ...player, ...control };
 }
