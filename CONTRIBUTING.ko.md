@@ -13,6 +13,7 @@
 ## 2. 개발 환경
 
 ```bash
+nvm use            # Node 24 (처음에는 `nvm install`)
 npm install        # 의존성 설치 (husky git hook 자동 설정)
 ```
 
