@@ -156,6 +156,8 @@ On a course page, the status appears next to each activity name.
 - Lectures already marked as attended are skipped.
 - A partly watched lecture resumes where you left off.
 - Drag lectures in the list to change the order.
+- Playback starts muted. Turn the sound on with the speaker button or the volume slider.
+- Mute turns off the sound of the whole browser tab.
 - During playback, the time when all lectures will finish is shown.
 - If you try to leave the page during playback, you are asked first.
 

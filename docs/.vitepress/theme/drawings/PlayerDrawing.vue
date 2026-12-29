@@ -31,8 +31,10 @@ const VIDEOS = [
           <div class="buttons">
             <b class="stop">{{ msg.player.stop }}</b>
             <span class="sound">
-              <b class="on">{{ msg.player.mute }}</b>
-              <b>{{ msg.player.listen }}</b>
+              <svg class="drawing-icon" viewBox="0 0 24 24">
+                <path d="M11 5 6 9H3v6h3l5 4zM15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12" />
+              </svg>
+              <span class="volume"><span /></span>
             </span>
             <svg class="drawing-icon full" viewBox="0 0 24 24">
               <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
@@ -137,18 +139,26 @@ const VIDEOS = [
 
 .sound {
   display: flex;
-  border: 1px solid #26211c;
-  font-size: 13px;
-  line-height: 38px;
+  align-items: center;
+  gap: 12px;
 }
 
-.sound b {
-  padding: 0 12px;
+.volume {
+  position: relative;
+  width: 96px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #7b2f31 60%, #d8d2ca 60%);
 }
 
-.sound .on {
-  background: #26211c;
-  color: #fff;
+.volume span {
+  position: absolute;
+  top: -5px;
+  left: calc(60% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #7b2f31;
 }
 
 .full {

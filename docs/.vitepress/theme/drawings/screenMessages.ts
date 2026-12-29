@@ -25,8 +25,6 @@ export interface ScreenMessages {
     video: string;
     list: string;
     stop: string;
-    mute: string;
-    listen: string;
     end: string;
     totalLeft: string;
     totalEnd: string;
@@ -78,8 +76,6 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
       video: '강의 영상 재생 중',
       list: '강의 목록',
       stop: '수강 종료',
-      mute: '음소거',
-      listen: '소리 듣기',
       end: '20:04 완료',
       totalLeft: '전체 2시간 4분 남음',
       totalEnd: '21:34 완료',
@@ -129,8 +125,6 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
       video: 'Lecture video playing',
       list: 'Lecture List',
       stop: 'Stop',
-      mute: 'Mute',
-      listen: 'Listen',
       end: 'Done at 20:04',
       totalLeft: '2 h 4 min left in total',
       totalEnd: 'Done at 21:34',
@@ -185,8 +179,6 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
       video: '講義動画を再生中',
       list: '講義リスト',
       stop: '受講終了',
-      mute: 'ミュート',
-      listen: '音を聞く',
       end: '20:04 完了',
       totalLeft: '全体で残り2時間4分',
       totalEnd: '21:34 完了',
@@ -236,8 +228,6 @@ export const screenMessages: Record<SiteLang, ScreenMessages> = {
       video: '正在播放课程视频',
       list: '课程列表',
       stop: '停止学习',
-      mute: '静音',
-      listen: '收听',
       end: '20:04完成',
       totalLeft: '总计剩余2小时4分钟',
       totalEnd: '21:34完成',
