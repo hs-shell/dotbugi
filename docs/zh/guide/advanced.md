@@ -105,6 +105,30 @@ title: 详细用法
 
 <div class="guide-row">
 
+## 课程公告
+
+<div class="guide-body">
+
+最近 7 天的课程公告会在任务列表上方显示为一行。点击即可展开，再点击公告可前往 LMS 中的对应页面。
+
+如不需要显示，可在设置中关闭 **显示公告**。
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## 隐藏 LMS 弹窗
+
+<div class="guide-body">
+
+在设置中开启 **隐藏 LMS 弹窗** 后，LMS 首页的通知弹窗将不再显示。可能会错过重要通知。
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 课程页面的标签
 
 <div class="guide-body">
