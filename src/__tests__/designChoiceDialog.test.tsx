@@ -36,9 +36,10 @@ async function render(store: Record<string, unknown>) {
   root = createRoot(container);
   await act(async () => root!.render(<DesignChoiceDialog />));
   const dialog = () => container.querySelector('dialog');
-  const button = (name: string) =>
-    [...container.querySelectorAll('button')].find((b) => b.textContent === `settings.${name}`)!;
-  return { chromeStub, emitChange, dialog, button };
+  const byText = (text: string) => [...container.querySelectorAll('button')].find((b) => b.textContent === text)!;
+  const button = (name: string) => byText(`settings.${name}`);
+  const answer = (name: 'Keep' | 'Hide') => byText(`designChoice.popups${name}`);
+  return { chromeStub, emitChange, dialog, button, answer };
 }
 
 const press = (target: Element, key: string, shiftKey = false) => {
@@ -71,15 +72,62 @@ describe('DesignChoiceDialog', () => {
     expect(document.activeElement).toBe(dialog());
   });
 
-  it.each([
-    ['classicDesign', 'classic'],
-    ['newDesign', 'new'],
-  ])('saves the design and clears the flag on %s', async (name, design) => {
-    const store: Record<string, unknown> = { designChoicePending: true };
+  it('saves the previous design without asking about popups', async () => {
+    const store: Record<string, unknown> = { designChoicePending: true, hideLmsPopups: true };
     const { dialog, button } = await render(store);
-    await act(async () => button(name).click());
-    expect(store).toEqual({ design });
+    await act(async () => button('classicDesign').click());
+    expect(store).toEqual({ design: 'classic', hideLmsPopups: true });
     expect(dialog()).toBeNull();
+  });
+
+  it('asks about popups after the new design and saves nothing yet', async () => {
+    const store = { designChoicePending: true };
+    const { dialog, button, answer } = await render(store);
+    button('newDesign').focus();
+    await act(async () => button('newDesign').click());
+    expect(store).toEqual({ designChoicePending: true });
+    expect(dialog()!.open).toBe(true);
+    expect(answer('Keep')).toBeDefined();
+    expect(answer('Hide')).toBeDefined();
+    expect(dialog()!.textContent).toContain('designChoice.popupsNote');
+  });
+
+  it('focuses the dialog and renames it on the popup step', async () => {
+    const { dialog, button } = await render({ designChoicePending: true });
+    button('newDesign').focus();
+    await act(async () => button('newDesign').click());
+    expect(document.activeElement).toBe(dialog());
+    expect(dialog()!.hasAttribute('aria-label')).toBe(false);
+    const labelled = dialog()!.querySelector(`#${dialog()!.getAttribute('aria-labelledby')}`);
+    expect(labelled!.textContent).toBe('designChoice.popupsTitle');
+    const described = dialog()!.querySelector(`#${dialog()!.getAttribute('aria-describedby')}`);
+    expect(described!.textContent).toContain('designChoice.popupsDescription');
+  });
+
+  it.each([
+    ['Hide', true],
+    ['Keep', false],
+  ] as const)('saves the new design and closes on %s', async (name, hideLmsPopups) => {
+    const store: Record<string, unknown> = { designChoicePending: true };
+    const { dialog, button, answer } = await render(store);
+    await act(async () => button('newDesign').click());
+    await act(async () => answer(name).click());
+    expect(store).toEqual({ design: 'new', hideLmsPopups });
+    expect(dialog()).toBeNull();
+  });
+
+  it('blocks Escape and keeps Tab inside on the popup step', async () => {
+    const { dialog, button, answer } = await render({ designChoicePending: true });
+    await act(async () => button('newDesign').click());
+    expect(press(dialog()!, 'Escape').defaultPrevented).toBe(true);
+    expect(dialog()!.querySelectorAll('button, a[href]')).toHaveLength(2);
+
+    answer('Hide').focus();
+    expect(press(answer('Hide'), 'Tab').defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(answer('Keep'));
+
+    expect(press(answer('Keep'), 'Tab', true).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(answer('Hide'));
   });
 
   it('cannot be dismissed with Escape or the backdrop', async () => {
@@ -111,6 +159,15 @@ describe('DesignChoiceDialog', () => {
     const { dialog, emitChange } = await render({ designChoicePending: true });
     await emitChange({ designChoicePending: { oldValue: true } });
     expect(dialog()).toBeNull();
+  });
+
+  it('closes when the flag is cleared in another tab during the popup step', async () => {
+    const store = { designChoicePending: true };
+    const { dialog, button, emitChange } = await render(store);
+    await act(async () => button('newDesign').click());
+    await emitChange({ designChoicePending: { oldValue: true } });
+    expect(dialog()).toBeNull();
+    expect(store).toEqual({ designChoicePending: true });
   });
 
   it.each([

@@ -110,7 +110,12 @@
     "description": "You can change it anytime in Settings.",
     "classicPreview": "Previous design preview",
     "newPreview": "New design preview",
-    "changes": "What changed?"
+    "changes": "What changed?",
+    "popupsTitle": "Hide popups too?",
+    "popupsDescription": "Hides the notice popups on the main page.",
+    "popupsNote": "You may miss important notices. You can change it anytime in Settings.",
+    "popupsKeep": "Keep",
+    "popupsHide": "Hide"
   },
   "settings": {
     "title": "Settings",

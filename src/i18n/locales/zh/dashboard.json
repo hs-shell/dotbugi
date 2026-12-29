@@ -108,7 +108,12 @@
     "description": "可随时在设置中更改。",
     "classicPreview": "旧版设计预览",
     "newPreview": "新版设计预览",
-    "changes": "有哪些变化？"
+    "changes": "有哪些变化？",
+    "popupsTitle": "也隐藏弹窗吗？",
+    "popupsDescription": "隐藏首页的通知弹窗。",
+    "popupsNote": "可能会错过重要通知。可随时在设置中更改。",
+    "popupsKeep": "保持不变",
+    "popupsHide": "隐藏"
   },
   "settings": {
     "title": "设置",
