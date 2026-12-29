@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { formatClock, formatTimeOfDay } from '@/lib/playTime';
 import type { Vod } from '@/types';
 
+import SoundControl from './SoundControl';
+
 interface PlayerControlsProps {
   vod: Vod | undefined;
   now: number;
@@ -13,17 +15,14 @@ interface PlayerControlsProps {
   isPlaying: boolean;
   isDone: boolean;
   onToggle: () => void;
-  isQuiet: boolean;
-  onQuietChange: (quiet: boolean) => void;
+  isMuted: boolean;
+  volume: number;
+  onMutedChange: (muted: boolean) => void;
+  onVolumeChange: (volume: number) => void;
   isFull: boolean;
   isFullRefused: boolean;
   onToggleFull: () => void;
 }
-
-const SOUNDS = [
-  { quiet: true, label: 'mute' },
-  { quiet: false, label: 'listen' },
-];
 
 /** 영상 아래: 진행 막대, 지금 강의, 시작·소리·전체화면 */
 export default function PlayerControls(props: PlayerControlsProps) {
@@ -75,19 +74,12 @@ export default function PlayerControls(props: PlayerControlsProps) {
           >
             {action.label}
           </button>
-          <div role="group" aria-label={t('sound')} className="flex shrink-0 border border-[#26211c]">
-            {SOUNDS.map((sound) => (
-              <button
-                key={sound.label}
-                type="button"
-                aria-pressed={props.isQuiet === sound.quiet}
-                onClick={() => props.onQuietChange(sound.quiet)}
-                className={`h-[38px] cursor-pointer whitespace-nowrap px-[12px] text-[13px] font-bold ${props.isQuiet === sound.quiet ? 'bg-[#26211c] text-white' : 'bg-white text-[#26211c]'}`}
-              >
-                {t(sound.label)}
-              </button>
-            ))}
-          </div>
+          <SoundControl
+            isMuted={props.isMuted}
+            volume={props.volume}
+            onMutedChange={props.onMutedChange}
+            onVolumeChange={props.onVolumeChange}
+          />
           <button
             type="button"
             aria-label={fullLabel}

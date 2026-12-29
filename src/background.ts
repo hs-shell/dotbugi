@@ -2,6 +2,7 @@ import { markDesignChoicePending } from '@/lib/designChoice';
 import { registerConnectListener } from '@/lib/mcpConnect/registerConnectListener';
 import { registerToolbarCount } from '@/lib/registerToolbarCount';
 import { registerSidePanel } from '@/lib/sidePanel/registerSidePanel';
+import { registerTabMute } from '@/lib/tabMute';
 import { clearWebAuthToken, getWebAuthToken, isGoogleChrome } from '@/lib/webAuthFlow';
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -61,3 +62,4 @@ chrome.action.onClicked.addListener(() => {
 registerConnectListener();
 registerSidePanel();
 registerToolbarCount();
+registerTabMute();

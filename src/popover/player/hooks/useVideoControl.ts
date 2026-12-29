@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { logger } from '@/lib/logger';
 
 // muted 로 끄면 탭이 '소리 나는 탭'에서 빠져 백그라운드에서 느려지고, 재생과 출석이 여기에 달려 있다.
-// 그래서 음소거 모드도 muted 는 false 로 두고 아주 작은 음량으로 재생한다
+// 그래서 음소거는 탭에 걸고(usePlayerSound), 탭을 끌 수 없을 때만 아주 작은 음량으로 재생한다
 export const QUIET_VOLUME = 0.01;
 export const LISTEN_VOLUME = 1;
 
