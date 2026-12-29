@@ -94,8 +94,7 @@ export default function Dashboard() {
     </div>
   );
   const noticeList = downloadBar ? (
-    // 위로 쌓으면 낮은 창에서 잘리므로 옆으로 놓는다
-    <div className="flex w-max items-end gap-[6px]">
+    <div className="flex flex-col items-end gap-[6px]">
       {notices}
       {downloadBar}
     </div>
