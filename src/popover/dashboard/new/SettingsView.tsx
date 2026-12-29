@@ -61,7 +61,12 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
         <DesignRadios />
         <PlaceRadios />
         <SwitchRow label={t('common:autoRefresh.label')} on={autoRefresh} onChange={setAutoRefresh} />
-        <SwitchRow label={t('settings.hidePopups')} on={hidePopups} onChange={saveHidePopups} />
+        <SwitchRow
+          label={t('settings.hidePopups')}
+          note={t('settings.hidePopupsNote')}
+          on={hidePopups}
+          onChange={saveHidePopups}
+        />
         <SettingsRow
           label={t('common:language')}
           value={SUPPORTED_LANGUAGES.find((l) => l.code === i18n.language)?.label}
