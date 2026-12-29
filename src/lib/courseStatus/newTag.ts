@@ -47,10 +47,10 @@ function timeLeft(due: string): string {
 function progressBar(percent: number, isUrgent: boolean): HTMLElement {
   const track = document.createElement('span');
   track.setAttribute('aria-hidden', 'true');
-  track.style.cssText = `position:absolute;left:0;right:0;bottom:0;height:4px;display:block;
+  track.style.cssText = `position:absolute;left:0;right:0;bottom:0;height:2px;display:block;
     background:${isUrgent ? '#a86a6b' : '#e6e0d8'};`;
   const fill = document.createElement('span');
-  fill.style.cssText = `display:block;height:4px;width:${percent}%;background:${isUrgent ? '#ffffff' : '#7b2f31'};`;
+  fill.style.cssText = `display:block;height:2px;width:${percent}%;background:${isUrgent ? '#ffffff' : '#7b2f31'};`;
   track.append(fill);
   return track;
 }
@@ -62,8 +62,7 @@ export function createNewTag(type: TagType, { key, percent, due }: TagInfo): HTM
     .join(' · ');
   tag.style.cssText = `${NEW_TAG_STYLE}margin-left:8px;${COLORS[type]}`;
   if (percent !== undefined) {
-    tag.style.height = '25px';
-    tag.style.paddingBottom = '4px';
+    tag.style.paddingBottom = '2px';
     tag.append(progressBar(percent, type === 'urgent'));
   }
   return tag;
