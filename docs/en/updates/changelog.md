@@ -9,6 +9,8 @@
 - New tasks are marked NEW, and the toolbar icon shows how many tasks are left
 - Right-click a weekly lecture to download all of its videos
 - Added a setting to show lectures with no due date
+- Added course notices from the last 7 days above the list
+- Added a setting to hide the notice popups on the LMS main page
 - Added a way to delete all Google Calendar events added by Dotbugi, and fixed events being added twice
 - Fixed the player stopping early or skipping videos
 - Fixed new courses being turned off when the semester changes

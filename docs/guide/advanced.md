@@ -105,6 +105,30 @@ LMS 메인 화면의 과목 옆 체크로, 대시보드에 표시할 과목을 �
 
 <div class="guide-row">
 
+## 과목 공지
+
+<div class="guide-body">
+
+최근 7일간의 과목 공지가 할 일 목록 위에 한 줄로 나옵니다. 누르면 펼쳐지고, 공지를 누르면 LMS의 해당 글로 이동합니다.
+
+표시하지 않으려면 설정의 **공지 표시**를 끕니다.
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## LMS 팝업 숨기기
+
+<div class="guide-body">
+
+설정의 **LMS 팝업 숨기기**를 켜면 LMS 메인 화면의 공지 팝업이 나오지 않습니다. 중요한 공지를 놓칠 수 있습니다.
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## 강의 페이지의 태그
 
 <div class="guide-body">

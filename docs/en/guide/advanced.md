@@ -105,6 +105,30 @@ Keep the dashboard open on the right of the browser. It stays open when you chan
 
 <div class="guide-row">
 
+## Course notices
+
+<div class="guide-body">
+
+Course notices from the last 7 days appear as one line above the task list. Click the line to open it, then click a notice to read it on the LMS.
+
+To hide them, turn off **Show notices** in Settings.
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## Hiding LMS popups
+
+<div class="guide-body">
+
+Turn on **Hide LMS popups** in Settings to hide the notice popups on the LMS main page. You may miss important notices.
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## Tags on course pages
 
 <div class="guide-body">
