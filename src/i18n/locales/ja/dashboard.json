@@ -118,6 +118,7 @@
     "placeSide": "サイドパネル",
     "placeNote": "サイドパネルはページを移動しても開いたままです",
     "useNew": "新しいデザインを使う",
+    "hidePopups": "LMSのポップアップを非表示",
     "calendar": "Google Calendar連携",
     "show": "再表示",
     "kakao": "KakaoTalkオープンチャット",

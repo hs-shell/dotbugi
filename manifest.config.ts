@@ -61,6 +61,11 @@ export function createManifest(mode?: string): ManifestV3Export {
     content_scripts: [
       {
         matches: ['https://learn.hansung.ac.kr/**'],
+        js: ['src/hidePopups.ts'],
+        run_at: 'document_start',
+      },
+      {
+        matches: ['https://learn.hansung.ac.kr/**'],
         js: ['src/popover/index.tsx'],
       },
     ],
