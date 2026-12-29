@@ -91,7 +91,7 @@ npm run preview       # vite preview (extension build has no HTML entry; not use
 npm run docs:dev      # VitePress docs dev server (docs:build / docs:preview)
 ```
 
-Prefix `RELEASE_CHANNEL=beta` for beta-channel builds. Full command reference: `CONTRIBUTING.md` §2.
+Prefix `RELEASE_CHANNEL=beta` for beta-channel builds. Full command reference: `.github/CONTRIBUTING.md` §2.
 
 To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome://extensions`).
 
@@ -103,19 +103,21 @@ To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome:
 
 ## Architecture
 
-**Three entry points:**
+**Four entry points:**
 
 1. **Content Script** (`src/popover/index.tsx`) — Injects the dashboard, video player, course toggles, and course-status badges (`injectCourseStatus`) into the LMS pages using Shadow DOM for style isolation.
 2. **Background Service Worker** (`src/background.ts`) — Brokers Google OAuth tokens via `chrome.identity` (message passing) and opens the docs site on install / toolbar-icon click, opens the side panel, and shows the remaining count on the toolbar icon (`src/lib/registerToolbarCount.ts`).
 3. **Side Panel** (`src/sidepanel/main.tsx`) — The new dashboard in Chrome's side panel, for users who choose it in the settings (`dashboardPlace`). It shares data with the LMS pages through `chrome.storage.local`.
+4. **Popup hider** (`src/hidePopups.ts`) — Runs at `document_start` and hides the LMS notice popups with CSS only, when the setting is on.
 
-**Data flow:** The extension scrapes raw HTML from LMS pages using DOMParser (not an API), via the shared package [`@dotbugi/lms-parser`](https://github.com/hs-shell/dotbugi-lms-parser) (parsers, LMS keywords, links — shared with dotbugi-mcp). `src/lib/fetchCourseData.ts` injects the browser `fetchHtml` (`src/lib/fetchHtml.ts`: `fetch(credentials: 'include')` + DOMParser, with retry) and the logger into the package's `scrapeCourseData`. Parser fixes go to the package repo. Results are stored in `chrome.storage.local`; refresh uses a 1-hour TTL (`src/lib/cache.ts`, last-request time kept in page `localStorage`). The main data hook is `src/hooks/useCourseData.tsx`.
+**Data flow:** The extension scrapes raw HTML from LMS pages using DOMParser (not an API), via the shared package [`@dotbugi/lms-parser`](https://github.com/hs-shell/dotbugi-lms-parser) (parsers, LMS keywords, links — shared with dotbugi-mcp). `src/lib/fetchCourseData.ts` injects the browser `fetchHtml` (`src/lib/fetchHtml.ts`: `fetch(credentials: 'include')` + DOMParser, with retry) and the logger into the package's `scrapeCourseData`. Parser fixes go to the package repo. Results are stored in `chrome.storage.local`; refresh uses a 1-hour TTL (`src/lib/cache.ts`, last-request time kept in `chrome.storage.local`). The main data hook is `src/hooks/useCourseData.tsx`. Course announcements come from the same course page (`src/lib/announcements.ts`). When one part of a course cannot be read (`failed` from the parser), its stored data is kept.
 
 **Key patterns:**
 
 - Shadow DOM isolation for content script UI (context via `src/popover/lib/ShadowRootContext.tsx`)
 - Chrome message passing between content script and background worker for OAuth token retrieval
 - Deduplication via key generators in `src/lib/generateKey.ts` (`makeVodKey`, `makeItemKey` for assignments/quizzes, `makeVodGroupKey`)
+- Two designs (`src/lib/designSetting.ts`): `new` (default) and `classic`. New features go into the new design only. Users updating from 5.x are asked once (`src/popover/designChoice/`)
 - Path alias: `@/` maps to `./src`
 
 **Stack:** React 18 + TypeScript + Vite + @crxjs/vite-plugin. UI built with shadcn/ui (Radix primitives) + Tailwind CSS. Animations via Motion (`motion/react`).

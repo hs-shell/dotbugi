@@ -63,7 +63,7 @@ npm install
 npm run build
 ```
 
-Turn on developer mode in `chrome://extensions` and load the built `dist/` folder with **Load unpacked**. For the full list of commands (mock, local test, docs build and so on) and the workflow, see [CONTRIBUTING.md](./CONTRIBUTING.md#2-development-environment).
+Turn on developer mode in `chrome://extensions` and load the built `dist/` folder with **Load unpacked**. For the full list of commands (mock, local test, docs build and so on) and the workflow, see [CONTRIBUTING.md](./.github/CONTRIBUTING.md#2-development-environment).
 
 <br><br>
 
@@ -102,7 +102,7 @@ The user guide, FAQ and privacy policy are on the docs site.
 
 This project follows an **issue-first** policy. Every change needs an issue first, and the PR must reference it (`1 PR = 1 Issue`).
 
-- Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before you start.
+- Please read [CONTRIBUTING.md](./.github/CONTRIBUTING.md) before you start.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/) and are written in English.
 
 <br><br>

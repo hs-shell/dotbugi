@@ -63,7 +63,7 @@ npm install
 npm run build
 ```
 
-`chrome://extensions`에서 개발자 모드를 켜고 빌드된 `dist/` 폴더를 **압축해제된 확장 프로그램으로 로드**한다. 전체 명령어(mock·로컬 테스트·문서 빌드 등)와 작업 절차는 [CONTRIBUTING.ko.md](./CONTRIBUTING.ko.md#2-개발-환경)를 참고한다.
+`chrome://extensions`에서 개발자 모드를 켜고 빌드된 `dist/` 폴더를 **압축해제된 확장 프로그램으로 로드**한다. 전체 명령어(mock·로컬 테스트·문서 빌드 등)와 작업 절차는 [CONTRIBUTING.ko.md](./.github/CONTRIBUTING.ko.md#2-개발-환경)를 참고한다.
 
 <br><br>
 
@@ -102,7 +102,7 @@ npm run build
 
 이 프로젝트는 **이슈 우선** 정책을 따른다. 모든 변경은 이슈를 먼저 등록하고 PR에서 참조해야 한다(`1 PR = 1 Issue`).
 
-- 시작하기 전에 [CONTRIBUTING.ko.md](./CONTRIBUTING.ko.md)를 읽어 주세요.
+- 시작하기 전에 [CONTRIBUTING.ko.md](./.github/CONTRIBUTING.ko.md)를 읽어 주세요.
 - 커밋과 PR 제목은 [Conventional Commits](https://www.conventionalcommits.org/)를 따르며 영어로 작성한다.
 
 <br><br>
