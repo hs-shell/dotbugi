@@ -1,5 +1,9 @@
 # Update Log
 
+## v5.4.2
+
+- Fixed a failed refresh being shown as complete
+
 ## v5.4.1
 
 - Fixed only one video lecture being shown when several have the same title

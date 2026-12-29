@@ -122,7 +122,6 @@ To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome:
 ## Contributing flow
 
 - Every change needs an **issue first**. PRs must reference it (`Closes #123`) — `pr-checks.yml` fails otherwise.
-- New issues are scanned for duplicates by `issue-dedup.yml` (GitHub Models) and may get a similar-issue comment plus the `possible-duplicate` label.
 - PRs get automated review from **CodeRabbit** (free on public repos) plus `verify` (prettier/lint/build/manifest-key check/test). `main` is protected: required checks are `verify`, `issue-link`, `CodeRabbit`, `test-required` + 1 approval (`validate` PR-title check also runs).
 
 ## CI/CD
@@ -138,7 +137,6 @@ Workflows live in `.github/workflows/`:
 - **`cws-check.yml`** — manual, read-only Web Store auth check (`fetchStatus`) for stable/beta; waits for environment approval.
 - **`deploy-docs.yml`** — builds VitePress docs and deploys to GitHub Pages on `docs/**` changes.
 - **`discord-notify.yml`** — issue opened / PR opened·merged / CI failure → Discord (`DISCORD_WEBHOOK_URL`). CI-failure alerts cover the `PR 검사` workflow only; set `vars.DISCORD_ENABLED=false` to mute. Release notifications are sent inline from `release-please.yml` (yellow = awaiting store approval, green = released, red = failed) and `release-beta.yml` (yellow/red); `store` jobs send a separate result message.
-- **`issue-dedup.yml`** — similar-issue detection on new issues via GitHub Models (`models: read`, no API key).
 - **`pr-autolabel.yml`** — labels PRs from the Conventional Commits title prefix (`feat:`→`feat`, `fix:`→`bug`, `docs`/`refactor`/`perf`/`test`/`chore`/`ci`/`style` → same-name label; `build`/`revert` unlabeled).
 
 ## Extension Manifest
