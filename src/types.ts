@@ -41,6 +41,9 @@ export type Announcement = {
   date: string;
 };
 
+/** 강좌에서 따로 읽는 데이터 종류. 파서 다음 버전이 나오면 패키지 타입으로 옮긴다 */
+export type ScrapeKind = 'vod' | 'assign' | 'quiz' | 'announcement';
+
 export type TimeDifferenceResult = {
   message: string;
   status: 'noInfo' | 'expired' | 'daysLeft' | 'urgent' | 'invalid';

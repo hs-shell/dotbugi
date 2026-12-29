@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Announcement, Vod, Assign, Quiz, CourseBase } from '@/types';
+import { Announcement, Vod, Assign, Quiz, CourseBase, ScrapeKind } from '@/types';
 import { storeAnnouncements } from '@/lib/announcements';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
@@ -161,6 +161,14 @@ export function useCourseData(courses: CourseBase[]) {
         const seenVods = new Set<string>();
         const seenAssigns = new Set<string>();
         const seenQuizzes = new Set<string>();
+        // 종류별로 실제로 읽은 과목. 읽기에 실패한 종류는 빈 값으로 오므로 교체하면 기존 데이터가 사라진다.
+        // 대상이 아닌 과목도 빠지므로, 새로고침 중 addCourseData로 추가된 다른 과목 데이터가 보존된다
+        const readIds: Record<ScrapeKind, Set<string>> = {
+          vod: new Set(),
+          assign: new Set(),
+          quiz: new Set(),
+          announcement: new Set(),
+        };
 
         // 현재 상태의 퀴즈 데이터를 courseId별로 그룹핑 (마감된 퀴즈 캐시용)
         const cachedQuizMap = new Map<string, Quiz[]>();
@@ -178,6 +186,9 @@ export function useCourseData(courses: CourseBase[]) {
               course.isCommunity,
               signal
             );
+            for (const kind of Object.keys(readIds) as ScrapeKind[]) {
+              if (!scraped.failed.includes(kind)) readIds[kind].add(course.courseId);
+            }
 
             announcements.push(...withCourse(course, scraped.announcementArray));
             deduplicateInto(
@@ -195,32 +206,33 @@ export function useCourseData(courses: CourseBase[]) {
           })
         );
 
-        // refreshCourseData 실행 중 addCourseData로 추가된 다른 과목 데이터를 보존
-        const refreshedCourseIds = new Set(targetCourses.map((c) => c.courseId));
-
-        // Storage: 전체 데이터 저장 (강의 페이지 등에서 사용). 대상 과목만 교체해 그사이 저장된 다른 과목은 지우지 않고,
+        // Storage: 전체 데이터 저장 (강의 페이지 등에서 사용). 읽은 과목만 교체해 그사이 저장된 다른 과목은 지우지 않고,
         // 쓰는 시점에 추적하지 않는 과목(새로고침 도중 끈 과목·지난 학기)은 남기지 않는다
         const isTracked = (courseId: string) => coursesRef.current.some((c) => c.courseId === courseId);
-        const merge = <T extends { courseId: string }>(stored: T[] | null, fresh: T[]) => [
-          ...(stored ?? []).filter((x) => !refreshedCourseIds.has(x.courseId) && isTracked(x.courseId)),
+        const merge = <T extends { courseId: string }>(stored: T[] | null, fresh: T[], read: Set<string>) => [
+          ...(stored ?? []).filter((x) => !read.has(x.courseId) && isTracked(x.courseId)),
           ...fresh.filter((x) => isTracked(x.courseId)),
         ];
-        loadDataFromStorage<Vod[]>('vod', (stored) => saveDataToStorage('vod', merge(stored, vods)));
-        loadDataFromStorage<Assign[]>('assign', (stored) => saveDataToStorage('assign', merge(stored, assigns)));
-        loadDataFromStorage<Quiz[]>('quiz', (stored) => saveDataToStorage('quiz', merge(stored, quizzes)));
-        storeAnnouncements(announcements, refreshedCourseIds, isTracked);
+        loadDataFromStorage<Vod[]>('vod', (stored) => saveDataToStorage('vod', merge(stored, vods, readIds.vod)));
+        loadDataFromStorage<Assign[]>('assign', (stored) =>
+          saveDataToStorage('assign', merge(stored, assigns, readIds.assign))
+        );
+        loadDataFromStorage<Quiz[]>('quiz', (stored) =>
+          saveDataToStorage('quiz', merge(stored, quizzes, readIds.quiz))
+        );
+        storeAnnouncements(announcements, readIds.announcement, isTracked);
 
         // State: 대시보드 표시용 날짜 필터링 적용. 새로고침 도중 끈 과목은 이미 state 에서 지워졌으므로 되살리지 않는다
         setVods((prev) => {
-          const kept = prev.filter((v) => !refreshedCourseIds.has(v.courseId));
+          const kept = prev.filter((v) => !readIds.vod.has(v.courseId));
           return [...kept, ...filterVodsForDisplay(vods.filter((v) => isTracked(v.courseId)))];
         });
         setAssigns((prev) => {
-          const kept = prev.filter((a) => !refreshedCourseIds.has(a.courseId));
+          const kept = prev.filter((a) => !readIds.assign.has(a.courseId));
           return [...kept, ...filterItemsForDisplay(assigns.filter((a) => isTracked(a.courseId)))];
         });
         setQuizzes((prev) => {
-          const kept = prev.filter((q) => !refreshedCourseIds.has(q.courseId));
+          const kept = prev.filter((q) => !readIds.quiz.has(q.courseId));
           return [...kept, ...filterItemsForDisplay(quizzes.filter((q) => isTracked(q.courseId)))];
         });
 
@@ -276,7 +288,10 @@ export function useCourseData(courses: CourseBase[]) {
         deduplicateInto(all, newQuizzes, seen, (q) => makeItemKey(q.courseId, q.title, q.dueDate ?? ''));
         saveDataToStorage('quiz', all);
       });
-      storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([course.courseId]));
+      // 다른 데이터는 저장분에 더하기만 하지만 공지는 교체하므로, 읽지 못했으면 건드리지 않는다
+      if (!scraped.failed.includes('announcement')) {
+        storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([course.courseId]));
+      }
 
       // State: 대시보드 표시용 필터링된 데이터만
       const filteredNewVods = filterVodsForDisplay(newVods);
