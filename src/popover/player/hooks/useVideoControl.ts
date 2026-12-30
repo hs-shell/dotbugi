@@ -14,6 +14,7 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
   const onNextVideoRef = useRef(onNextVideo);
   const abortRef = useRef<AbortController | null>(null);
   const volumeRef = useRef(volume);
+  const hasAdvancedRef = useRef(false);
 
   const [time, setTime] = useState({ current: 0, duration: 0 });
 
@@ -21,6 +22,13 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
     isPlayingRef.current = isPlaying;
     onNextVideoRef.current = onNextVideo;
   }, [isPlaying, onNextVideo]);
+
+  // ended 와 fallback 이 같은 끝을 함께 보거나 새 페이지가 뜨기 전에 다시 볼 수 있어, load 마다 한 번만 넘긴다
+  const advance = useCallback(() => {
+    if (hasAdvancedRef.current) return;
+    hasAdvancedRef.current = true;
+    onNextVideoRef.current();
+  }, []);
 
   const getVideoElement = useCallback(() => {
     const iframe = iframeRef.current;
@@ -55,6 +63,7 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
   const handleLoad = useCallback(async () => {
     const iframe = iframeRef.current;
     if (!iframe) return;
+    hasAdvancedRef.current = false;
 
     // 이전 fetch 취소
     abortRef.current?.abort();
@@ -83,7 +92,7 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
       // is_complete면 스킵
       if (isComplete && isPlayingRef.current) {
         logger.player.info('Skipping completed video:', iframe.src);
-        onNextVideoRef.current();
+        advance();
         return;
       }
 
@@ -100,7 +109,7 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
           currentTime: video.currentTime,
           duration: video.duration,
         });
-        onNextVideoRef.current();
+        advance();
       };
 
       // 이어보기
@@ -126,10 +135,10 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
       const video = getVideoElement();
       if (!video) return;
       video.onended = null;
-      video.onended = () => onNextVideoRef.current();
+      video.onended = advance;
       controlPlayback(video, isPlayingRef.current);
     }
-  }, [getVideoElement, controlPlayback]);
+  }, [getVideoElement, controlPlayback, advance]);
 
   // callback ref: iframe mount 시 즉시 load 리스너 등록
   const setIframeRef = useCallback(
@@ -181,11 +190,11 @@ export function useVideoControl(isPlaying: boolean, onNextVideo: () => void, vol
           currentTime: video.currentTime,
           duration: video.duration,
         });
-        onNextVideoRef.current();
+        advance();
       }
     }, 3_000);
     return () => clearInterval(interval);
-  }, [getVideoElement]);
+  }, [getVideoElement, advance]);
 
   return { setIframeRef, time };
 }

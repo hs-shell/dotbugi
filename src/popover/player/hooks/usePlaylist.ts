@@ -1,10 +1,11 @@
-import { Dispatch, SetStateAction, useCallback, useState } from 'react';
+import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
 import type { DragEndEvent } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 
+import { makeVodKey } from '@/lib/generateKey';
 import type { Vod } from '@/types';
 
-export const vodSortId = (vod: Vod) => `${vod.week}-${vod.title}`;
+export const vodSortId = (vod: Vod) => makeVodKey(vod.courseId, vod.url);
 
 interface PlaylistOptions {
   vods: Vod[];
@@ -15,32 +16,50 @@ interface PlaylistOptions {
 
 /** 재생 목록의 진행 상태: 지금 순번, 기준 시각, 완료 여부, 순서 바꾸기, 다음 영상 */
 export function usePlaylist({ vods, setVods, isPlaying, setIsPlaying }: PlaylistOptions) {
-  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  // 목록이 줄어 순번이 끝을 넘으면 처음부터
+  const currentVideoIndex = selectedIndex < vods.length ? selectedIndex : 0;
+  const currentKey = vods[currentVideoIndex] && vodSortId(vods[currentVideoIndex]);
+  const endTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   // 예상 종료 시각의 기준 시각. 렌더 중 현재 시각을 읽지 않도록 재생 시작·영상 전환 시점에 기록한다.
   const [playbackBaseTime, setPlaybackBaseTime] = useState(0);
   const [isDone, setIsDone] = useState(false);
 
+  // 멈추거나 영상이 바뀐 뒤에 이전 영상의 종료 대기가 재생을 끄면 안 된다
+  useEffect(
+    () => () => {
+      clearTimeout(endTimerRef.current);
+      endTimerRef.current = undefined;
+    },
+    [currentKey, isPlaying]
+  );
+
   const onNextVideo = useCallback(() => {
     if (currentVideoIndex + 1 >= vods.length) {
       // 마지막 영상: LMS 수강기록 전송(30초 간격)을 위해 60초 대기 후 종료
-      setTimeout(() => {
+      if (endTimerRef.current) return;
+      endTimerRef.current = setTimeout(() => {
         setIsPlaying(false);
         setIsDone(true);
       }, 60_000);
       return;
     }
 
-    setCurrentVideoIndex((prev) => (prev + 1) % vods.length);
+    setSelectedIndex(currentVideoIndex + 1);
     setPlaybackBaseTime(Date.now());
   }, [vods, currentVideoIndex, setIsPlaying]);
 
   const selectVideo: Dispatch<SetStateAction<number>> = (index) => {
-    setCurrentVideoIndex(index);
+    if (index !== currentVideoIndex) setIsDone(false);
+    setSelectedIndex(index);
     setPlaybackBaseTime(Date.now());
   };
 
   const togglePlaying = () => {
-    if (!isPlaying) setPlaybackBaseTime(Date.now());
+    if (!isPlaying) {
+      setPlaybackBaseTime(Date.now());
+      setIsDone(false);
+    }
     setIsPlaying((prev) => !prev);
   };
 

@@ -1,9 +1,8 @@
-/** 'mm:ss' 를 초로. 그 밖의 형식은 0 */
+/** 'mm:ss' 또는 'h:mm:ss' 를 초로. 그 밖의 형식은 0 */
 export function parseLength(length: string): number {
   const parts = length.split(':');
-  if (parts.length !== 2) return 0;
-  const [minutes, seconds] = parts.map(Number);
-  return minutes * 60 + seconds;
+  if (parts.length !== 2 && parts.length !== 3) return 0;
+  return parts.reduce((total, part) => total * 60 + Number(part), 0);
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');
