@@ -7,9 +7,9 @@
   "startWatching": "开始学习",
   "lectureList": "课程列表",
   "noVideos": "没有可观看的视频",
-  "refreshPrompt": "点击Dotbugi刷新课程",
-  "appIcon": "Dotbugi图标",
-  "appName": "Dotbugi 🔎",
+  "refreshPrompt": "点击Dotboogi刷新课程",
+  "appIcon": "Dotboogi图标",
+  "appName": "Dotboogi 🔎",
   "endAt": "{{time}}完成",
   "startHint": "点击开始学习后将在此播放",
   "volume": "音量",
@@ -26,7 +26,7 @@
   "minutesOnly": "{{minutes}}分钟",
   "progress": "播放位置",
   "button": {
-    "name": "Dotbugi 播放器",
+    "name": "Dotboogi 播放器",
     "playing": "播放中",
     "count": "{{count}}个",
     "shortIdle": "课程",
@@ -44,12 +44,12 @@
     },
     "hidden": {
       "title": "是否隐藏了该课程？",
-      "action": "在 Dotbugi 设置中点击“重新显示”",
+      "action": "在 Dotboogi 设置中点击“重新显示”",
       "example": "第7周课程"
     },
     "undated": {
       "title": "是无期限课程吗？",
-      "action": "在 Dotbugi 筛选中开启无期限课程"
+      "action": "在 Dotboogi 筛选中开启无期限课程"
     },
     "refreshing": "正在刷新",
     "refreshed": "已刷新，但没有剩余课程",

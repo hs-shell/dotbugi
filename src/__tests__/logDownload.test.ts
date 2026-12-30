@@ -6,7 +6,7 @@ const store: Record<string, unknown> = {};
 beforeEach(() => {
   Object.keys(store).forEach((k) => delete store[k]);
   vi.stubGlobal('chrome', {
-    runtime: { getManifest: () => ({ version: '9.9.9', name: 'HSU Dotbugi (Beta)' }) },
+    runtime: { getManifest: () => ({ version: '9.9.9', name: 'Dotboogi (Beta)' }) },
     storage: {
       local: {
         // 읽는 데 시간이 걸려야 동시에 쓴 로그가 서로 덮는 것이 드러난다

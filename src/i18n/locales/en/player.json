@@ -7,9 +7,9 @@
   "startWatching": "Start",
   "lectureList": "Lecture List",
   "noVideos": "No videos to watch",
-  "refreshPrompt": "Click Dotbugi to refresh lectures",
-  "appIcon": "Dotbugi Icon",
-  "appName": "Dotbugi 🔎",
+  "refreshPrompt": "Click Dotboogi to refresh lectures",
+  "appIcon": "Dotboogi Icon",
+  "appName": "Dotboogi 🔎",
   "endAt": "Done at {{time}}",
   "startHint": "Press Start to play the video here",
   "volume": "Volume",
@@ -26,7 +26,7 @@
   "minutesOnly": "{{minutes}} min",
   "progress": "Playback position",
   "button": {
-    "name": "Dotbugi Player",
+    "name": "Dotboogi Player",
     "playing": "Playing",
     "count": "{{count}}",
     "shortIdle": "Videos",
@@ -44,12 +44,12 @@
     },
     "hidden": {
       "title": "Did you hide the lecture?",
-      "action": "Press Show again in the Dotbugi settings",
+      "action": "Press Show again in the Dotboogi settings",
       "example": "Week 7"
     },
     "undated": {
       "title": "Does it have no due date?",
-      "action": "Turn on videos with no due date in the Dotbugi filter"
+      "action": "Turn on videos with no due date in the Dotboogi filter"
     },
     "refreshing": "Refreshing",
     "refreshed": "Refreshed, but no lectures are left",
