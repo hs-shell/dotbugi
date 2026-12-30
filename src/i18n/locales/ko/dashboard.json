@@ -24,6 +24,10 @@
     "todo": "미완료",
     "done": "완료"
   },
+  "announcements": {
+    "count": "공지 {{count}}",
+    "period": "최근 7일"
+  },
   "undated": {
     "count": "기한 없는 강의 {{count}}개",
     "show": "보기",
@@ -118,6 +122,7 @@
     "placeSide": "사이드 패널",
     "placeNote": "사이드 패널은 페이지를 옮겨도 유지됩니다",
     "useNew": "새 디자인 사용",
+    "showAnnouncements": "공지 표시",
     "hidePopups": "LMS 팝업 숨기기",
     "hidePopupsNote": "중요한 공지를 놓칠 수 있습니다",
     "calendar": "Google Calendar 연동",

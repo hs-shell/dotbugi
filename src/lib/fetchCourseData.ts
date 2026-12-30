@@ -1,7 +1,7 @@
 import { scrapeCourseData as scrapeLmsCourseData } from '@dotbugi/lms-parser';
 
 import { fetchHtml } from './fetchHtml';
-import { Quiz } from '@/types';
+import { Announcement, Quiz } from '@/types';
 import { logger } from './logger';
 
 /**
@@ -21,5 +21,7 @@ export async function scrapeCourseData(
     onError: (reason) => logger.course.warn((reason as Error | undefined)?.message ?? reason),
   });
   signal?.throwIfAborted();
-  return result;
+  // 공지는 파서 0.3.0 부터 준다. 그전 버전이면 비어 있다
+  const { announcementArray = [] } = result as { announcementArray?: Pick<Announcement, 'title' | 'url' | 'date'>[] };
+  return { ...result, announcementArray };
 }

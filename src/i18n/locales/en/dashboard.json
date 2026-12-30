@@ -24,6 +24,10 @@
     "todo": "To do",
     "done": "Done"
   },
+  "announcements": {
+    "count": "Notices {{count}}",
+    "period": "Last 7 days"
+  },
   "undated": {
     "count": "Videos with no due date: {{count}}",
     "show": "Show",
@@ -120,6 +124,7 @@
     "placeSide": "Side panel",
     "placeNote": "The side panel stays open across pages",
     "useNew": "Use the new design",
+    "showAnnouncements": "Show notices",
     "hidePopups": "Hide LMS popups",
     "hidePopupsNote": "You may miss important notices",
     "calendar": "Google Calendar",

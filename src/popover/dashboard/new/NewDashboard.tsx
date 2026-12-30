@@ -94,7 +94,13 @@ export default function NewDashboard({ data, view, downloadInside = false }: New
             hasFilter(view.filter) && <ActiveFilters filter={view.filter} onToggle={toggleFilterOption} />
           )}
           {view.screen === 'list' ? (
-            <ListView {...common} kind={view.kind} onKindChange={view.setKind} undated={undated} />
+            <ListView
+              {...common}
+              kind={view.kind}
+              onKindChange={view.setKind}
+              courseIds={data.seen.trackedIds}
+              undated={undated}
+            />
           ) : (
             <WeekView
               {...common}

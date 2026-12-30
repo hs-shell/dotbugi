@@ -24,6 +24,10 @@
     "todo": "未完了",
     "done": "完了"
   },
+  "announcements": {
+    "count": "お知らせ {{count}}",
+    "period": "直近7日"
+  },
   "undated": {
     "count": "期限なしの講義{{count}}件",
     "show": "表示",
@@ -118,6 +122,7 @@
     "placeSide": "サイドパネル",
     "placeNote": "サイドパネルはページを移動しても開いたままです",
     "useNew": "新しいデザインを使う",
+    "showAnnouncements": "お知らせを表示",
     "hidePopups": "LMSのポップアップを非表示",
     "hidePopupsNote": "重要なお知らせを見逃す可能性があります",
     "calendar": "Google Calendar連携",

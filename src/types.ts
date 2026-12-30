@@ -32,6 +32,15 @@ export type Quiz = CourseBase & {
   isSubmit: boolean;
 };
 
+export type Announcement = {
+  courseId: string;
+  courseTitle: string;
+  title: string;
+  url: string;
+  /** 작성일 (YYYY-MM-DD) */
+  date: string;
+};
+
 export type TimeDifferenceResult = {
   message: string;
   status: 'noInfo' | 'expired' | 'daysLeft' | 'urgent' | 'invalid';

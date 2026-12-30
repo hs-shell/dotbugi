@@ -32,7 +32,13 @@ const STORED_VOD = {
   week: 1,
   range: '2024-01-01 00:00:00 ~ 2099-12-31 23:59:00',
 } as unknown as Vod;
-const EMPTY_SCRAPE = { vodDataArray: [], vodAttendanceArray: [], assignDataArray: [], quizDataArray: [] };
+const EMPTY_SCRAPE = {
+  vodDataArray: [],
+  vodAttendanceArray: [],
+  assignDataArray: [],
+  quizDataArray: [],
+  announcementArray: [],
+};
 // 캐시 만료(1시간 초과) 상태
 const STALE_TIME = Date.now() - CACHE_TTL_MS - 60_000;
 
@@ -130,6 +136,7 @@ const scrapeWith = (title: string, assignDue: string | null = '2099-01-01 00:00'
     { title: '지난 과제', url: 'a2', isSubmit: false, dueDate: '2020-01-01 00:00' },
   ],
   quizDataArray: [],
+  announcementArray: [],
 });
 const savedOf = (key: string) =>
   vi
