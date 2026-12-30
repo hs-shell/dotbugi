@@ -17,20 +17,28 @@ const TAG_COLORS: Record<NoticeTag, string> = {
 interface NoticesProps {
   notifications: Notification[];
   onDismiss: (id: string) => void;
+  /** 사이드 패널: 되돌리기 알림처럼 줄을 꽉 채운다 */
+  fullWidth?: boolean;
 }
 
 /** 새 디자인의 알림. 돋부기 버튼 위에 오른쪽으로 맞춰 쌓는다 */
-export default function Notices({ notifications, onDismiss }: NoticesProps) {
+export default function Notices({ notifications, onDismiss, fullWidth = false }: NoticesProps) {
   return (
-    <div className="flex w-max flex-col items-end gap-[6px]">
+    <div className={fullWidth ? 'grid gap-[6px]' : 'flex w-max flex-col items-end gap-[6px]'}>
       {notifications.map((n) => (
-        <NoticeItem key={n.id} notification={n} onDismiss={onDismiss} />
+        <NoticeItem key={n.id} notification={n} onDismiss={onDismiss} fullWidth={fullWidth} />
       ))}
     </div>
   );
 }
 
-function NoticeItem({ notification, onDismiss }: { notification: Notification; onDismiss: (id: string) => void }) {
+interface NoticeItemProps {
+  notification: Notification;
+  onDismiss: (id: string) => void;
+  fullWidth: boolean;
+}
+
+function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
   const { t, i18n } = useTranslation('common');
   const { id, type, autoDismiss, retry, action } = notification;
 
@@ -55,14 +63,14 @@ function NoticeItem({ notification, onDismiss }: { notification: Notification; o
   return (
     <div
       role="status"
-      className={`relative inline-flex h-[40px] max-w-[340px] items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
+      className={`relative ${fullWidth ? 'flex h-[44px]' : 'inline-flex h-[40px] max-w-[340px]'} items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
     >
       {tag && (
         <span className={`flex shrink-0 items-center self-stretch px-[11px] font-bold ${TAG_COLORS[tag]}`}>
           {t(`notice.tag.${tag}`)}
         </span>
       )}
-      <span className="truncate px-[14px] py-[2px]">{t(key, params)}</span>
+      <span className={`truncate px-[14px] py-[2px] ${fullWidth ? 'flex-1' : ''}`}>{t(key, params)}</span>
       {button && (
         <button
           type="button"
@@ -78,7 +86,7 @@ function NoticeItem({ notification, onDismiss }: { notification: Notification; o
           type="button"
           aria-label={t('close')}
           onClick={() => onDismiss(id)}
-          className="flex h-[38px] w-[36px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-solid border-[#625a52] bg-transparent p-0 text-white outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
+          className="flex w-[36px] shrink-0 self-stretch cursor-pointer items-center justify-center border-0 border-l border-solid border-[#625a52] bg-transparent p-0 text-white outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
         >
           <X aria-hidden size={16} strokeWidth={2} />
         </button>
