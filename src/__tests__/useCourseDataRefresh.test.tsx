@@ -282,6 +282,19 @@ describe('useCourseData — refresh dedupe across contexts', () => {
     expect(Math.floor(result.remainingTime)).toBe(2);
   });
 
+  it('shows the stored list while an expired cache is being refreshed', async () => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+    let finish!: () => void;
+    vi.mocked(scrapeCourseData).mockReturnValue(new Promise((r) => (finish = () => r(EMPTY_SCRAPE as never))));
+    await mountAndLoad();
+    expect(result.isPending).toBe(true);
+    expect(result.vods).toEqual([STORED_VOD]);
+
+    await act(async () => finish());
+    expect(result.isPending).toBe(false);
+    expect(result.vods).toEqual([]);
+  });
+
   it('scrapes on a manual refresh even within the TTL', async () => {
     await setLastRequestTime(Date.now());
     await mountAndLoad();

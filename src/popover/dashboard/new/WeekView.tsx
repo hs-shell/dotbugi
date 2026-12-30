@@ -5,6 +5,7 @@ import { filterTasks, searchTasks, type TaskFilter } from '@/lib/taskFilters';
 import { buildWeekRows, countOutOfWeek, NO_PICK, pickWeekTasks, togglePick, type WeekPick } from '@/lib/weekTable';
 
 import LoadStatus from './LoadStatus';
+import { WeekSkeleton } from './Skeleton';
 import TaskRow, { type TaskRowActions } from './TaskRow';
 import { relativeDay } from './taskText';
 import WeekGrid from './WeekGrid';
@@ -17,15 +18,17 @@ interface WeekViewProps {
   pick: WeekPick;
   onPickChange: (pick: WeekPick) => void;
   onShowList: () => void;
-  isPending: boolean;
+  /** 보여 줄 것이 없는 채로 불러오는 중 */
+  isLoading: boolean;
   isError: boolean;
   row: TaskRowActions;
 }
 
 export default function WeekView(props: WeekViewProps) {
-  const { tasks, now, filter, query, pick, onPickChange, onShowList, isPending, isError, row } = props;
+  const { tasks, now, filter, query, pick, onPickChange, onShowList, isLoading, isError, row } = props;
   const { t } = useTranslation('dashboard');
-  if (isPending || isError) return <LoadStatus isPending={isPending} />;
+  if (isLoading) return <WeekSkeleton />;
+  if (isError) return <LoadStatus isPending={false} />;
 
   const shown = searchTasks(filterTasks(tasks, filter), query);
   const courses = [...new Set(tasks.map((task) => task.courseTitle))].sort((a, b) => a.localeCompare(b));

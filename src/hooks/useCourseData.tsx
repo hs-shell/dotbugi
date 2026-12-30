@@ -427,6 +427,8 @@ export function useCourseData(courses: CourseBase[]) {
         setIsPending(true);
         // 추적 과목 state 가 아직 커밋되지 않았을 수 있어, 새로고침 결과를 거르는 기준을 먼저 맞춘다
         coursesRef.current = initialCourses;
+        // 새로 가져오는 동안 지난번 목록을 보여 준다
+        showStoredData(initialCourses);
         refreshCourseData(initialCourses);
       } else {
         if (lastRequest) setRemainingTime((now - lastRequest) / REFRESH_INTERVAL_MS);
