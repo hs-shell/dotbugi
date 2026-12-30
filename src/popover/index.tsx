@@ -10,6 +10,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import PlayerApp from '@/popover/player/App';
 import { mountSideHandle } from '@/popover/handle/mountSideHandle';
 import { injectCourseToggles } from '@/lib/injectCourseToggles';
+import { injectAbsenceButton } from '@/lib/absenceButton';
 import { injectCourseStatus } from '@/lib/courseStatus';
 import { relayConnectRequest } from '@/lib/mcpConnect/relayConnectRequest';
 import { loadAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
@@ -31,6 +32,7 @@ const designReady = url.startsWith(HANSUNG_URL) ? startPageDesign() : Promise.re
 
 if (footer && url === HANSUNG_URL) {
   injectCourseToggles();
+  designReady.then(injectAbsenceButton);
   const backtop = document.getElementById('back-top') as HTMLDivElement;
   if (backtop) backtop.remove();
 

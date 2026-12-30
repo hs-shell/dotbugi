@@ -76,6 +76,12 @@
       "error": "更新に失敗しました"
     }
   },
+  "absences": {
+    "show": "出席を表示",
+    "hide": "出席を隠す",
+    "count_other": "欠席 {{count}}",
+    "none": "欠席なし"
+  },
   "materials": {
     "download": "資料{{count}}件をダウンロード",
     "progress": "資料 {{index}}/{{total}}",

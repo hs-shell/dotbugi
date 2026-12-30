@@ -218,6 +218,7 @@ describe('course page — partially failed read', () => {
 
   afterEach(() => {
     delete chromeStore.announcements;
+    delete chromeStore.absences;
   });
 
   it('keeps the stored items of a failed kind for a tracked course, in storage and badges', async () => {
@@ -233,6 +234,20 @@ describe('course page — partially failed read', () => {
     expect(chromeStore.announcements).toEqual([NOTICE]);
     expect(setFetchCache).toHaveBeenCalledWith(COURSE_ID);
     expect(showStatusBar).toHaveBeenLastCalledWith('success');
+  });
+
+  it('stores the absence count of a tracked course only when the course page was read', async () => {
+    chromeStore.absences = { [COURSE_ID]: 2 };
+    await injectCourseStatus();
+    await flush();
+    await flush();
+    expect(chromeStore.absences).toEqual({ [COURSE_ID]: 2 });
+
+    vi.mocked(scrapeCourseData).mockResolvedValue({ ...EMPTY_SCRAPE, absenceCount: 5 } as never);
+    await injectCourseStatus();
+    await flush();
+    await flush();
+    expect(chromeStore.absences).toEqual({ [COURSE_ID]: 5 });
   });
 
   it('keeps the session items of a failed kind for an untracked course', async () => {

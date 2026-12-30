@@ -23,6 +23,7 @@ describe('scrapeCourseData 주입', () => {
     // 공지를 주지 않는 파서 버전
     expect(result.announcementArray).toEqual([]);
     expect(result.failed).toEqual([]);
+    expect(result.absenceCount).toBeNull();
 
     const [passedFetch, courseId, options] = vi.mocked(scrapeLmsCourseData).mock.calls[0];
     expect(passedFetch).toBe(fetchHtml);
@@ -41,6 +42,11 @@ describe('scrapeCourseData failed kinds', () => {
   it('passes failed through', async () => {
     vi.mocked(scrapeLmsCourseData).mockResolvedValue({ failed: ['assign'] } as never);
     expect((await scrapeCourseData('1')).failed).toEqual(['assign']);
+  });
+
+  it('passes the absence count through', async () => {
+    vi.mocked(scrapeLmsCourseData).mockResolvedValue({ absenceCount: 0 } as never);
+    expect((await scrapeCourseData('1')).absenceCount).toBe(0);
   });
 });
 

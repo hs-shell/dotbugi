@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Announcement, Vod, Assign, Quiz, CourseBase, ScrapeKind } from '@/types';
 import { storeAnnouncements } from '@/lib/announcements';
+import { storeAbsences, type AbsenceRead } from '@/lib/absences';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
 import { filterItemsForDisplay, filterVodsForDisplay } from '@/lib/displayFilter';
@@ -160,6 +161,7 @@ export function useCourseData(courses: CourseBase[]) {
         const assigns: Assign[] = [];
         const quizzes: Quiz[] = [];
         const announcements: Announcement[] = [];
+        const absenceReads: AbsenceRead[] = [];
         const seenVods = new Set<string>();
         const seenAssigns = new Set<string>();
         const seenQuizzes = new Set<string>();
@@ -194,6 +196,7 @@ export function useCourseData(courses: CourseBase[]) {
             }
 
             announcements.push(...withCourse(course, scraped.announcementArray));
+            absenceReads.push({ ...scraped, courseId: course.courseId });
             deduplicateInto(
               vods,
               mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray),
@@ -224,6 +227,7 @@ export function useCourseData(courses: CourseBase[]) {
           saveDataToStorage('quiz', merge(stored, quizzes, readIds.quiz))
         );
         storeAnnouncements(announcements, readIds.announcement, isTracked);
+        storeAbsences(absenceReads, isTracked);
 
         // State: 대시보드 표시용 날짜 필터링 적용. 새로고침 도중 끈 과목은 이미 state 에서 지워졌으므로 되살리지 않는다
         setVods((prev) => {
@@ -300,6 +304,7 @@ export function useCourseData(courses: CourseBase[]) {
       if (!scraped.failed.includes('announcement')) {
         storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([course.courseId]));
       }
+      storeAbsences([{ ...scraped, courseId: course.courseId }]);
 
       // State: 대시보드 표시용 필터링된 데이터만
       const filteredNewVods = filterVodsForDisplay(newVods);
@@ -379,6 +384,7 @@ export function useCourseData(courses: CourseBase[]) {
     });
 
     storeAnnouncements([], new Set([courseId]));
+    storeAbsences([], (id) => id !== courseId);
 
     // State: 대시보드에서 제거
     setVods((prev) => prev.filter((v) => v.courseId !== courseId));
