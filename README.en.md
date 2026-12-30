@@ -92,9 +92,9 @@ Turn on developer mode in `chrome://extensions` and load the built `dist/` folde
 
 The user guide, FAQ and privacy policy are on the docs site.
 
-- [Docs site](https://hs-shell.github.io/dotbugi/en/)
-- [Privacy policy](https://hs-shell.github.io/dotbugi/en/privacy)
-- [Terms of service](https://hs-shell.github.io/dotbugi/en/terms)
+- [Docs site](https://hs-shell.github.io/dotboogi/en/)
+- [Privacy policy](https://hs-shell.github.io/dotboogi/en/privacy)
+- [Terms of service](https://hs-shell.github.io/dotboogi/en/terms)
 
 <br><br>
 

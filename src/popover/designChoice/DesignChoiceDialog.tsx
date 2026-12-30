@@ -10,7 +10,7 @@ import { saveHidePopups } from '@/lib/hidePopupsSetting';
 import { DESIGN_PREVIEWS } from './designPreviews';
 
 const CHANGELOG_PATH = 'updates/changelog';
-const DOCS_URL = 'https://hs-shell.github.io/dotbugi/';
+const DOCS_URL = 'https://hs-shell.github.io/dotboogi/';
 const DOCS_LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/' };
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7b2f31]';

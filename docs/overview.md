@@ -3,7 +3,7 @@
 ## 개인정보처리방침
 
 ::: info
-[https://hs-shell.github.io/dotbugi/privacy](https://hs-shell.github.io/dotbugi/privacy)
+[https://hs-shell.github.io/dotboogi/privacy](https://hs-shell.github.io/dotboogi/privacy)
 :::
 
 ## 한성대학교 LMS 강의, 과제, 퀴즈 한 눈에 보기

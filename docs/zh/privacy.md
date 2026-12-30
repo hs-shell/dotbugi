@@ -1,7 +1,7 @@
 # Dotbugi 隐私政策
 
 ::: info
-[**Dotbugi**](https://github.com/hs-shell/dotbugi) 隐私政策
+[**Dotbugi**](https://github.com/hs-shell/dotboogi) 隐私政策
 :::
 
 **生效日期:** 2025/03/08

@@ -37,7 +37,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-const BASE_URL = 'https://hs-shell.github.io/dotbugi/';
+const BASE_URL = 'https://hs-shell.github.io/dotboogi/';
 const LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/' };
 /** 새 디자인이 처음 들어간 major 버전. 이보다 낮은 버전에서 올라온 사용자에게만 디자인을 묻는다 */
 const NEW_DESIGN_MAJOR = 6;

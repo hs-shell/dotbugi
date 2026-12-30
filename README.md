@@ -92,9 +92,9 @@ npm run build
 
 사용 설명서, FAQ, 개인정보 처리방침은 문서 사이트에서 확인할 수 있다.
 
-- [문서 사이트](https://hs-shell.github.io/dotbugi)
-- [개인정보 처리방침](https://hs-shell.github.io/dotbugi/privacy)
-- [이용약관](https://hs-shell.github.io/dotbugi/terms)
+- [문서 사이트](https://hs-shell.github.io/dotboogi)
+- [개인정보 처리방침](https://hs-shell.github.io/dotboogi/privacy)
+- [이용약관](https://hs-shell.github.io/dotboogi/terms)
 
 <br><br>
 

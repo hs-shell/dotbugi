@@ -20,21 +20,21 @@ hero:
 ---
 
 <div class="cards">
-  <a class="card" href="/dotbugi/ja/guide/basic">
+  <a class="card" href="/dotboogi/ja/guide/basic">
     <div class="card-icon" style="background: #dbeafe;">📖</div>
     <div class="card-body">
       <span class="card-title">基本ガイド</span>
       <span class="card-desc">インストールからダッシュボード、自動再生まで基本的な使い方を紹介します。</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/ja/guide/advanced">
+  <a class="card" href="/dotboogi/ja/guide/advanced">
     <div class="card-icon" style="background: #ffedd5;">⚙️</div>
     <div class="card-body">
       <span class="card-title">上級ガイド</span>
       <span class="card-desc">フィルター、バッジ、非表示などの高度な機能を活用しましょう。</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/ja/guide/calendar">
+  <a class="card" href="/dotboogi/ja/guide/calendar">
     <div class="card-icon" style="background: #ede9fe;">📅</div>
     <div class="card-body">
       <span class="card-title">Googleカレンダー連携</span>
@@ -67,11 +67,11 @@ hero:
 </div>
 
 <div class="more-links">
-  <a class="more-link" href="/dotbugi/ja/overview">サービス概要</a>
+  <a class="more-link" href="/dotboogi/ja/overview">サービス概要</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/ja/privacy">プライバシーポリシー</a>
+  <a class="more-link" href="/dotboogi/ja/privacy">プライバシーポリシー</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/ja/terms">利用規約</a>
+  <a class="more-link" href="/dotboogi/ja/terms">利用規約</a>
 </div>
 
 <style>

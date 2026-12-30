@@ -29,11 +29,11 @@ function updatesSidebar(label: string, changelog: string, prefix = ''): DefaultT
 
 export default defineConfig({
   title: '돋부기',
-  base: '/dotbugi/',
+  base: '/dotboogi/',
   description: 'dotbugi 사용 가이드 및 업데이트 내역',
 
   head: [
-    ['link', { rel: 'icon', href: '/dotbugi/favicon.png', type: 'image/png' }],
+    ['link', { rel: 'icon', href: '/dotboogi/favicon.png', type: 'image/png' }],
     [
       'link',
       {
@@ -150,6 +150,6 @@ export default defineConfig({
   },
 
   themeConfig: {
-    socialLinks: [{ icon: 'github', link: 'https://github.com/hs-shell/dotbugi' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/hs-shell/dotboogi' }],
   },
 });

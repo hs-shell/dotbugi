@@ -7,7 +7,7 @@ head:
     - |
       if (!sessionStorage.getItem('lang-redirected')) {
         const lang = navigator.language?.toLowerCase() || '';
-        const base = '/dotbugi/';
+        const base = '/dotboogi/';
         const map = { en: 'en/', ja: 'ja/', zh: 'zh/' };
         const match = Object.entries(map).find(([k]) => lang.startsWith(k));
         if (match) {
@@ -35,21 +35,21 @@ hero:
 ---
 
 <div class="cards">
-  <a class="card" href="/dotbugi/guide/basic">
+  <a class="card" href="/dotboogi/guide/basic">
     <div class="card-icon" style="background: #dbeafe;">📖</div>
     <div class="card-body">
       <span class="card-title">간단 사용 설명서</span>
       <span class="card-desc">설치부터 대시보드, 자동 재생까지 기본 사용법을 알아봅니다.</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/guide/advanced">
+  <a class="card" href="/dotboogi/guide/advanced">
     <div class="card-icon" style="background: #ffedd5;">⚙️</div>
     <div class="card-body">
       <span class="card-title">고급 사용 설명서</span>
       <span class="card-desc">필터, 배지, 숨기기 등 고급 기능을 활용해 보세요.</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/guide/calendar">
+  <a class="card" href="/dotboogi/guide/calendar">
     <div class="card-icon" style="background: #ede9fe;">📅</div>
     <div class="card-body">
       <span class="card-title">Google 캘린더 연동</span>
@@ -82,11 +82,11 @@ hero:
 </div>
 
 <div class="more-links">
-  <a class="more-link" href="/dotbugi/overview">서비스 개요</a>
+  <a class="more-link" href="/dotboogi/overview">서비스 개요</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/privacy">개인정보 처리방침</a>
+  <a class="more-link" href="/dotboogi/privacy">개인정보 처리방침</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/terms">이용약관</a>
+  <a class="more-link" href="/dotboogi/terms">이용약관</a>
 </div>
 
 <style>

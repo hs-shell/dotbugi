@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import mascot from '@/assets/mascot.webp';
 
-const GITHUB_LINK = 'https://github.com/hs-shell/dotbugi';
+const GITHUB_LINK = 'https://github.com/hs-shell/dotboogi';
 
 // 탐정의 체크무늬 천
 const PLAID = {

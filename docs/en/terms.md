@@ -1,7 +1,7 @@
 # Dotbugi Terms of Service
 
 ::: info
-[**Dotbugi**](https://github.com/hs-shell/dotbugi) Terms of Service
+[**Dotbugi**](https://github.com/hs-shell/dotboogi) Terms of Service
 :::
 
 **Effective Date:** 2026/05/13
@@ -48,7 +48,7 @@ The developer may modify, add, or discontinue features of the Extension at any t
 
 ## 8. License
 
-The source code of the Extension is licensed under the terms specified in the LICENSE file of the [GitHub repository](https://github.com/hs-shell/dotbugi).
+The source code of the Extension is licensed under the terms specified in the LICENSE file of the [GitHub repository](https://github.com/hs-shell/dotboogi).
 
 ## 9. Governing Law
 
