@@ -9,8 +9,9 @@ import type { Vod } from '@/types';
 
 import { useFullscreen } from '../hooks/useFullscreen';
 import { useNow } from '../hooks/useNow';
+import { usePlayerSound } from '../hooks/usePlayerSound';
 import { usePlaylist } from '../hooks/usePlaylist';
-import { LISTEN_VOLUME, QUIET_VOLUME, useVideoControl } from '../hooks/useVideoControl';
+import { useVideoControl } from '../hooks/useVideoControl';
 import EmptyPlayer from '../new/EmptyPlayer';
 import LectureList from '../new/LectureList';
 import LectureRail from '../new/LectureRail';
@@ -48,10 +49,8 @@ export default function PlayerPopoverContent({
   const isNew = design === 'new';
   const playlist = usePlaylist({ vods, setVods, isPlaying, setIsPlaying });
   const { currentVideoIndex, isDone } = playlist;
-  const [isQuiet, setIsQuiet] = useState(true);
   const [isListOpen, setIsListOpen] = useState(true);
-  // 이전 디자인에는 소리 모드 버튼이 없으므로 항상 음소거 모드
-  const volume = isNew && !isQuiet ? LISTEN_VOLUME : QUIET_VOLUME;
+  const sound = usePlayerSound(isPlaying, isNew);
   const { setFrame, isFull, isRefused: isFullRefused, toggle: toggleFull, exit } = useFullscreen();
   const now = useNow();
 
@@ -63,7 +62,7 @@ export default function PlayerPopoverContent({
   // 목록 단계에서도 거르지만 iframe 은 페이지 안에 다른 출처를 띄우므로 src 를 넣기 직전에 한 번 더 막는다
   const currentSrc = vods[currentVideoIndex]?.url.replace('view', 'viewer');
   const videoSrc = isLmsUrl(currentSrc) ? currentSrc : '';
-  const { setIframeRef, time } = useVideoControl(isPlaying, playlist.onNextVideo, volume, videoSrc);
+  const { setIframeRef, time } = useVideoControl(isPlaying, playlist.onNextVideo, sound.videoVolume, videoSrc);
 
   const hasVideoInfo = isPlaying && time.duration > 0;
   const position = hasVideoInfo ? time.current : 0;
@@ -142,8 +141,10 @@ export default function PlayerPopoverContent({
                     isPlaying={isPlaying}
                     isDone={isDone}
                     onToggle={playlist.togglePlaying}
-                    isQuiet={isQuiet}
-                    onQuietChange={setIsQuiet}
+                    isMuted={sound.isMuted}
+                    volume={sound.volume}
+                    onMutedChange={sound.changeMuted}
+                    onVolumeChange={sound.changeVolume}
                     isFull={isFull}
                     isFullRefused={isFullRefused}
                     onToggleFull={toggleFull}
