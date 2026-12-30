@@ -74,7 +74,12 @@
       "refresh": "새로고침",
       "loading": "새로고침 중",
       "error": "새로고침 실패"
-    }
+    },
+    "hourly": "1시간마다",
+    "pauseToday": "오늘은 멈춤",
+    "off": "끄기",
+    "pauseNote": "내일부터 다시 1시간마다 읽습니다",
+    "pausedToday": "오늘은 자동 새로고침을 멈췄습니다"
   },
   "absences": {
     "show": "출석 보기",
@@ -215,7 +220,8 @@
     "tag": {
       "done": "완료",
       "failed": "실패",
-      "expired": "만료"
+      "expired": "만료",
+      "refresh": "새로고침"
     },
     "retry": "다시 시도",
     "refreshing": "새로고침 중",
@@ -240,6 +246,14 @@
     "eventsLeft": "일정 {{total}}개 중 {{failed}}개 남음",
     "downloads": "강의 {{count}}개 다운로드",
     "downloadsPartial": "강의 {{total}}개 중 {{failed}}개 다운로드",
-    "materialsPartial": "자료 {{total}}개 중 {{failed}}개 다운로드"
-  }
+    "materialsPartial": "자료 {{total}}개 중 {{failed}}개 다운로드",
+    "investigating": "{{name}} 조사 중",
+    "coursesDone": "{{total}}과목 중 {{done}}과목 완료",
+    "refreshCancelled": "취소했습니다. 1시간 뒤에 다시 읽습니다",
+    "refreshCancelledManual": "새로고침을 취소했습니다",
+    "pausedToday": "오늘은 자동 새로고침을 멈췄습니다",
+    "notLoaded": "아직 불러온 과목이 없습니다"
+  },
+  "refreshCancelled": "새로고침을 취소했습니다",
+  "refreshCancelledManual": "새로고침을 취소했습니다"
 }

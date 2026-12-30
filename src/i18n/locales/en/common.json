@@ -74,7 +74,12 @@
       "refresh": "Refresh",
       "loading": "Refreshing",
       "error": "Refresh failed"
-    }
+    },
+    "hourly": "Every hour",
+    "pauseToday": "Pause today",
+    "off": "Off",
+    "pauseNote": "Refreshes every hour again from tomorrow",
+    "pausedToday": "Auto refresh is paused for today"
   },
   "absences": {
     "show": "Show attendance",
@@ -216,7 +221,8 @@
     "tag": {
       "done": "Done",
       "failed": "Failed",
-      "expired": "Expired"
+      "expired": "Expired",
+      "refresh": "Refresh"
     },
     "retry": "Try again",
     "refreshing": "Refreshing",
@@ -241,6 +247,14 @@
     "eventsLeft": "Events left: {{failed}} of {{total}}",
     "downloads": "Lecture downloads: {{count}}",
     "downloadsPartial": "Lecture downloads: {{failed}} of {{total}}",
-    "materialsPartial": "Material downloads: {{failed}} of {{total}}"
-  }
+    "materialsPartial": "Material downloads: {{failed}} of {{total}}",
+    "investigating": "Investigating {{name}}",
+    "coursesDone": "{{done}} of {{total}} courses done",
+    "refreshCancelled": "Cancelled. Next check in 1 hour",
+    "refreshCancelledManual": "Refresh cancelled",
+    "pausedToday": "Auto refresh is paused for today",
+    "notLoaded": "No courses loaded yet"
+  },
+  "refreshCancelled": "Refresh cancelled",
+  "refreshCancelledManual": "Refresh cancelled"
 }

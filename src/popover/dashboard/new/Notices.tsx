@@ -7,11 +7,14 @@ import type { Notification } from '@/popover/dashboard/components/NotificationBu
 import { toNoticeText, type NoticeTag } from './noticeText';
 
 const AUTO_DISMISS_MS = 4000;
+// 누를 것이 있으면 읽고 누를 시간을 더 준다
+const ACTION_DISMISS_MS = 8000;
 
 const TAG_COLORS: Record<NoticeTag, string> = {
   done: 'bg-[#dcebe0] text-[#1f5c36]',
   failed: 'bg-[#7b2f31] text-white',
   expired: 'bg-[#7b2f31] text-white',
+  refresh: 'bg-[#efe9e0] text-[#26211c]',
 };
 
 interface NoticesProps {
@@ -40,14 +43,17 @@ interface NoticeItemProps {
 
 function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
   const { t, i18n } = useTranslation('common');
-  const { id, type, autoDismiss, retry, action } = notification;
+  const { id, type, autoDismiss, retry, action, progress, cancel } = notification;
+  // 진행 중이 끝난 알림에도 값이 남아 있다
+  const running = type === 'loading' ? progress : undefined;
+  const hasAction = action !== undefined;
 
   useEffect(() => {
     // 다시 시도가 있는 알림은 누를 때까지 남긴다
     if (!autoDismiss || retry) return;
-    const timer = setTimeout(() => onDismiss(id), AUTO_DISMISS_MS);
+    const timer = setTimeout(() => onDismiss(id), hasAction ? ACTION_DISMISS_MS : AUTO_DISMISS_MS);
     return () => clearTimeout(timer);
-  }, [id, autoDismiss, retry, onDismiss]);
+  }, [id, autoDismiss, retry, hasAction, onDismiss]);
 
   const { tag, key, params } = toNoticeText(notification);
   const button = retry
@@ -58,7 +64,9 @@ function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
           retry();
         },
       }
-    : action && { label: t(action.labelKey), onClick: action.onClick };
+    : running && cancel
+      ? { label: t('cancel'), onClick: cancel }
+      : action && { label: t(action.labelKey), onClick: action.onClick };
 
   return (
     <div
@@ -70,7 +78,10 @@ function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
           {t(`notice.tag.${tag}`)}
         </span>
       )}
-      <span className={`truncate px-[14px] py-[2px] ${fullWidth ? 'flex-1' : ''}`}>{t(key, params)}</span>
+      <span className={`flex min-w-0 px-[14px] py-[2px] ${fullWidth ? 'flex-1' : ''}`}>
+        <span className="truncate">{t(key, params)}</span>
+        {running && <span className="shrink-0 whitespace-pre">{` ${running.done}/${running.total}`}</span>}
+      </span>
       {button && (
         <button
           type="button"
@@ -91,7 +102,16 @@ function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
           <X aria-hidden size={16} strokeWidth={2} />
         </button>
       )}
-      {type === 'loading' && <span aria-hidden className="dotbugi-run absolute bottom-0 h-[3px] bg-[#e39a94]" />}
+      {type === 'loading' &&
+        (running ? (
+          <span
+            aria-hidden
+            className="absolute bottom-0 left-0 h-[3px] bg-[#e39a94] transition-[width] duration-300 motion-reduce:transition-none"
+            style={{ width: `${(running.done / running.total) * 100}%` }}
+          />
+        ) : (
+          <span aria-hidden className="dotbugi-run absolute bottom-0 h-[3px] bg-[#e39a94]" />
+        ))}
     </div>
   );
 }

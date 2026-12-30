@@ -34,7 +34,7 @@ export default function ClassicDashboard({ data, bubbles }: ClassicDashboardProp
     remainingTime,
     handleRefresh,
     autoRefresh,
-    setAutoRefresh,
+    setAutoRefreshMode,
     hideTask,
     hideTasks,
     unhideTask,
@@ -131,7 +131,7 @@ export default function ClassicDashboard({ data, bubbles }: ClassicDashboardProp
                 hiddenTasks={hiddenTaskInfos}
                 onUnhideTask={unhideTask}
                 autoRefresh={autoRefresh}
-                onAutoRefreshChange={setAutoRefresh}
+                onAutoRefreshChange={(enabled) => setAutoRefreshMode(enabled ? 'on' : 'off')}
               />
             )}
           </>

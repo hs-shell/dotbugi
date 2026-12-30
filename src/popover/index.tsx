@@ -13,7 +13,7 @@ import { injectCourseToggles } from '@/lib/injectCourseToggles';
 import { injectAbsenceButton } from '@/lib/absenceButton';
 import { injectCourseStatus } from '@/lib/courseStatus';
 import { relayConnectRequest } from '@/lib/mcpConnect/relayConnectRequest';
-import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
+import { loadAutoRefresh, loadPausedUntil } from '@/lib/autoRefreshSetting';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
 import { startPageDesign } from '@/lib/pageDesign';
@@ -87,10 +87,12 @@ if (isCoursePage) {
 
 // 대시보드·강의 페이지는 각자 배너를 띄운다. 그 밖의 페이지에서는 메인 페이지로 가서 새로고침한다
 if (url !== HANSUNG_URL && !isCoursePage && url.startsWith(HANSUNG_URL)) {
-  Promise.all([loadAutoRefresh(), getLastRequestTime(), designReady]).then(([enabled, lastRefreshed]) => {
-    if (enabled) return;
-    renderAutoRefreshBanner(lastRefreshed, 'idle', refreshOnMainPage);
-  });
+  Promise.all([loadAutoRefresh(), loadPausedUntil(), getLastRequestTime(), designReady]).then(
+    ([enabled, paused, lastRefreshed]) => {
+      if (enabled || paused) return;
+      renderAutoRefreshBanner(lastRefreshed, 'idle', refreshOnMainPage);
+    }
+  );
 }
 
 if (leftMenus.length === 2 && url.startsWith(HANSUNG_URL)) {

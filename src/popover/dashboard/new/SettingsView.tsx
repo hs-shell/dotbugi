@@ -10,6 +10,7 @@ import { saveShowAnnouncements, SHOW_ANNOUNCEMENTS_KEY } from '@/lib/announcemen
 import { HIDE_POPUPS_KEY, saveHidePopups } from '@/lib/hidePopupsSetting';
 import { downloadLogs } from '@/lib/logger';
 
+import AutoRefreshRow from './AutoRefreshRow';
 import CalendarDeleteRow from './CalendarDeleteRow';
 import CalendarDeleteView from './CalendarDeleteView';
 import DesignRadios from './DesignRadios';
@@ -31,7 +32,7 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
   const [logSaved, setLogSaved] = useState(false);
   // 확인 화면을 연 시점의 목록. 화면에 보인 것만 지운다
   const [confirming, setConfirming] = useState<DeletableEvents | null>(null);
-  const { calendar, autoRefresh, setAutoRefresh, hiddenTaskInfos, unhideTask } = data;
+  const { calendar, autoRefreshMode, setAutoRefreshMode, hiddenTaskInfos, unhideTask } = data;
 
   if (confirming) {
     return (
@@ -62,7 +63,7 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
       <main className="min-h-0 flex-1 overflow-y-auto">
         <DesignRadios />
         <PlaceRadios />
-        <SwitchRow label={t('common:autoRefresh.label')} on={autoRefresh} onChange={setAutoRefresh} />
+        <AutoRefreshRow mode={autoRefreshMode} onChange={setAutoRefreshMode} />
         <SwitchRow label={t('settings.showAnnouncements')} on={showAnnouncements} onChange={saveShowAnnouncements} />
         <SwitchRow
           label={t('settings.hidePopups')}

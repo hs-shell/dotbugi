@@ -74,7 +74,12 @@
       "refresh": "刷新",
       "loading": "刷新中",
       "error": "刷新失败"
-    }
+    },
+    "hourly": "每小时",
+    "pauseToday": "今天暂停",
+    "off": "关闭",
+    "pauseNote": "明天起恢复每小时刷新",
+    "pausedToday": "今天已暂停自动刷新"
   },
   "absences": {
     "show": "查看出勤",
@@ -215,7 +220,8 @@
     "tag": {
       "done": "完成",
       "failed": "失败",
-      "expired": "已过期"
+      "expired": "已过期",
+      "refresh": "刷新"
     },
     "retry": "重试",
     "refreshing": "正在刷新",
@@ -240,6 +246,14 @@
     "eventsLeft": "{{total}}个日程中剩余{{failed}}个",
     "downloads": "下载{{count}}个课程",
     "downloadsPartial": "下载{{total}}个课程中{{failed}}个",
-    "materialsPartial": "下载{{total}}个资料中{{failed}}个"
-  }
+    "materialsPartial": "下载{{total}}个资料中{{failed}}个",
+    "investigating": "正在调查 {{name}}",
+    "coursesDone": "已完成 {{done}}/{{total}} 门课程",
+    "refreshCancelled": "已取消，1小时后再次调查",
+    "refreshCancelledManual": "已取消刷新",
+    "pausedToday": "今天已暂停自动刷新",
+    "notLoaded": "还没有加载任何课程"
+  },
+  "refreshCancelled": "已取消刷新",
+  "refreshCancelledManual": "已取消刷新"
 }

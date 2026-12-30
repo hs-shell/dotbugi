@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Task, TaskKind } from '@/lib/dashboardTasks';
@@ -24,6 +24,10 @@ interface ListViewProps {
   onKindChange: (kind: TaskKind | 'all') => void;
   /** 보여 줄 것이 없는 채로 불러오는 중 */
   isLoading: boolean;
+  /** 불러오는 동안 스켈레톤 위에 둘 진행 상황 */
+  refreshLine?: ReactNode;
+  /** 아직 불러온 적이 없을 때 목록 대신 보일 것 */
+  notLoaded?: ReactNode;
   isError: boolean;
   row: TaskRowActions;
   /** 공지를 보일 과목 */
@@ -46,7 +50,7 @@ export default function ListView(props: ListViewProps) {
   const doneOnly = isDoneOnly(filter);
   const allDone = !doneOnly && tasks.every((task) => task.done);
   const noMatch = !allDone && groups.length === 0 && !(doneOnly && done.length > 0);
-  const ready = !isLoading && !isError;
+  const ready = !isLoading && !isError && !props.notLoaded;
   const hasSheet = ready && !doneOnly && done.length > 0;
   // 미완료만 센다. '완료'나 '기한 있음'만 고르면 남는 것이 없어 줄이 사라진다
   const undatedCount =
@@ -57,8 +61,9 @@ export default function ListView(props: ListViewProps) {
   return (
     <>
       <KindTabs active={kind} counts={isLoading ? null : countByKind(tasks, filter)} onSelect={onKindChange} />
+      {isLoading && props.refreshLine && <div className="pt-[8px]">{props.refreshLine}</div>}
       {!ready ? (
-        <LoadStatus isPending={isLoading} />
+        props.notLoaded || <LoadStatus isPending={isLoading} />
       ) : (
         <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           {query.trim() === '' && <Announcements courseIds={courseIds} now={now} />}
