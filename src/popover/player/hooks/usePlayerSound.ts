@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { readTabMuted, requestTabMute } from '@/lib/tabMute';
 
@@ -22,22 +23,39 @@ export function usePlayerSound(isPlaying: boolean, canListen: boolean) {
   useEffect(() => {
     if (!needsTabMute) return;
     let isActive = true;
-    requestTabMute(true).then((ok) => isActive && setIsTabMuted(ok));
+    let isHeld = false;
+    const hold = async () => {
+      const ok = await requestTabMute(true);
+      if (!isActive) return;
+      isHeld = ok;
+      setIsTabMuted(ok);
+    };
+    hold();
 
     // 크롬 탭 메뉴에서 음소거를 풀면 소리를 듣겠다는 뜻이다
     const check = setInterval(async () => {
-      if ((await readTabMuted()) !== false || !isActive) return;
+      if (!isHeld || (await readTabMuted()) !== false || !isHeld || !isActive) return;
       setIsTabMuted(false);
       setIsMuted(false);
     }, CHECK_MS);
 
     // 다른 사이트로 옮겨도 탭의 음소거는 남으므로 떠나기 전에 푼다
-    const release = () => void requestTabMute(false);
-    window.addEventListener('pagehide', release);
+    const release = () => {
+      isHeld = false;
+      requestTabMute(false);
+    };
+    // 뒤로 가기로 돌아오면 페이지가 멈춘 상태 그대로 되살아난다. 다시 끄기 전에 소리가 새지 않게 음량부터 낮춰 둔다
+    const leave = () => {
+      release();
+      flushSync(() => setIsTabMuted(false));
+    };
+    window.addEventListener('pagehide', leave);
+    window.addEventListener('pageshow', hold);
     return () => {
       isActive = false;
       clearInterval(check);
-      window.removeEventListener('pagehide', release);
+      window.removeEventListener('pagehide', leave);
+      window.removeEventListener('pageshow', hold);
       setIsTabMuted(false);
       release();
     };
