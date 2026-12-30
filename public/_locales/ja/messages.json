@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "HSU Dotbugi 🔎"
+    "message": "Dotbugi"
   },
   "extNameBeta": {
-    "message": "HSU Dotbugi 🔎 (Beta)"
+    "message": "Dotbugi (Beta)"
   },
   "extNameDev": {
-    "message": "HSU Dotbugi 🔎 (Dev)"
+    "message": "Dotbugi (Dev)"
   },
   "extDescription": {
     "message": "漢城大学LMSの講義、課題、クイズを一目で！"
