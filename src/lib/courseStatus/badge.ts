@@ -5,6 +5,7 @@ import { isAttended } from '@/lib/attendance';
 import { isCurrentDateByDate, parseDate, calculateDueDate, extractEndDate } from '@/lib/dateUtils';
 import i18n from '@/i18n';
 import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
+import { watchPercent } from '@/lib/watchProgress';
 
 import { createNewTag, type TagInfo } from './newTag';
 
@@ -38,15 +39,6 @@ const STATUS_COLORS: Record<StatusType, { bg: string; text: string; border: stri
 
 const t = (key: string) => i18n.t(key, { ns: 'common' });
 
-// ── Helpers ─────────────────────────────────────────────────────────
-
-function parseTimeToSeconds(time: string): number {
-  const parts = time.split(':').map(Number);
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  return 0;
-}
-
 // ── Status determination ────────────────────────────────────────────
 
 function getVodStatus(vod: Vod): StatusInfo {
@@ -59,24 +51,20 @@ function getVodStatus(vod: Vod): StatusInfo {
     return { label: t('courseStatus.vod.absent'), type: 'absent', tag: { key: 'absent' } };
   }
 
-  // 수강중: watchedTime > 0 이고 아직 출석 미완료
-  if (vod.watchedTime && vod.requiredTime) {
-    const watchedSec = parseTimeToSeconds(vod.watchedTime);
-    const requiredSec = parseTimeToSeconds(vod.requiredTime);
-    if (watchedSec > 0 && requiredSec > 0) {
-      const progress = Math.min(100, Math.round((watchedSec / requiredSec) * 100));
-      const endDate = extractEndDate(vod.range);
-      const remaining = endDate ? calculateDueDate(endDate) : null;
-      const suffix =
-        remaining && remaining.status !== 'expired' && remaining.status !== 'noInfo' ? ` · ${remaining.message}` : '';
-      const isUrgent = remaining?.status === 'urgent';
-      return {
-        label: `${t('courseStatus.vod.inProgress')}${suffix}`,
-        type: isUrgent ? 'urgent' : 'inProgress',
-        progress,
-        tag: { key: 'watching', percent: progress, due: endDate },
-      };
-    }
+  // 수강중: 본 시간이 있고 아직 출석 미완료
+  const progress = watchPercent(vod);
+  if (progress !== null) {
+    const endDate = extractEndDate(vod.range);
+    const remaining = endDate ? calculateDueDate(endDate) : null;
+    const suffix =
+      remaining && remaining.status !== 'expired' && remaining.status !== 'noInfo' ? ` · ${remaining.message}` : '';
+    const isUrgent = remaining?.status === 'urgent';
+    return {
+      label: `${t('courseStatus.vod.inProgress')}${suffix}`,
+      type: isUrgent ? 'urgent' : 'inProgress',
+      progress,
+      tag: { key: 'watching', percent: progress, due: endDate },
+    };
   }
 
   const endDate = extractEndDate(vod.range);
