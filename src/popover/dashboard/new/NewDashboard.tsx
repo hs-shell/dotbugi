@@ -21,18 +21,18 @@ import WeekView from './WeekView';
 interface NewDashboardProps {
   data: DashboardData;
   view: ViewState;
-  /** 바깥에 띄울 자리가 없는 사이드 패널은 다운로드 막대를 목록 아래에 둔다 */
-  downloadInside?: boolean;
+  /** 바깥에 띄울 자리가 없어 다운로드 막대를 목록 아래에 두고, 세로로 길어 주간 표를 접지 않는다 */
+  inSidePanel?: boolean;
 }
 
 /** 새 디자인. 크기는 담는 쪽을 따른다 */
-export default function NewDashboard({ data, view, downloadInside = false }: NewDashboardProps) {
+export default function NewDashboard({ data, view, inSidePanel = false }: NewDashboardProps) {
   const { t, i18n } = useTranslation('dashboard');
   const { canUndo, hide, undo } = useUndoableHide(data.hideTasks, data.unhideTask);
   const tasks = toTasks(data.vods, data.assigns, data.quizzes);
   const now = new Date();
   const isNew = useNewMarks(data.seen, !data.isPending && !data.isError && view.screen !== 'settings');
-  const downloading = downloadInside && data.download.activeUrl !== null;
+  const downloading = inSidePanel && data.download.activeUrl !== null;
   const undated = {
     tasks: toTasks(data.undated.vods, [], []),
     show: data.undated.show,
@@ -102,12 +102,7 @@ export default function NewDashboard({ data, view, downloadInside = false }: New
               undated={undated}
             />
           ) : (
-            <WeekView
-              {...common}
-              pick={view.pick}
-              onPickChange={view.setPick}
-              onShowList={() => view.setScreen('list')}
-            />
+            <WeekView {...common} inSidePanel={inSidePanel} />
           )}
           {(canUndo || downloading) && (
             <div className="absolute bottom-[58px] left-[12px] right-[12px] z-[3] grid gap-[6px]">

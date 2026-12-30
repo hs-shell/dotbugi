@@ -69,7 +69,7 @@ export function WeekSkeleton() {
         ))}
       </div>
       {WEEK_MARKS.map((days, i) => (
-        <div key={i} className={`${WEEK_ROW} h-[39px] justify-items-center border-t border-[#d8d2ca]`}>
+        <div key={i} className={`${WEEK_ROW} h-[29px] justify-items-center border-t border-[#d8d2ca]`}>
           <span className="justify-self-start">
             <Block w={60} h={12} />
           </span>

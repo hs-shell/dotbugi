@@ -348,12 +348,13 @@ describe('new dashboard', () => {
     expect(labelled('표시')).toBeNull();
   });
 
-  it('counts them in the week view only when on', async () => {
+  it('lists them at the end of the week view only when on', async () => {
     await open();
     await click(find('주간'));
-    expect(text()).toContain('기한 없음 1');
+    expect(text()).toContain('no due');
+    expect(text()).not.toContain('Week of free');
     await change({ [KEY]: true });
-    expect(text()).toContain('기한 없음 3');
+    expect(text()!.indexOf('기한 없음')).toBeLessThan(text()!.indexOf('Week of free'));
   });
 });
 

@@ -141,7 +141,6 @@ describe('new marks', () => {
     store[KEY] = seenOld();
     await show({ assigns: [old, fresh] });
     await go('week');
-    await act(async () => view.setPick({ day: null, course: null }));
     expect(marked()).toEqual(['fresh']);
     const tag = [...container.querySelectorAll('span')].find((s) => s.textContent === 'NEW')!;
     expect(tag.parentElement!.firstElementChild).toBe(tag);
