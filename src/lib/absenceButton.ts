@@ -3,14 +3,14 @@ import { ABSENCES_KEY, type Absences } from '@/lib/absences';
 import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
 import { loadDataFromStorage } from '@/lib/storage';
 
-import { ABSENCE_COUNT_STYLE, ABSENCE_STYLE, NEW_ABSENCE_STYLE } from './absenceButtonStyle';
+import { ABSENCE_COUNT_STYLE, ABSENCE_STYLE, NEW_ABSENCE_COUNT_STYLE, NEW_ABSENCE_STYLE } from './absenceButtonStyle';
 
 export const ABSENCE_BUTTON_ATTR = 'data-dotbugi-absence-button';
 export const ABSENCE_COUNT_ATTR = 'data-dotbugi-absence-count';
 
 const t = (key: string, options?: Record<string, number>) => i18n.t(`absences.${key}`, { ns: 'common', ...options });
 
-// 강좌 링크 안에 있거나 LMS 메뉴 옆이라 클릭이 강좌 이동·LMS 핸들러로 번지지 않게 막는다
+// LMS 드롭다운 안에 있어 클릭이 LMS 핸들러로 번지지 않게 막는다
 const swallow = (e: Event) => {
   e.preventDefault();
   e.stopPropagation();
@@ -20,9 +20,8 @@ function createCountLabel(text: string): HTMLElement {
   const host = document.createElement('span');
   host.setAttribute(ABSENCE_COUNT_ATTR, '');
   const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = `<style>${ABSENCE_COUNT_STYLE}</style><span></span>`;
+  root.innerHTML = `<style>${isNewDesign() ? NEW_ABSENCE_COUNT_STYLE : ABSENCE_COUNT_STYLE}</style><span></span>`;
   (root.querySelector('span') as HTMLSpanElement).textContent = text;
-  host.addEventListener('click', swallow);
   return host;
 }
 
@@ -34,7 +33,8 @@ export function injectAbsenceButton(): void {
   // 페이지 머리의 팝오버에도 .my-course-lists 가 있어 본문 목록 안에서만 찾는다
   const list = document.querySelector('.progress_courses .course_lists') ?? document.querySelector('.course_lists');
   if (!list) return;
-  const dropdown = document.querySelector('#mycourse-type')?.closest('.dropdown');
+  // 드롭다운 상자는 한 줄을 다 차지할 수 있어, 같은 줄에 놓이도록 버튼 바로 뒤에 둔다
+  const menuButton = document.querySelector('.progress_courses #mycourse-type');
 
   const host = document.createElement('span');
   host.setAttribute(ABSENCE_BUTTON_ATTR, '');
@@ -61,7 +61,7 @@ export function injectAbsenceButton(): void {
       return;
     }
     if (!host.isConnected) {
-      if (dropdown) dropdown.after(host);
+      if (menuButton) menuButton.after(host);
       else list.before(host);
     }
 
@@ -83,7 +83,10 @@ export function injectAbsenceButton(): void {
     render();
   });
 
-  const applyStyle = () => (style.textContent = isNewDesign() ? NEW_ABSENCE_STYLE : ABSENCE_STYLE);
+  const applyStyle = () => {
+    style.textContent = isNewDesign() ? NEW_ABSENCE_STYLE : ABSENCE_STYLE;
+    render();
+  };
   applyStyle();
   onPageDesignChange(applyStyle);
   i18n.on('languageChanged', render);

@@ -25,7 +25,19 @@ button:hover{background-color:#efe9e0}
 button:focus-visible{outline:2px solid #7b2f31;outline-offset:2px}
 `;
 
-export const ABSENCE_COUNT_STYLE = `
-:host{all:initial;margin-left:8px}
-span{${QUIET_TEXT}}
+const COUNT_TAG = `
+:host{all:initial;margin-left:8px;vertical-align:middle}
+span{box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums;
+`;
+
+// 이전 디자인: 강의 페이지 배지(badge.ts)의 모양에 눈에 띄지 않는 회색
+export const ABSENCE_COUNT_STYLE = `${COUNT_TAG}
+  padding:2px 8px;border-radius:9999px;border:1px solid #d1d5db;background:#f3f4f6;color:#6b7280;
+  font:600 11px/1.4 system-ui,-apple-system,sans-serif}
+`;
+
+// 강의 페이지의 결석 태그(newTag.ts)와 같은 모양
+export const NEW_ABSENCE_COUNT_STYLE = `${COUNT_TAG}
+  height:21px;padding:1px 6px 0;border:1px solid #e6e0d8;background:#e6e0d8;color:#4a423a;
+  font:500 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif}
 `;

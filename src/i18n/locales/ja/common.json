@@ -80,7 +80,7 @@
     "show": "出席を表示",
     "hide": "出席を隠す",
     "count_other": "欠席 {{count}}",
-    "none": "欠席なし"
+    "none": "確認された欠席なし"
   },
   "materials": {
     "download": "資料{{count}}件をダウンロード",

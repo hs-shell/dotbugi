@@ -80,7 +80,7 @@
     "show": "查看出勤",
     "hide": "隐藏出勤",
     "count_other": "缺勤 {{count}}",
-    "none": "无缺勤"
+    "none": "未发现缺勤"
   },
   "materials": {
     "download": "下载{{count}}个资料",

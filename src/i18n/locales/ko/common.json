@@ -80,7 +80,7 @@
     "show": "출석 보기",
     "hide": "출석 가리기",
     "count_other": "결석 {{count}}",
-    "none": "결석 없음"
+    "none": "확인된 결석 없음"
   },
   "materials": {
     "download": "자료 {{count}}개 다운로드",

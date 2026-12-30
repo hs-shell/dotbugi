@@ -54,10 +54,10 @@ describe('absence button', () => {
     expect(host()).toBeNull();
   });
 
-  it('sits right after the course dropdown, or before the course list without it', () => {
+  it('sits beside the course menu button, or before the course list without it', () => {
     store.absences = { '1': 0 };
     injectAbsenceButton();
-    expect(document.querySelector('.dropdown')!.nextElementSibling).toBe(host());
+    expect(document.querySelector('#mycourse-type')!.nextElementSibling).toBe(host());
 
     document.body.innerHTML = mainPage(false);
     injectAbsenceButton();
@@ -139,20 +139,19 @@ describe('absence button', () => {
     expect(labels()).toEqual([]);
   });
 
-  it('keeps clicks away from the course link and LMS handlers', () => {
+  it('keeps clicks on the button away from LMS handlers, and lets a count open the course', () => {
     store.absences = { '1': 3 };
     injectAbsenceButton();
-    const reached = vi.fn();
-    document.querySelector('.course_semester')!.addEventListener('click', reached);
-    document.querySelector('.course_lists a.course_link')!.addEventListener('click', reached);
+    const menuClick = vi.fn();
+    const courseClick = vi.fn((e: Event) => e.preventDefault());
+    document.querySelector('.course_semester')!.addEventListener('click', menuClick);
+    document.querySelector('.course_lists a.course_link')!.addEventListener('click', courseClick);
 
     button().click();
-    const label = document.querySelector(`[${ABSENCE_COUNT_ATTR}]`)!.shadowRoot!.querySelector('span')!;
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true });
-    label.dispatchEvent(click);
+    expect(menuClick).not.toHaveBeenCalled();
 
-    expect(reached).not.toHaveBeenCalled();
-    expect(click.defaultPrevented).toBe(true);
+    document.querySelector<HTMLElement>(`.course_lists [${ABSENCE_COUNT_ATTR}]`)!.click();
+    expect(courseClick).toHaveBeenCalledTimes(1);
   });
 
   it('switches its look with the design', () => {
@@ -166,5 +165,10 @@ describe('absence button', () => {
 
     button().click();
     expect(labels()).toEqual([['Course 1', 'absences.count{count:3}']]);
+    const tagCss = () =>
+      document.querySelector(`[${ABSENCE_COUNT_ATTR}]`)!.shadowRoot!.querySelector('style')!.textContent!;
+    expect(tagCss()).toContain('border-radius:9999px');
+    set({ design: 'new' });
+    expect(tagCss()).toContain('background:#e6e0d8');
   });
 });
