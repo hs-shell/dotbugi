@@ -563,4 +563,30 @@ describe('useCourseData — partially failed refresh', () => {
 
     expect(savedOf('announcements')).toBeUndefined();
   });
+
+  it('stores absence counts on a full refresh, keeping unread courses and dropping untracked ones', async () => {
+    stored.absences = { '1': 1, '2': 2, '7': 3 };
+    await mountShowingStored([COURSE, COURSE2]);
+    vi.mocked(scrapeCourseData).mockImplementation(async (id) =>
+      id === '1'
+        ? ({ ...EMPTY_SCRAPE, absenceCount: 4 } as never)
+        : ({ ...EMPTY_SCRAPE, absenceCount: null, failed: ['vod'] } as never)
+    );
+
+    await act(async () => result.refreshCourseData());
+
+    expect(savedOf('absences')).toEqual({ '1': 4, '2': 2 });
+  });
+
+  it('updates the absence count of an added course and drops that of a removed one', async () => {
+    stored.absences = { '1': 1, '2': 2 };
+    await mountShowingStored();
+    vi.mocked(scrapeCourseData).mockResolvedValue({ ...EMPTY_SCRAPE, absenceCount: null } as never);
+
+    await act(async () => result.addCourseData(COURSE));
+    expect(savedOf('absences')).toEqual({ '2': 2 });
+
+    await act(async () => result.removeCourseData('2'));
+    expect(savedOf('absences')).toEqual({ '1': 1 });
+  });
 });

@@ -26,15 +26,18 @@ export async function scrapeCourseData(
     },
   });
   signal?.throwIfAborted();
-  // 공지는 파서 0.3.0 부터, 읽기에 실패한 종류(failed)와 읽은 개수(reports)는 그다음 버전부터 준다. 그전 버전이면 비어 있다
+  // 공지는 파서 0.3.0 부터, 읽기에 실패한 종류(failed)와 읽은 개수(reports)는 그다음 버전부터 준다. 그전 버전이면 비어 있다.
+  // 결석 수(absenceCount)도 그다음 버전부터 주고, 그전 버전이면 null 이다
   const {
     announcementArray = [],
     failed = [],
     reports = [],
+    absenceCount = null,
   } = result as {
     announcementArray?: Pick<Announcement, 'title' | 'url' | 'date'>[];
     failed?: ScrapeKind[];
     reports?: StepReport[];
+    absenceCount?: number | null;
   };
-  return { ...result, announcementArray, failed, reports, errors };
+  return { ...result, announcementArray, failed, reports, absenceCount, errors };
 }

@@ -76,6 +76,13 @@
       "error": "Refresh failed"
     }
   },
+  "absences": {
+    "show": "Show attendance",
+    "hide": "Hide attendance",
+    "count_one": "{{count}} absence",
+    "count_other": "{{count}} absences",
+    "none": "No absences found"
+  },
   "materials": {
     "download": "Download materials ({{count}})",
     "progress": "Materials {{index}}/{{total}}",
