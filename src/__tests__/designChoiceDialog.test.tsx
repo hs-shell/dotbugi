@@ -179,7 +179,7 @@ describe('DesignChoiceDialog', () => {
     i18n.language = language;
     const { dialog } = await render({ designChoicePending: true });
     const link = dialog()!.querySelector('a')!;
-    expect(link.href).toBe(`https://hs-shell.github.io/dotbugi/${path}updates/changelog`);
+    expect(link.href).toBe(`https://hs-shell.github.io/dotboogi/${path}updates/changelog`);
     expect(link.target).toBe('_blank');
     expect(link.rel).toBe('noopener noreferrer');
   });

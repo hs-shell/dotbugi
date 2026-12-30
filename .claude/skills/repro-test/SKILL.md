@@ -8,7 +8,7 @@ It helps to find the location of the cause of the issue/report first with `/anal
 
 ## Step 1: Pin down the reproduction conditions
 
-- For a bug issue, read the symptom and input with `gh issue view <number> --repo hs-shell/dotbugi --json title,body`.
+- For a bug issue, read the symptom and input with `gh issue view <number> --repo hs-shell/dotboogi --json title,body`.
 - Summarize in one sentence "with what input / what was expected / what actually happens".
 
 ## Step 2: Write the test (this project's pattern)

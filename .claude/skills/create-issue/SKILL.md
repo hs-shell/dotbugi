@@ -2,14 +2,14 @@
 description: Use when the user asks to "create an issue" / "이슈 만들어", "report a bug" / "버그 등록", "open a feature request issue" / "기능 제안 이슈", "add a task" / "작업 추가", etc., or when new work or a report must be registered as a GitHub Issue
 ---
 
-Create a GitHub Issue by **filling in the issue template (`.github/ISSUE_TEMPLATE/`) as is**. (Repository: `hs-shell/dotbugi`) Write the title and body in English by default, or in Korean when the user explicitly asks for it.
+Create a GitHub Issue by **filling in the issue template (`.github/ISSUE_TEMPLATE/`) as is**. (Repository: `hs-shell/dotboogi`) Write the title and body in English by default, or in Korean when the user explicitly asks for it.
 
 `gh issue create` does not apply YAML form templates, so read the template file and render the same body the web form would produce.
 
 ## Step 1: Check for duplicates
 
 ```
-gh issue list --repo hs-shell/dotbugi --state all --search "<keywords>" --limit 10
+gh issue list --repo hs-shell/dotboogi --state all --search "<keywords>" --limit 10
 ```
 
 If there is a similar issue, show it to the user and ask whether to create a new one or comment on it.
@@ -38,7 +38,7 @@ If there is a similar issue, show it to the user and ask whether to create a new
 ## Step 4: Create
 
 ```
-gh issue create --repo hs-shell/dotbugi --title "<description>" --label "<label>" --body-file <rendered body file>
+gh issue create --repo hs-shell/dotboogi --title "<description>" --label "<label>" --body-file <rendered body file>
 ```
 
 ## Step 5: Result

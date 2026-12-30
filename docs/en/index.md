@@ -20,21 +20,21 @@ hero:
 ---
 
 <div class="cards">
-  <a class="card" href="/dotbugi/en/guide/basic">
+  <a class="card" href="/dotboogi/en/guide/basic">
     <div class="card-icon" style="background: #dbeafe;">📖</div>
     <div class="card-body">
       <span class="card-title">Basic User Guide</span>
       <span class="card-desc">Learn the basics from installation to the dashboard and auto-play.</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/en/guide/advanced">
+  <a class="card" href="/dotboogi/en/guide/advanced">
     <div class="card-icon" style="background: #ffedd5;">⚙️</div>
     <div class="card-body">
       <span class="card-title">Advanced User Guide</span>
       <span class="card-desc">Explore advanced features like filters, badges, and hiding tasks.</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/en/guide/calendar">
+  <a class="card" href="/dotboogi/en/guide/calendar">
     <div class="card-icon" style="background: #ede9fe;">📅</div>
     <div class="card-body">
       <span class="card-title">Google Calendar Integration</span>
@@ -67,11 +67,11 @@ hero:
 </div>
 
 <div class="more-links">
-  <a class="more-link" href="/dotbugi/en/overview">Service Overview</a>
+  <a class="more-link" href="/dotboogi/en/overview">Service Overview</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/en/privacy">Privacy Policy</a>
+  <a class="more-link" href="/dotboogi/en/privacy">Privacy Policy</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/en/terms">Terms of Service</a>
+  <a class="more-link" href="/dotboogi/en/terms">Terms of Service</a>
 </div>
 
 <style>

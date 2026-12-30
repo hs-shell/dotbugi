@@ -9,22 +9,22 @@ const { lang } = useData();
 const messages: Record<string, { text: string; link: string; linkText: string }> = {
   'ko-KR': {
     text: 'LMS 출석 인정 관련 공지사항:',
-    link: '/dotbugi/guide/notice',
+    link: '/dotboogi/guide/notice',
     linkText: '돋부기는 배속 프로그램이 아닙니다. 자세히 알아보기 →',
   },
   'en-US': {
     text: 'Notice regarding LMS attendance:',
-    link: '/dotbugi/en/guide/notice',
+    link: '/dotboogi/en/guide/notice',
     linkText: 'Dotbugi is NOT a speed-up program. Learn more →',
   },
   'ja-JP': {
     text: 'LMS出席認定に関するお知らせ:',
-    link: '/dotbugi/ja/guide/notice',
+    link: '/dotboogi/ja/guide/notice',
     linkText: 'ドットブギは倍速プログラムではありません。詳細はこちら →',
   },
   'zh-CN': {
     text: 'LMS出勤认定相关公告:',
-    link: '/dotbugi/zh/guide/notice',
+    link: '/dotboogi/zh/guide/notice',
     linkText: '돋부기不是倍速程序。了解详情 →',
   },
 };

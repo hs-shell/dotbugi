@@ -50,11 +50,11 @@ body:
       label: Validations
       description: Before submitting the issue, please make sure you do the following
       options:
-        - label: Read the [Contributing Guidelines](https://github.com/hs-shell/dotbugi/blob/main/.github/CONTRIBUTING.md) and the [docs](https://github.com/hs-shell/dotbugi/tree/main/docs).
+        - label: Read the [Contributing Guidelines](https://github.com/hs-shell/dotboogi/blob/main/.github/CONTRIBUTING.md) and the [docs](https://github.com/hs-shell/dotboogi/tree/main/docs).
           required: true
-        - label: Check that there isn't [already an issue](https://github.com/hs-shell/dotbugi/issues) that reports the same bug.
+        - label: Check that there isn't [already an issue](https://github.com/hs-shell/dotboogi/issues) that reports the same bug.
           required: true
         - label: The bug still happens on the latest version.
           required: true
-        - label: This is a concrete bug. For questions, open a [GitHub Discussion](https://github.com/hs-shell/dotbugi/discussions).
+        - label: This is a concrete bug. For questions, open a [GitHub Discussion](https://github.com/hs-shell/dotboogi/discussions).
           required: true

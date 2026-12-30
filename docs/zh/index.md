@@ -20,21 +20,21 @@ hero:
 ---
 
 <div class="cards">
-  <a class="card" href="/dotbugi/zh/guide/basic">
+  <a class="card" href="/dotboogi/zh/guide/basic">
     <div class="card-icon" style="background: #dbeafe;">📖</div>
     <div class="card-body">
       <span class="card-title">基础使用说明</span>
       <span class="card-desc">从安装到仪表盘、自动播放，了解基本使用方法。</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/zh/guide/advanced">
+  <a class="card" href="/dotboogi/zh/guide/advanced">
     <div class="card-icon" style="background: #ffedd5;">⚙️</div>
     <div class="card-body">
       <span class="card-title">高级使用说明</span>
       <span class="card-desc">使用筛选、徽章、隐藏等高级功能。</span>
     </div>
   </a>
-  <a class="card" href="/dotbugi/zh/guide/calendar">
+  <a class="card" href="/dotboogi/zh/guide/calendar">
     <div class="card-icon" style="background: #ede9fe;">📅</div>
     <div class="card-body">
       <span class="card-title">Google 日历同步</span>
@@ -67,11 +67,11 @@ hero:
 </div>
 
 <div class="more-links">
-  <a class="more-link" href="/dotbugi/zh/overview">服务概览</a>
+  <a class="more-link" href="/dotboogi/zh/overview">服务概览</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/zh/privacy">隐私政策</a>
+  <a class="more-link" href="/dotboogi/zh/privacy">隐私政策</a>
   <span class="more-sep">·</span>
-  <a class="more-link" href="/dotbugi/zh/terms">服务条款</a>
+  <a class="more-link" href="/dotboogi/zh/terms">服务条款</a>
 </div>
 
 <style>

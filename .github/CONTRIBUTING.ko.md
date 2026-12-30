@@ -6,9 +6,9 @@
 
 모든 변경은 **이슈가 먼저 등록되어 있어야 합니다** (`1 PR = 1 Issue`). 이슈는 영어가 기본이며, 어렵다면 한국어로 작성해도 됩니다.
 
-1. [이슈 목록](https://github.com/hs-shell/dotbugi/issues)에서 같은 내용이 있는지 검색합니다.
+1. [이슈 목록](https://github.com/hs-shell/dotboogi/issues)에서 같은 내용이 있는지 검색합니다.
 2. 없으면 템플릿(버그 / 기능 요청 / 작업)을 골라 이슈를 등록하고, 이슈에서 방향을 합의합니다.
-3. 사용 문의는 [Discussions](https://github.com/hs-shell/dotbugi/discussions)를 이용합니다.
+3. 사용 문의는 [Discussions](https://github.com/hs-shell/dotboogi/discussions)를 이용합니다.
 
 ## 2. 개발 환경
 

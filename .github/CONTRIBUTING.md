@@ -6,9 +6,9 @@ English | [한국어](CONTRIBUTING.ko.md)
 
 Every change **needs an issue first** (`1 PR = 1 Issue`). Write issues in English by default; Korean is also fine if you are more comfortable with it.
 
-1. Search the [issue list](https://github.com/hs-shell/dotbugi/issues) for an existing one.
+1. Search the [issue list](https://github.com/hs-shell/dotboogi/issues) for an existing one.
 2. If there is none, pick a template (bug / feature request / task), open an issue, and agree on the direction there.
-3. For usage questions, use [Discussions](https://github.com/hs-shell/dotbugi/discussions).
+3. For usage questions, use [Discussions](https://github.com/hs-shell/dotboogi/discussions).
 
 ## 2. Development environment
 
