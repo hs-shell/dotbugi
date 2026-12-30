@@ -8,7 +8,7 @@ title: はじめる
 
 <div class="guide-body">
 
-1. Chromeウェブストアで [HSU ドットブギ](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) を開きます。
+1. Chromeウェブストアで [Dotbugi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) を開きます。
 2. **Chromeに追加** を押します。
 3. [大学LMS](https://learn.hansung.ac.kr/) にアクセスします。
 

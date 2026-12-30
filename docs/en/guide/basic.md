@@ -8,7 +8,7 @@ title: Getting started
 
 <div class="guide-body">
 
-1. Open [HSU Dotbugi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) on the Chrome Web Store.
+1. Open [Dotbugi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) on the Chrome Web Store.
 2. Click **Add to Chrome**.
 3. Go to the [university LMS](https://learn.hansung.ac.kr/).
 

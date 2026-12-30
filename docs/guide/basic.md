@@ -8,7 +8,7 @@ title: 시작하기
 
 <div class="guide-body">
 
-1. Chrome 웹스토어에서 [HSU 돋부기](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch)를 엽니다.
+1. Chrome 웹스토어에서 [돋부기](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch)를 엽니다.
 2. **Chrome에 추가**를 누릅니다.
 3. [학교 LMS](https://learn.hansung.ac.kr/)에 접속합니다.
 

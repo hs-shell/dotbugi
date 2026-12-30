@@ -8,7 +8,7 @@ title: 快速入门
 
 <div class="guide-body">
 
-1. 在 Chrome 应用商店打开 [HSU 돋부기](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch)。
+1. 在 Chrome 应用商店打开 [Dotbugi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch)。
 2. 点击 **添加至 Chrome**。
 3. 访问 [学校 LMS](https://learn.hansung.ac.kr/)。
 
