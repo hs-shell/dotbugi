@@ -10,6 +10,7 @@ import { deduplicateInto } from '@/lib/deduplicateInto';
 import { loadMockData } from '@/mocks/loadMockData';
 import { logger } from '@/lib/logger';
 import { abortOnLeave } from '@/lib/abortOnLeave';
+import { startRefreshRecord } from '@/lib/refreshRecorder';
 import { isSameData } from '@/lib/isSameData';
 import { loadAutoRefresh, saveAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
 import {
@@ -149,6 +150,7 @@ export function useCourseData(courses: CourseBase[]) {
       refreshingRef.current = true;
 
       const { signal, dispose } = abortOnLeave();
+      const record = startRefreshRecord('dashboard');
       try {
         setIsError(false);
         setIsPending(true);
@@ -186,6 +188,7 @@ export function useCourseData(courses: CourseBase[]) {
               course.isCommunity,
               signal
             );
+            record.add(course, scraped);
             for (const kind of Object.keys(readIds) as ScrapeKind[]) {
               if (!scraped.failed.includes(kind)) readIds[kind].add(course.courseId);
             }
@@ -239,13 +242,16 @@ export function useCourseData(courses: CourseBase[]) {
         setRefreshTime(fetchedAt);
         setRemainingTime(0);
         setLastRequestTime(fetchedAt);
+        record.finish();
       } catch (error) {
         // 페이지 이동으로 중단: 아무것도 쓰지 않았으니 저장된 데이터로 되돌리고, 마지막 새로고침 시각도 그대로 둔다
         if (signal.aborted) {
+          record.abort();
           showStoredData(targetCourses);
           return;
         }
         logger.course.error('강의 데이터 새로고침 실패:', error);
+        record.fail(error);
         clearLastRequestTime();
         setIsError(true);
         // 새로고침 중에 무시한 다른 컨텍스트의 변경을 반영한다
@@ -262,8 +268,10 @@ export function useCourseData(courses: CourseBase[]) {
   const addCourseData = useCallback(async (course: CourseBase) => {
     setPendingCourseIds((prev) => new Set(prev).add(course.courseId));
     const { signal, dispose } = abortOnLeave();
+    const record = startRefreshRecord('courseAdded');
     try {
       const scraped = await scrapeCourseData(course.courseId, undefined, course.isCommunity, signal);
+      record.add(course, scraped);
 
       const newVods = mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray);
       const newAssigns = mergeDueDateItems(course, scraped.assignDataArray);
@@ -328,8 +336,14 @@ export function useCourseData(courses: CourseBase[]) {
         setRemainingTime(0);
         setLastRequestTime(fetchedAt);
       }
+      record.finish();
     } catch (error) {
-      if (!signal.aborted) logger.course.warn('강의 추가 데이터 fetch 실패:', error);
+      if (signal.aborted) {
+        record.abort();
+      } else {
+        logger.course.warn(`course:${course.courseId}`, '강의 추가 데이터 fetch 실패:', error);
+        record.fail(error);
+      }
     } finally {
       dispose();
       setPendingCourseIds((prev) => {
