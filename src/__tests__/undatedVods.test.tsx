@@ -225,6 +225,7 @@ describe('new dashboard', () => {
       vods: DATED,
       assigns: ASSIGNS,
       quizzes: [],
+      seen: { trackedIds: [], pendingIds: new Set(), items: [] },
       undated: { vods, hiddenTasks: [], show, toggle: () => chrome.storage.local.set({ [KEY]: !show }) },
       hiddenTaskInfos: [],
       taskCount: 3,

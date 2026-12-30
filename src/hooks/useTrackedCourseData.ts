@@ -92,5 +92,5 @@ export function useTrackedCourseData(
     });
   }, [pendingCourseIds, updateNotification]);
 
-  return courseData;
+  return { ...courseData, trackedCourses };
 }

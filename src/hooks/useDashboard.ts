@@ -23,7 +23,17 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
   const courseData = useTrackedCourseData(notifications, coursesDocument);
   const { vods, assigns, quizzes, isPending, isError, remainingTime, refreshCourseData, autoRefresh, setAutoRefresh } =
     courseData;
-  const { refreshTime } = courseData;
+  const { refreshTime, trackedCourses, pendingCourseIds } = courseData;
+
+  // 새 항목 표시의 기준 (useNewMarks). 숨김·기한 설정으로 거르기 전 목록이다
+  const seen = useMemo(
+    () => ({
+      trackedIds: trackedCourses.map((c) => c.courseId),
+      pendingIds: pendingCourseIds,
+      items: [...vods, ...assigns, ...quizzes],
+    }),
+    [trackedCourses, pendingCourseIds, vods, assigns, quizzes]
+  );
 
   const { hiddenUrls, hideTask, hideTasks, unhideTask, isHidden } = useHiddenTasks();
 
@@ -86,6 +96,7 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
     unhideTask,
     hiddenTaskInfos,
     taskCount,
+    seen,
     // 새 디자인만 쓴다 (withUndated)
     undated: {
       vods: undatedVods,

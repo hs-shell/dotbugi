@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import type { DashboardData } from '@/hooks/useDashboard';
+import { useNewMarks } from '@/hooks/useNewMarks';
 import { isStaleData } from '@/lib/cache';
 import { toTasks } from '@/lib/dashboardTasks';
 import { hasFilter, toggleOption } from '@/lib/taskFilters';
@@ -22,6 +23,7 @@ export default function NewDashboard({ data, view }: { data: DashboardData; view
   const { canUndo, hide, undo } = useUndoableHide(data.hideTasks, data.unhideTask);
   const tasks = toTasks(data.vods, data.assigns, data.quizzes);
   const now = new Date();
+  const isNew = useNewMarks(data.seen, !data.isPending && !data.isError && view.screen !== 'settings');
   const undated = {
     tasks: toTasks(data.undated.vods, [], []),
     show: data.undated.show,
@@ -38,7 +40,7 @@ export default function NewDashboard({ data, view }: { data: DashboardData; view
     query: view.query,
     isPending: data.isPending,
     isError: data.isError,
-    row: { download: data.download, onHide: hide, openId: view.openId, onToggle: view.toggleOpen },
+    row: { download: data.download, onHide: hide, openId: view.openId, onToggle: view.toggleOpen, isNew },
   };
 
   return (
