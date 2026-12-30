@@ -7,14 +7,20 @@ import { useRefreshNotice } from '@/hooks/useRefreshNotice';
 import { useTrackedCourseData } from '@/hooks/useTrackedCourseData';
 import { useUndatedSetting } from '@/hooks/useUndatedSetting';
 import { useVodDownload } from '@/hooks/useVodDownload';
-import { makeVodGroupKey } from '@/lib/generateKey';
+import { countTasks } from '@/lib/countTasks';
 import { saveShowUndated } from '@/lib/undatedSetting';
-import { isAttended } from '@/lib/utils';
+
+interface DashboardOptions {
+  /** 강좌 목록이 있는 문서. 없으면 지금 페이지 */
+  coursesDocument?: Document;
+  /** LMS 화면 상단의 자동 새로고침 배너를 띄울지 (사이드 패널은 LMS 화면이 아니다) */
+  pageBanner?: boolean;
+}
 
 /** 대시보드의 화면 밖 상태. 디자인을 바꿔도 다시 불러오지 않도록 두 화면보다 위에서 한 번만 쓴다 */
-export function useDashboard() {
+export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOptions = {}) {
   const notifications = useNotifications();
-  const courseData = useTrackedCourseData(notifications);
+  const courseData = useTrackedCourseData(notifications, coursesDocument);
   const { vods, assigns, quizzes, isPending, isError, remainingTime, refreshCourseData, autoRefresh, setAutoRefresh } =
     courseData;
   const { refreshTime } = courseData;
@@ -50,21 +56,14 @@ export function useDashboard() {
 
   const download = useVodDownload(notifications.pushNotification);
 
-  useRefreshNotice(courseData, notifications);
+  useRefreshNotice(courseData, notifications, pageBanner);
 
   const calendar = useCalendarConnection(notifications, visibleVods, visibleAssigns, visibleQuizzes);
 
-  const taskCount = useMemo(() => {
-    const unattendedGroups = new Set<string>();
-    for (const v of visibleVods) {
-      if (!isAttended(v.weeklyAttendance)) {
-        unattendedGroups.add(makeVodGroupKey(v.courseId, v.subject, v.range));
-      }
-    }
-    const unsubmittedAssigns = visibleAssigns.filter((a) => !a.isSubmit).length;
-    const unsubmittedQuizzes = visibleQuizzes.filter((q) => !q.isSubmit).length;
-    return unattendedGroups.size + unsubmittedAssigns + unsubmittedQuizzes;
-  }, [visibleVods, visibleAssigns, visibleQuizzes]);
+  const taskCount = useMemo(
+    () => countTasks(visibleVods, visibleAssigns, visibleQuizzes),
+    [visibleVods, visibleAssigns, visibleQuizzes]
+  );
 
   const handleRefresh = () => {
     if (isPending) return;

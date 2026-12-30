@@ -15,6 +15,7 @@ import {
 import { injectBadgesIntoDOM } from '@/lib/courseStatus/badge';
 import { hideStatusBar, showStatusBar } from '@/lib/courseStatus/statusBar';
 import { removeAutoRefreshBanner } from '@/lib/autoRefreshBanner';
+import { stubChromeStorage } from './renderHook';
 
 vi.mock('@/lib/fetchCourseData', () => ({ scrapeCourseData: vi.fn() }));
 vi.mock('@/lib/autoRefreshSetting', () => ({ loadAutoRefresh: vi.fn() }));
@@ -37,11 +38,13 @@ const COURSE_ID = '42';
 const STORED_VOD = { courseId: COURSE_ID, title: '저장된 강의' };
 const EMPTY_SCRAPE = { vodDataArray: [], vodAttendanceArray: [], assignDataArray: [], quizDataArray: [] };
 
+const chromeStore: Record<string, unknown> = {};
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const bannerLink = () => document.querySelector<HTMLAnchorElement>('#dotbugi-auto-refresh-banner a');
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubGlobal('chrome', stubChromeStorage(chromeStore).chromeStub);
   removeAutoRefreshBanner();
   window.history.pushState({}, '', `/course/view.php?id=${COURSE_ID}`);
   // 추적 중인 과목
@@ -73,6 +76,22 @@ describe('강의 상세 페이지 — 자동 새로고침 꺼짐', () => {
     expect(scrapeCourseData).toHaveBeenCalledWith(COURSE_ID, [], false, expect.any(AbortSignal));
     expect(saveCourseData).toHaveBeenCalledOnce();
     expect(bannerLink()).not.toBeNull();
+  });
+});
+
+describe('course page — manual refresh banner time', () => {
+  afterEach(() => {
+    delete chromeStore.lastRequestTime;
+  });
+
+  it('shows the stored last refresh time', async () => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(false);
+    chromeStore.lastRequestTime = String(Date.now());
+
+    await injectCourseStatus();
+    await flush();
+
+    expect(bannerLink()!.parentElement!.textContent).toContain('autoRefresh.banner.last');
   });
 });
 

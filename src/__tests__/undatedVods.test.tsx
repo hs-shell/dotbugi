@@ -47,9 +47,8 @@ const posted: { summary: string; start: unknown; end: unknown }[] = [];
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(NOW);
-  localStorage.setItem('lastRequestTime', String(Date.now()));
   await i18n.changeLanguage('ko');
-  store = {};
+  store = { lastRequestTime: String(Date.now()) };
   posted.length = 0;
   vi.stubGlobal('chrome', {
     runtime: { sendMessage: async () => ({ token: 'tok' }) },

@@ -79,4 +79,10 @@ describe('useGetCourses', () => {
     await emitChange({ trackedCourseIds: { newValue: undefined } });
     expect(ids(result.current.trackedCourses)).toEqual(['1', '9']);
   });
+
+  it('parses the course list from a passed document', async () => {
+    const page = document.implementation.createHTMLDocument('');
+    await renderHook(() => useGetCourses(undefined, page), undefined);
+    expect(parseCoursesFromDOM).toHaveBeenCalledWith(page);
+  });
 });

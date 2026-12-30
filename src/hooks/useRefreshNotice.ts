@@ -7,18 +7,20 @@ import { removeAutoRefreshBanner, renderAutoRefreshBanner } from '@/lib/autoRefr
 /** 새로고침 상태를 알림 말풍선과 자동 새로고침 배너에 반영한다 */
 export function useRefreshNotice(
   courseData: ReturnType<typeof useCourseData>,
-  { pushNotification, dismissNotification, updateNotification }: Notifications
+  { pushNotification, dismissNotification, updateNotification }: Notifications,
+  pageBanner: boolean
 ) {
   const { autoRefresh, refreshTime, isPending, isError, refreshCourseData } = courseData;
 
   // 자동 새로고침이 꺼져 있으면 페이지 상단에 배너를 계속 띄운다
   useEffect(() => {
+    if (!pageBanner) return;
     if (autoRefresh) {
       removeAutoRefreshBanner();
       return;
     }
     renderAutoRefreshBanner(refreshTime, isPending ? 'loading' : isError ? 'error' : 'idle', () => refreshCourseData());
-  }, [autoRefresh, refreshTime, isPending, isError, refreshCourseData]);
+  }, [pageBanner, autoRefresh, refreshTime, isPending, isError, refreshCourseData]);
 
   // 새로고침 시작/완료 시 NotificationBubble 표시
   const refreshNotifRef = useRef<string | null>(null);

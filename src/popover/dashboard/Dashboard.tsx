@@ -11,6 +11,7 @@ import NewTrigger from './new/NewTrigger';
 import Notices from './new/Notices';
 import { withUndated } from './new/withUndated';
 import { useDashboard } from '@/hooks/useDashboard';
+import { useDashboardPlace } from '@/hooks/useDashboardPlace';
 import { useDesignSetting } from '@/hooks/useDesignSetting';
 
 const BUBBLE_DISMISS_KEY = 'dotbugi_bubble_dismissed';
@@ -24,7 +25,10 @@ function isBubbleDismissed(): boolean {
 
 export default function Dashboard() {
   const data = useDashboard();
-  const design = useDesignSetting();
+  const setting = useDesignSetting();
+  const { place } = useDashboardPlace(setting);
+  // 사이드 패널을 쓰면 LMS 화면의 버튼·팝오버는 그리지 않는다. 데이터 불러오기와 배너는 그대로 둔다
+  const design = place === 'page' ? setting : null;
   const newData = withUndated(data);
   const { notifications, dismissNotification, taskCount, remainingTime, isPending } = data;
   const [isOpen, setIsOpen] = useState(false);

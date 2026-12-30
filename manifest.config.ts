@@ -70,7 +70,9 @@ export function createManifest(mode?: string): ManifestV3Export {
         matches: ['*://*/*'],
       },
     ],
-    permissions: ['storage', 'identity'],
+    // sidePanel 이 없는 브라우저는 무시하므로 minimum_chrome_version 은 두지 않는다
+    permissions: ['storage', 'identity', 'sidePanel'],
+    side_panel: { default_path: 'src/sidepanel/index.html' },
     host_permissions: ['https://*/*', 'http://*/*'],
     oauth2: {
       client_id: clientId,

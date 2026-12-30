@@ -91,8 +91,8 @@ async function fetchAndInject(
 }
 
 /** 자동 새로고침 꺼짐: 상단 배너를 띄우고, 배너의 새로고침 링크로만 조회한다 */
-function showManualRefreshBanner(courseId: string, isTracked: boolean, isCommunity: boolean) {
-  let lastRefreshed = getLastRequestTime();
+async function showManualRefreshBanner(courseId: string, isTracked: boolean, isCommunity: boolean) {
+  let lastRefreshed = await getLastRequestTime();
 
   const refresh = () =>
     fetchAndInject(courseId, parseCourseInfoFromDOM(courseId), isTracked, isCommunity, (state) => {
@@ -154,7 +154,7 @@ export async function injectCourseStatus() {
       const hiddenUrls = await load<string[]>('hiddenTaskUrls');
       injectBadgesIntoDOM(cached.vods, cached.assigns, cached.quizzes, new Set(hiddenUrls ?? []));
     }
-    showManualRefreshBanner(courseId, isTracked, isCommunity);
+    await showManualRefreshBanner(courseId, isTracked, isCommunity);
     return;
   }
 

@@ -7,7 +7,10 @@ import { diffTrackedCourseIds } from '@/lib/diffTrackedCourseIds';
 import type { CourseBase } from '@/types';
 
 /** 추적 과목의 데이터를 불러오고, 강의 목록 토글로 바뀐 과목을 반영한다 */
-export function useTrackedCourseData({ pushNotification, updateNotification }: Notifications) {
+export function useTrackedCourseData(
+  { pushNotification, updateNotification }: Notifications,
+  coursesDocument?: Document
+) {
   // useCourseData 가 useGetCourses 의 결과를 받으므로, 초기화 콜백은 ref 를 거쳐 나중에 정해지는 loadInitialData 를 부른다.
   const loadInitialDataRef = useRef<((courses: CourseBase[]) => void) | null>(null);
   // 토글 비교 기준(아래 스토리지 리스너). 초기화 콜백에서 바로 잡아야 커밋 전에 온 변경도 놓치지 않는다
@@ -20,7 +23,7 @@ export function useTrackedCourseData({ pushNotification, updateNotification }: N
     trackedIdsRef.current = courses.map((c) => c.courseId);
     loadInitialDataRef.current?.(courses);
   }, []);
-  const { trackedCourses, trackedCourseIds, isInitialized } = useGetCourses(handleCoursesInitialized);
+  const { trackedCourses, trackedCourseIds, isInitialized } = useGetCourses(handleCoursesInitialized, coursesDocument);
 
   const courseData = useCourseData(trackedCourses);
   const { loadInitialData, addCourseData, removeCourseData, pendingCourseIds } = courseData;

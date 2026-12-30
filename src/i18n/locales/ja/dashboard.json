@@ -111,6 +111,11 @@
     "classicDesign": "以前のデザイン",
     "classicDesignDesc": "カードリストと下部タブ",
     "designNote": "ダッシュボードと講義プレーヤーに適用されます",
+    "place": "ダッシュボードの位置",
+    "placePage": "LMS画面の上",
+    "placePageDesc": "Dotbugiボタンの上にウィンドウで表示",
+    "placeSide": "サイドパネル",
+    "placeSideDesc": "ブラウザの右側に表示され、ページを移動しても維持",
     "useNew": "新しいデザインを使う",
     "calendar": "Google Calendar連携",
     "show": "再表示",
@@ -142,5 +147,14 @@
     "olderDesc": "タイトル、時間、色がタスクと同じです。自分で作った予定は選択しないでください。",
     "note": "残りのタスクはカレンダー同期でもう一度追加できます。",
     "confirm": "{{count}}件を削除"
+  },
+  "handle": {
+    "open": "開く",
+    "close": "閉じる"
+  },
+  "panel": {
+    "loginTitle": "ログインが必要です",
+    "loginDesc": "完了するとタスクが自動で表示されます",
+    "openLms": "LMSを開く"
   }
 }
