@@ -8,6 +8,7 @@ import VodSortContext from '../components/VodSortContext';
 import { vodSortId } from '../hooks/usePlaylist';
 import LectureRow from './LectureRow';
 import ListToggle from './ListToggle';
+import SkippedWarning from './SkippedWarning';
 
 interface LectureListProps {
   vods: Vod[];
@@ -18,6 +19,9 @@ interface LectureListProps {
   onSelect: (index: number) => void;
   onDragEnd: (event: DragEndEvent) => void;
   onFold: () => void;
+  skippedCount: number;
+  onPlaySkipped: () => void;
+  onDismissSkipped: () => void;
 }
 
 export default function LectureList(props: LectureListProps) {
@@ -50,6 +54,9 @@ export default function LectureList(props: LectureListProps) {
             ))}
           </VodSortContext>
         </div>
+        {props.skippedCount > 0 && (
+          <SkippedWarning count={props.skippedCount} onPlay={props.onPlaySkipped} onDismiss={props.onDismissSkipped} />
+        )}
         <p className="flex shrink-0 flex-wrap justify-between gap-x-[8px] border-t border-[#d8d2ca] px-[16px] py-[14px] text-[14px] text-[#625a52]">
           {props.isFinished ? (
             <span className="font-bold text-[#1f5c36]">{t('doneWatching')}</span>

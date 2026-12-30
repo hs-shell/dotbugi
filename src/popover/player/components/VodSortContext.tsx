@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react';
-import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+  type Modifier,
+} from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 
 import type { Vod } from '@/types';
@@ -12,6 +20,10 @@ interface VodSortContextProps {
   children: ReactNode;
 }
 
+// 옆으로 끌리면 목록이 가로로 스크롤된다
+const verticalOnly: Modifier = ({ transform }) => ({ ...transform, x: 0 });
+const AUTO_SCROLL = { threshold: { x: 0, y: 0.2 } };
+
 export default function VodSortContext({ vods, onDragEnd, children }: VodSortContextProps) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -23,7 +35,13 @@ export default function VodSortContext({ vods, onDragEnd, children }: VodSortCon
   );
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      modifiers={[verticalOnly]}
+      autoScroll={AUTO_SCROLL}
+      onDragEnd={onDragEnd}
+    >
       <SortableContext items={vods.map(vodSortId)} strategy={verticalListSortingStrategy}>
         {children}
       </SortableContext>

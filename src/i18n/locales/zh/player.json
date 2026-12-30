@@ -55,5 +55,9 @@
     "refreshed": "已刷新，但没有剩余课程",
     "refreshFailed": "刷新失败，请重试",
     "noCourse": "没有显示的科目，请先检查第1项"
+  },
+  "skipped": {
+    "message": "当前课程上方的 {{count}} 个课程将被跳过",
+    "playNext": "接着播放"
   }
 }

@@ -91,4 +91,37 @@ describe('usePlaylist', () => {
     expect(result.current.playbackBaseTime).toBe(START);
     expect(result.current.currentVideoIndex).toBe(1);
   });
+
+  it('warns about lectures that end up above the playing one, and can play them next', async () => {
+    const result = await render();
+    await run(() => result.current.togglePlaying());
+    await run(() => result.current.handleDragEnd(drag(LIST[0], LIST[1])));
+    expect(titles(result.current.vods)).toEqual(['vod 2', 'vod 1', 'vod 3']);
+    expect(result.current.skippedCount).toBe(1);
+
+    await run(() => result.current.playSkippedNext());
+    expect(titles(result.current.vods)).toEqual(['vod 1', 'vod 2', 'vod 3']);
+    expect(result.current.currentVideoIndex).toBe(0);
+    expect(result.current.skippedCount).toBe(0);
+  });
+
+  it('does not warn before playing or about lectures already played', async () => {
+    const result = await render();
+    await run(() => result.current.handleDragEnd(drag(LIST[0], LIST[1])));
+    expect(result.current.skippedCount).toBe(0);
+
+    await run(() => result.current.togglePlaying());
+    await run(() => result.current.onNextVideo());
+    await run(() => result.current.handleDragEnd(drag(LIST[1], LIST[0])));
+    expect(result.current.skippedCount).toBe(0);
+  });
+
+  it('stops warning once dismissed', async () => {
+    const result = await render();
+    await run(() => result.current.togglePlaying());
+    await run(() => result.current.handleDragEnd(drag(LIST[2], LIST[0])));
+    expect(result.current.skippedCount).toBe(1);
+    await run(() => result.current.dismissSkipped());
+    expect(result.current.skippedCount).toBe(0);
+  });
 });
