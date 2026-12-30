@@ -27,8 +27,8 @@ function isBubbleDismissed(): boolean {
 export default function Dashboard() {
   const data = useDashboard();
   const setting = useDesignSetting();
-  const { place } = useDashboardPlace(setting);
-  // 사이드 패널을 쓰면 LMS 화면의 버튼·팝오버는 그리지 않는다. 데이터 불러오기와 배너는 그대로 둔다
+  const { place, open: panelOpen } = useDashboardPlace(setting);
+  // 사이드 패널을 쓰면 LMS 화면의 버튼·팝오버는 그리지 않는다. 데이터 불러오기와 배너, 알림은 그대로 둔다
   const design = place === 'page' ? setting : null;
   const newData = withUndated(data);
   const { notifications, dismissNotification, taskCount, remainingTime, isPending } = data;
@@ -147,6 +147,12 @@ export default function Dashboard() {
             <PopoverTrigger asChild>
               <NewTrigger data={newData} isOpen={isOpen} onClick={handleToggleOpen} />
             </PopoverTrigger>
+          )}
+          {place === 'side' && notifications.length > 0 && (
+            // 패널이 열려 있으면 패널에 뜬다. 닫을 때 지난 알림이 나오지 않게, 지우지 않고 숨겨 사라지는 시간을 흘려보낸다
+            <div className={`absolute bottom-0 right-0 w-max ${panelOpen ? 'hidden' : ''}`}>
+              <Notices notifications={notifications} onDismiss={dismissNotification} />
+            </div>
           )}
         </StickyPopoverTrigger>
         {/* 설정을 읽기 전에는 그리지 않는다. 다른 디자인이 잠깐 비치는 것을 막는다 */}
