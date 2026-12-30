@@ -4,18 +4,22 @@ import { useTranslation } from 'react-i18next';
 
 import { useDesignSetting } from '@/hooks/useDesignSetting';
 import { isLmsUrl } from '@/lib/lmsUrl';
+import { playerSizeStyle } from '@/lib/playerSize';
 import { playbackTimes } from '@/lib/playTime';
 import type { Vod } from '@/types';
 
 import { useFullscreen } from '../hooks/useFullscreen';
 import { useNow } from '../hooks/useNow';
+import { usePlayerSize } from '../hooks/usePlayerSize';
 import { usePlayerSound } from '../hooks/usePlayerSound';
 import { usePlaylist } from '../hooks/usePlaylist';
 import { useVideoControl } from '../hooks/useVideoControl';
 import EmptyPlayer from '../new/EmptyPlayer';
 import LectureList from '../new/LectureList';
 import LectureRail from '../new/LectureRail';
+import ListPane from '../new/ListPane';
 import PlayerControls from '../new/PlayerControls';
+import ResizeHandles from '../new/ResizeHandles';
 import StageMessage from '../new/StageMessage';
 import ClassicSidebar from './ClassicSidebar';
 import ClassicStageOverlay from './ClassicStageOverlay';
@@ -33,8 +37,6 @@ interface PlayerPopoverContentProps {
 
 const WIDTH = 'clamp(400px, 85vw, 900px)';
 const HEIGHT = 'clamp(400px, 80vh, 700px)';
-// 85vw 는 왼쪽 메뉴 폭을 모르므로 오른쪽에 남은 폭을 넘지 않게 한다. 360px 아래로는 조작부가 들어가지 않는다
-const FITTED_WIDTH = `min(${WIDTH}, max(360px, var(--radix-popover-content-available-width)))`;
 const EMPTY_WIDTH = 'min(440px, max(360px, var(--radix-popover-content-available-width)))';
 
 export default function PlayerPopoverContent({
@@ -51,6 +53,7 @@ export default function PlayerPopoverContent({
   const playlist = usePlaylist({ vods, setVods, isPlaying, setIsPlaying });
   const { currentVideoIndex, isDone } = playlist;
   const [isListOpen, setIsListOpen] = useState(true);
+  const { size, resize, saveSize } = usePlayerSize();
   const sound = usePlayerSound(isPlaying, isNew);
   const { setFrame, isFull, isRefused: isFullRefused, toggle: toggleFull, exit } = useFullscreen();
   const now = useNow();
@@ -83,7 +86,7 @@ export default function PlayerPopoverContent({
   // CJK 는 keep-all 이면 띄어쓰기가 없는 문장이 줄바꿈되지 않아 한국어에만 쓴다
   const newFrame = `dotbugi-new flex w-full flex-col overflow-hidden bg-white text-left text-[14px] leading-[1.4] text-[#26211c] tabular-nums [color-scheme:light] ${
     i18n.language === 'ko' ? '[word-break:keep-all]' : ''
-  } ${isFull ? 'h-full' : 'max-h-[inherit] rounded-[16px] shadow-2xl shadow-zinc-700'}`;
+  } ${vods.length > 0 ? 'h-full' : 'max-h-[inherit]'} ${isFull ? '' : 'rounded-[16px] shadow-2xl shadow-zinc-700'}`;
   const classicFrame =
     'bg-white rounded-3xl border-none shadow-2xl shadow-zinc-700 w-full h-full flex flex-col p-6 gap-4';
 
@@ -100,21 +103,29 @@ export default function PlayerPopoverContent({
           : 'opacity-0 invisible pointer-events-none z-[1001]'
       }`}
       style={
-        isNew
-          ? { width: vods.length === 0 ? EMPTY_WIDTH : FITTED_WIDTH, maxHeight: HEIGHT }
-          : { width: WIDTH, height: HEIGHT }
+        !isNew
+          ? { width: WIDTH, height: HEIGHT }
+          : vods.length > 0
+            ? playerSizeStyle(size)
+            : { width: EMPTY_WIDTH, maxHeight: 'calc(100vh - 16px)' }
       }
     >
       {/* 설정을 읽기 전에는 어느 디자인도 그리지 않는다 */}
       {design && (
         <div ref={setFrame} className={isNew ? newFrame : classicFrame}>
           {vods.length !== 0 ? (
-            <div className={isNew ? 'flex min-h-0 flex-1' : 'flex w-full overflow-hidden flex-1 min-h-0 space-x-4'}>
+            <div
+              className={
+                isNew
+                  ? 'flex min-h-0 flex-1 [container-type:inline-size]'
+                  : 'flex w-full overflow-hidden flex-1 min-h-0 space-x-4'
+              }
+            >
               <div className={isNew ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'w-2/3 shrink-0'}>
                 <div
                   className={
                     isNew
-                      ? `flex min-h-0 items-center justify-center bg-[#14110f] ${isFull ? 'flex-1' : 'aspect-video'}`
+                      ? 'flex min-h-0 flex-1 items-center justify-center bg-[#1f1a16] [container-type:size]'
                       : 'h-full w-full'
                   }
                 >
@@ -124,7 +135,7 @@ export default function PlayerPopoverContent({
                     isPlaying={isPlaying}
                     className={
                       isNew
-                        ? 'relative aspect-video max-h-full w-full bg-[#1f1a16]'
+                        ? 'relative aspect-video w-[min(100cqw,100cqh*16/9)]'
                         : `relative w-full h-full items-center justify-center rounded-xl ${!isPlaying && 'bg-black'}`
                     }
                     iframeClassName={
@@ -170,26 +181,27 @@ export default function PlayerPopoverContent({
                   onToggle={playlist.togglePlaying}
                   onDragEnd={playlist.handleDragEnd}
                 />
-              ) : isListOpen ? (
-                <LectureList
-                  vods={vods}
-                  currentVideoIndex={currentVideoIndex}
-                  now={now}
-                  totalLeft={times.totalLeft}
-                  isFinished={isDone && !isPlaying}
-                  onSelect={playlist.selectVideo}
-                  onDragEnd={playlist.handleDragEnd}
-                  skippedCount={playlist.skippedCount}
-                  onPlaySkipped={playlist.playSkippedNext}
-                  onDismissSkipped={playlist.dismissSkipped}
-                  onFold={() => setIsListOpen(false)}
-                />
               ) : (
-                <LectureRail
-                  vods={vods}
-                  currentVideoIndex={currentVideoIndex}
-                  onSelect={playlist.selectVideo}
-                  onUnfold={() => setIsListOpen(true)}
+                <ListPane
+                  isOpen={isListOpen}
+                  onToggle={() => setIsListOpen(!isListOpen)}
+                  list={
+                    <LectureList
+                      vods={vods}
+                      currentVideoIndex={currentVideoIndex}
+                      now={now}
+                      totalLeft={times.totalLeft}
+                      isFinished={isDone && !isPlaying}
+                      onSelect={playlist.selectVideo}
+                      onDragEnd={playlist.handleDragEnd}
+                      skippedCount={playlist.skippedCount}
+                      onPlaySkipped={playlist.playSkippedNext}
+                      onDismissSkipped={playlist.dismissSkipped}
+                    />
+                  }
+                  rail={
+                    <LectureRail vods={vods} currentVideoIndex={currentVideoIndex} onSelect={playlist.selectVideo} />
+                  }
                 />
               )}
             </div>
@@ -205,6 +217,7 @@ export default function PlayerPopoverContent({
           )}
         </div>
       )}
+      {isNew && vods.length > 0 && !isFull && <ResizeHandles onResize={resize} onEnd={saveSize} />}
     </PopoverContent>
   );
 }
