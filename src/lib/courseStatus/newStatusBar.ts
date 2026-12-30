@@ -20,7 +20,7 @@ function span(text: string, style: string) {
 }
 
 /** 강의 페이지 상단 배너 (새 디자인) */
-export function createNewStatusBar(state: StatusBarState, onRetry: () => void): HTMLElement {
+export function createNewStatusBar(state: StatusBarState, onRetry: () => void, notice?: string): HTMLElement {
   ensurePageStyle();
   const bar = document.createElement('div');
   bar.setAttribute('role', 'status');
@@ -37,7 +37,7 @@ export function createNewStatusBar(state: StatusBarState, onRetry: () => void): 
       )
     );
   }
-  bar.append(span(t(state === 'loading' ? 'loading' : 'title'), 'padding:0 14px;'));
+  bar.append(span(notice ?? t(state === 'loading' ? 'loading' : 'title'), 'padding:0 14px;'));
 
   if (state === 'loading') {
     const run = document.createElement('span');
@@ -46,7 +46,7 @@ export function createNewStatusBar(state: StatusBarState, onRetry: () => void): 
     run.style.cssText = 'position:absolute;left:0;bottom:0;width:30%;height:3px;background:#e39a94;';
     bar.append(run);
   }
-  if (state === 'error') {
+  if (state === 'error' && !notice) {
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.textContent = t('retry');

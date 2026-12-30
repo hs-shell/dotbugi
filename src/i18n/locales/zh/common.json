@@ -76,6 +76,12 @@
       "error": "刷新失败"
     }
   },
+  "materials": {
+    "download": "下载{{count}}个资料",
+    "progress": "资料 {{index}}/{{total}}",
+    "saved": "已保存{{count}}个资料",
+    "partial": "{{total}}个资料中{{failed}}个下载失败"
+  },
   "vodDownload": {
     "button": "下载课程",
     "started": "下载中…",
@@ -227,6 +233,7 @@
     "eventsDeleted": "删除{{count}}个日程",
     "eventsLeft": "{{total}}个日程中剩余{{failed}}个",
     "downloads": "下载{{count}}个课程",
-    "downloadsPartial": "下载{{total}}个课程中{{failed}}个"
+    "downloadsPartial": "下载{{total}}个课程中{{failed}}个",
+    "materialsPartial": "下载{{total}}个资料中{{failed}}个"
   }
 }

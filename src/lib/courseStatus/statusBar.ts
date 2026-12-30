@@ -17,30 +17,35 @@ const STATUS_BAR_STYLES: Record<string, { bg: string; text: string }> = {
 export type StatusBarState = 'loading' | 'success' | 'error';
 
 let hideTimer: ReturnType<typeof setTimeout> | undefined;
-let shown: { state: StatusBarState; onRetry?: () => void } | null = null;
+let shown: { state: StatusBarState; onRetry?: () => void; notice?: string } | null = null;
+const NOTICE_DURATION_MS = 4000;
 
 // 디자인이 바뀌면 구조가 달라 지우고 다시 만든다
 onPageDesignChange(() => {
   if (!shown) return;
-  const { state, onRetry } = shown;
+  const { state, onRetry, notice } = shown;
   hideStatusBar();
   document.getElementById(STATUS_BAR_ID)?.remove();
-  showStatusBar(state, onRetry);
+  showStatusBar(state, onRetry, notice);
 });
 
 /** 새 디자인: 상단에 뜨는 배너. 실패는 다시 시도를 누를 때까지 남는다 */
-function showNewStatusBar(state: StatusBarState, onRetry?: () => void) {
+function showNewStatusBar(state: StatusBarState, onRetry?: () => void, notice?: string) {
   clearTimeout(hideTimer);
   document.getElementById(STATUS_BAR_ID)?.remove();
-  const bar = createNewStatusBar(state, () => onRetry?.());
+  const bar = createNewStatusBar(state, () => onRetry?.(), notice);
   bar.id = STATUS_BAR_ID;
   document.body.appendChild(bar);
-  if (state === 'success') hideTimer = setTimeout(hideStatusBar, 2000);
+  if (notice) hideTimer = setTimeout(hideStatusBar, NOTICE_DURATION_MS);
+  else if (state === 'success') hideTimer = setTimeout(hideStatusBar, 2000);
 }
 
-export function showStatusBar(state: StatusBarState, onRetry?: () => void) {
-  shown = { state, onRetry };
-  if (isNewDesign()) return showNewStatusBar(state, onRetry);
+/** notice 를 주면 상태 문구 대신 그 글을 잠깐 보인다 (다시 시도 없음) */
+export function showStatusBar(state: StatusBarState, onRetry?: () => void, notice?: string) {
+  shown = { state, onRetry, notice };
+  if (isNewDesign()) return showNewStatusBar(state, onRetry, notice);
+  // 앞서 뜬 바의 타이머가 이번 것을 일찍 지우지 않게 한다
+  clearTimeout(hideTimer);
 
   let bar = document.getElementById(STATUS_BAR_ID);
   if (!bar) {
@@ -61,7 +66,7 @@ export function showStatusBar(state: StatusBarState, onRetry?: () => void) {
   bar.style.color = text;
   bar.style.height = `${STATUS_BAR_HEIGHT}px`;
   bar.style.opacity = '1';
-  bar.textContent = t(`courseStatus.bar.${state}`);
+  bar.textContent = notice ?? t(`courseStatus.bar.${state}`);
 
   const navbar = document.querySelector<HTMLElement>('.navbar-fixed-top');
   if (navbar) {
@@ -69,7 +74,7 @@ export function showStatusBar(state: StatusBarState, onRetry?: () => void) {
     navbar.style.top = `${STATUS_BAR_HEIGHT}px`;
   }
 
-  if (state !== 'loading') hideTimer = setTimeout(hideStatusBar, 2000);
+  if (state !== 'loading') hideTimer = setTimeout(hideStatusBar, notice ? NOTICE_DURATION_MS : 2000);
 }
 
 export function hideStatusBar() {

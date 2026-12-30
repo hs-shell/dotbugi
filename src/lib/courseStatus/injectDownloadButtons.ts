@@ -8,7 +8,7 @@ const VOD_ACTIVITY_SELECTOR = 'li.modtype_vod .activityinstance';
 // 이름에서 뺄 것: 화면낭독기용 유형 문구와 돋부기가 붙인 배지·표시
 const NON_TITLE_SELECTOR = `.accesshide, [data-dotbugi-status], [data-dotbugi-current-week], [data-dotbugi-weekly-debug], [${DOWNLOAD_HOST_ATTR}]`;
 
-function cleanText(el: Element | null | undefined): string {
+export function cleanText(el: Element | null | undefined): string {
   if (!el) return '';
   const clone = el.cloneNode(true) as Element;
   clone.querySelectorAll(NON_TITLE_SELECTOR).forEach((child) => child.remove());

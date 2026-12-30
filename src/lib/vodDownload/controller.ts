@@ -64,8 +64,13 @@ function warnBeforeUnload(event: BeforeUnloadEvent) {
 
 type SaveResult = Extract<VodDownloadResult, 'done' | 'cancelled' | 'failed' | 'encrypted'>;
 
+/** 영상이든 자료든 받는 중인지 */
+export function isDownloading(): boolean {
+  return active !== null;
+}
+
 // 여러 개를 받을 때도 처음부터 끝까지 하나의 진행 중 상태로 둔다 — 그 사이 다른 버튼은 busy
-async function holdActive<T>(task: (signal: AbortSignal) => Promise<T>): Promise<T> {
+export async function holdActive<T>(task: (signal: AbortSignal) => Promise<T>): Promise<T> {
   const controller = new AbortController();
   active = controller;
   window.addEventListener('beforeunload', warnBeforeUnload);

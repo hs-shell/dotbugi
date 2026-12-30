@@ -76,6 +76,12 @@
       "error": "更新に失敗しました"
     }
   },
+  "materials": {
+    "download": "資料{{count}}件をダウンロード",
+    "progress": "資料 {{index}}/{{total}}",
+    "saved": "資料{{count}}件を保存しました",
+    "partial": "資料{{total}}件中{{failed}}件のダウンロードに失敗しました"
+  },
   "vodDownload": {
     "button": "講義をダウンロード",
     "started": "ダウンロード中…",
@@ -227,6 +233,7 @@
     "eventsDeleted": "予定{{count}}件を削除",
     "eventsLeft": "予定{{total}}件中{{failed}}件が残っています",
     "downloads": "講義{{count}}件のダウンロード",
-    "downloadsPartial": "講義{{total}}件中{{failed}}件のダウンロード"
+    "downloadsPartial": "講義{{total}}件中{{failed}}件のダウンロード",
+    "materialsPartial": "資料{{total}}件中{{failed}}件のダウンロード"
   }
 }
