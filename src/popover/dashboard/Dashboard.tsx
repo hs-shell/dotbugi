@@ -7,6 +7,8 @@ import InfoBubble from './components/InfoBubble';
 import NotificationBubble from './components/NotificationBubble';
 import ClassicDashboard from './ClassicDashboard';
 import NewPopover from './new/NewPopover';
+import NewTrigger from './new/NewTrigger';
+import Notices from './new/Notices';
 import { useDashboard } from '@/hooks/useDashboard';
 import { useDesignSetting } from '@/hooks/useDesignSetting';
 
@@ -70,37 +72,61 @@ export default function Dashboard() {
     localStorage.setItem(BUBBLE_DISMISS_KEY, Date.now().toString());
   };
 
-  const showBubble = !isOpen && !bubbleDismissed && !bubbleHiddenByOpen && !isPending;
+  // 새 디자인은 말풍선 대신 버튼의 배지로 알린다
+  const showBubble = design === 'classic' && !isOpen && !bubbleDismissed && !bubbleHiddenByOpen && !isPending;
 
-  const bubbles = isOpen && notifications.length > 0 && (
-    <div className="absolute bottom-full left-0 right-0 mb-2 flex flex-col gap-2">
-      <NotificationBubble notifications={notifications} onDismiss={dismissNotification} />
+  // 설정을 읽기 전에는 어느 쪽 알림도 그리지 않는다
+  const NoticeList = design === 'new' ? Notices : design === 'classic' ? NotificationBubble : null;
+  const noticeList = NoticeList && notifications.length > 0 && (
+    <NoticeList notifications={notifications} onDismiss={dismissNotification} />
+  );
+
+  const bubbles = isOpen && noticeList && (
+    <div
+      className={
+        design === 'new'
+          ? 'absolute bottom-full left-0 right-0 mb-2 flex flex-col items-end'
+          : 'absolute bottom-full left-0 right-0 mb-2 flex flex-col gap-2'
+      }
+    >
+      {noticeList}
     </div>
   );
 
   return (
     <>
       <Popover open={isOpen}>
-        <StickyPopoverTrigger>
+        <StickyPopoverTrigger offset={design === 'new' ? 24 : 20}>
           {!isOpen && (
-            <div className="absolute bottom-full right-0 mb-2 flex flex-col items-end gap-2">
-              {!notifHiddenByOpen && notifications.length > 0 && (
-                <NotificationBubble notifications={notifications} onDismiss={dismissNotification} />
-              )}
+            <div
+              className={
+                design === 'new'
+                  ? 'absolute bottom-full right-0 mb-[16px] w-max'
+                  : 'absolute bottom-full right-0 mb-2 flex flex-col items-end gap-2'
+              }
+            >
+              {!notifHiddenByOpen && noticeList}
               {showBubble && (
                 <InfoBubble taskCount={taskCount} remainingTime={remainingTime} onDismiss={handleDismissBubble} />
               )}
             </div>
           )}
-          <PopoverTrigger asChild className="transition-all duration-1000 justify-self-end">
-            <img
-              src={isOpen ? exit : icon}
-              onClick={handleToggleOpen}
-              draggable={false}
-              className="rounded-2xl w-32 h-32 shadow-2xl shadow-zinc-900 cursor-pointer"
-              alt={isOpen ? 'Close' : 'Open'}
-            />
-          </PopoverTrigger>
+          {design === 'classic' && (
+            <PopoverTrigger asChild className="transition-all duration-1000 justify-self-end">
+              <img
+                src={isOpen ? exit : icon}
+                onClick={handleToggleOpen}
+                draggable={false}
+                className="rounded-2xl w-32 h-32 shadow-2xl shadow-zinc-900 cursor-pointer"
+                alt={isOpen ? 'Close' : 'Open'}
+              />
+            </PopoverTrigger>
+          )}
+          {design === 'new' && (
+            <PopoverTrigger asChild>
+              <NewTrigger data={data} isOpen={isOpen} onClick={handleToggleOpen} />
+            </PopoverTrigger>
+          )}
         </StickyPopoverTrigger>
         {/* 설정을 읽기 전에는 그리지 않는다. 다른 디자인이 잠깐 비치는 것을 막는다 */}
         {design === 'classic' && <ClassicDashboard data={data} bubbles={bubbles} />}

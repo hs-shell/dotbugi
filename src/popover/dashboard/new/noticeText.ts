@@ -1,0 +1,42 @@
+import type { Notification } from '@/popover/dashboard/components/NotificationBubble';
+
+export type NoticeTag = 'done' | 'failed' | 'expired';
+
+interface NoticeText {
+  tag: NoticeTag | null;
+  key: string;
+  params?: Record<string, string | number>;
+}
+
+/** 이전 디자인의 문구 키를 새 디자인의 "상태 + 무엇" 문구로 바꾼다 */
+const NOTICES: Record<string, [NoticeTag | null, string]> = {
+  refreshing: [null, 'refreshing'],
+  refreshSuccess: ['done', 'refresh'],
+  'autoRefresh.banner.error': ['failed', 'refresh'],
+  'courses.adding': [null, 'courseAdding'],
+  'courses.added': ['done', 'courseAdd'],
+  'courses.removed': ['done', 'courseRemove'],
+  'calendar.syncing': [null, 'syncing'],
+  'calendar.syncSuccess': ['done', 'eventsAdded'],
+  'calendar.syncNoNew': [null, 'noNewEvents'],
+  'calendar.syncPartial': ['failed', 'eventsPartial'],
+  'calendar.syncFailed': ['failed', 'eventsFailed'],
+  'calendar.tokenExpired': ['expired', 'calendarLogin'],
+  'vodDownload.started': [null, 'downloading'],
+  'vodDownload.done': ['done', 'download'],
+  'vodDownload.cancelled': [null, 'downloadCancelled'],
+  'vodDownload.busy': [null, 'downloadBusy'],
+  'vodDownload.failed': ['failed', 'download'],
+  'vodDownload.encrypted': ['failed', 'encrypted'],
+  'vodDownload.unsupported': ['failed', 'unsupported'],
+};
+
+export function toNoticeText({ messageKey, messageParams }: Notification): NoticeText {
+  const [tag, name] = NOTICES[messageKey];
+  // "일정 5개 중 1개" 의 전체 수는 더한 값이다
+  const params =
+    messageKey === 'calendar.syncPartial'
+      ? { ...messageParams, total: Number(messageParams?.added) + Number(messageParams?.failed) }
+      : messageParams;
+  return { tag, key: `notice.${name}`, params };
+}

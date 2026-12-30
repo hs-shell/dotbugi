@@ -154,6 +154,56 @@
       "loading": "情報を読み込み中...",
       "success": "情報の読み込み完了",
       "error": "情報の読み込みに失敗しました"
+    },
+    "tag": {
+      "attended": "出席",
+      "absent": "欠席",
+      "unwatched": "未視聴",
+      "watching": "視聴中 {{percent}}%",
+      "assignDone": "提出済み",
+      "assignTodo": "未提出",
+      "assignClosed": "未提出 · 締切",
+      "quizDone": "受験済み",
+      "quizTodo": "未受験",
+      "quizClosed": "未受験 · 締切",
+      "hidden": "非表示",
+      "thisWeek": "今週",
+      "goToThisWeek": "今週へ移動",
+      "daysLeft": "残り{{days}}日",
+      "hoursLeft": "残り{{hours}}時間",
+      "minutesLeft": "残り{{minutes}}分"
+    },
+    "banner": {
+      "loading": "講義情報を読み込み中",
+      "title": "講義情報の読み込み",
+      "done": "完了",
+      "failed": "失敗",
+      "retry": "再試行"
     }
+  },
+  "notice": {
+    "tag": {
+      "done": "完了",
+      "failed": "失敗",
+      "expired": "期限切れ"
+    },
+    "retry": "再試行",
+    "refreshing": "更新中",
+    "refresh": "更新",
+    "courseAdding": "{{name}}を追加中",
+    "courseAdd": "{{name}}の追加",
+    "courseRemove": "{{name}}の削除",
+    "syncing": "カレンダーに追加中",
+    "eventsAdded": "予定{{count}}件を追加",
+    "noNewEvents": "追加する新しい予定はありません",
+    "eventsPartial": "予定{{total}}件中{{failed}}件",
+    "eventsFailed": "予定{{failed}}件の追加",
+    "calendarLogin": "カレンダーのログイン",
+    "downloading": "講義をダウンロード中",
+    "download": "講義のダウンロード",
+    "downloadCancelled": "ダウンロードをキャンセルしました",
+    "downloadBusy": "別の講義をダウンロード中です",
+    "encrypted": "暗号化された動画",
+    "unsupported": "非対応のブラウザ"
   }
 }

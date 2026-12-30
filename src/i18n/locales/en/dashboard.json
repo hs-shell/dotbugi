@@ -109,5 +109,16 @@
     "saved": "Saved",
     "starTitle": "Our fee is\njust one star",
     "starAction": "Star us on GitHub"
+  },
+  "trigger": {
+    "open": "Open Dotbugi",
+    "openWithCount": "Open Dotbugi, {{count}} to do",
+    "close": "Close Dotbugi",
+    "count": "{{count}}",
+    "done": "Done"
+  },
+  "courseToggle": {
+    "show": "Show",
+    "aria": "Show {{course}}"
   }
 }

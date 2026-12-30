@@ -13,6 +13,7 @@ import { relayConnectRequest } from '@/lib/mcpConnect/relayConnectRequest';
 import { loadAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
+import { startPageDesign } from '@/lib/pageDesign';
 
 const HANSUNG_URL = 'https://learn.hansung.ac.kr/';
 const footer = document.getElementById('page-footer');
@@ -22,6 +23,9 @@ const leftMenus = document.getElementsByClassName('left-menus');
 relayConnectRequest();
 
 const url = window.location.href;
+
+// 페이지에 넣는 요소는 설정을 읽은 뒤에 그려 다른 디자인이 잠깐 비치지 않게 한다
+const designReady = url.startsWith(HANSUNG_URL) ? startPageDesign() : Promise.resolve();
 
 if (footer && url === HANSUNG_URL) {
   injectCourseToggles();
@@ -66,12 +70,12 @@ const isCoursePage = url.includes('/course/view.php?id=') && url.startsWith(HANS
 
 // 강의 페이지에서 트래킹 상태 배지 주입
 if (isCoursePage) {
-  injectCourseStatus();
+  designReady.then(injectCourseStatus);
 }
 
 // 대시보드·강의 페이지는 각자 배너를 띄운다. 그 밖의 페이지에서는 메인 페이지로 가서 새로고침한다
 if (url !== HANSUNG_URL && !isCoursePage && url.startsWith(HANSUNG_URL)) {
-  loadAutoRefresh().then((enabled) => {
+  Promise.all([loadAutoRefresh(), designReady]).then(([enabled]) => {
     if (enabled) return;
     renderAutoRefreshBanner(getLastRequestTime(), 'idle', () => {
       sessionStorage.setItem(REFRESH_REQUEST_KEY, '1');

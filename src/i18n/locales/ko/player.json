@@ -24,5 +24,12 @@
   "totalLeft": "전체 {{left}} 남음",
   "hoursMinutes": "{{hours}}시간 {{minutes}}분",
   "minutesOnly": "{{minutes}}분",
-  "progress": "재생 위치"
+  "progress": "재생 위치",
+  "button": {
+    "name": "돋부기 플레이어",
+    "playing": "재생 중",
+    "count": "{{count}}개",
+    "shortIdle": "강의",
+    "shortPlaying": "재생"
+  }
 }

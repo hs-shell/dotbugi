@@ -24,5 +24,12 @@
   "totalLeft": "总计剩余{{left}}",
   "hoursMinutes": "{{hours}}小时{{minutes}}分钟",
   "minutesOnly": "{{minutes}}分钟",
-  "progress": "播放位置"
+  "progress": "播放位置",
+  "button": {
+    "name": "Dotbugi 播放器",
+    "playing": "播放中",
+    "count": "{{count}}个",
+    "shortIdle": "课程",
+    "shortPlaying": "播放"
+  }
 }

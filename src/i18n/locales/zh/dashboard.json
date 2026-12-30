@@ -107,5 +107,16 @@
     "saved": "已保存",
     "starTitle": "调查费\n一颗星就够了",
     "starAction": "在 GitHub 上加星"
+  },
+  "trigger": {
+    "open": "打开 Dotbugi",
+    "openWithCount": "打开 Dotbugi，还有{{count}}项",
+    "close": "关闭 Dotbugi",
+    "count": "{{count}}项",
+    "done": "完成"
+  },
+  "courseToggle": {
+    "show": "显示",
+    "aria": "显示{{course}}"
   }
 }

@@ -107,5 +107,16 @@
     "saved": "저장됨",
     "starTitle": "수사비는\n별 하나면 됩니다",
     "starAction": "GitHub에 별 남기기"
+  },
+  "trigger": {
+    "open": "돋부기 열기",
+    "openWithCount": "돋부기 열기, 남은 일 {{count}}개",
+    "close": "돋부기 닫기",
+    "count": "{{count}}개",
+    "done": "완료"
+  },
+  "courseToggle": {
+    "show": "표시",
+    "aria": "{{course}} 표시"
   }
 }

@@ -91,7 +91,7 @@ describe('강의 상세 페이지 — 페이지 이동 시 중단', () => {
 
     expect(scrapeCourseData).toHaveBeenCalled();
     expect(saveCourseData).not.toHaveBeenCalled();
-    expect(showStatusBar).not.toHaveBeenCalledWith('error');
+    expect(showStatusBar).not.toHaveBeenCalledWith('error', expect.any(Function));
     expect(hideStatusBar).toHaveBeenCalled();
   });
 });
@@ -153,7 +153,7 @@ describe('강의 상세 페이지 — 자동 새로고침 켜짐', () => {
     vi.mocked(scrapeCourseData).mockRejectedValue(new Error('500'));
     await injectCourseStatus();
     await flush();
-    expect(showStatusBar).toHaveBeenLastCalledWith('error');
+    expect(showStatusBar).toHaveBeenLastCalledWith('error', expect.any(Function));
   });
 
   it('뒤로/앞으로 이동이고 캐시가 유효하면 저장 데이터만 보여 주고 다시 조회하지 않는다', async () => {

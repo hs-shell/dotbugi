@@ -24,5 +24,12 @@
   "totalLeft": "{{left}} left in total",
   "hoursMinutes": "{{hours}} h {{minutes}} min",
   "minutesOnly": "{{minutes}} min",
-  "progress": "Playback position"
+  "progress": "Playback position",
+  "button": {
+    "name": "Dotbugi Player",
+    "playing": "Playing",
+    "count": "{{count}}",
+    "shortIdle": "Videos",
+    "shortPlaying": "Playing"
+  }
 }

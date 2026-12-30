@@ -1,0 +1,89 @@
+import { X } from 'lucide-react';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { Notification } from '@/popover/dashboard/components/NotificationBubble';
+
+import { toNoticeText, type NoticeTag } from './noticeText';
+
+const AUTO_DISMISS_MS = 4000;
+
+const TAG_COLORS: Record<NoticeTag, string> = {
+  done: 'bg-[#dcebe0] text-[#1f5c36]',
+  failed: 'bg-[#7b2f31] text-white',
+  expired: 'bg-[#7b2f31] text-white',
+};
+
+interface NoticesProps {
+  notifications: Notification[];
+  onDismiss: (id: string) => void;
+}
+
+/** 새 디자인의 알림. 돋부기 버튼 위에 오른쪽으로 맞춰 쌓는다 */
+export default function Notices({ notifications, onDismiss }: NoticesProps) {
+  return (
+    <div className="flex w-max flex-col items-end gap-[6px]">
+      {notifications.map((n) => (
+        <NoticeItem key={n.id} notification={n} onDismiss={onDismiss} />
+      ))}
+    </div>
+  );
+}
+
+function NoticeItem({ notification, onDismiss }: { notification: Notification; onDismiss: (id: string) => void }) {
+  const { t, i18n } = useTranslation('common');
+  const { id, type, autoDismiss, retry, action } = notification;
+
+  useEffect(() => {
+    // 다시 시도가 있는 알림은 누를 때까지 남긴다
+    if (!autoDismiss || retry) return;
+    const timer = setTimeout(() => onDismiss(id), AUTO_DISMISS_MS);
+    return () => clearTimeout(timer);
+  }, [id, autoDismiss, retry, onDismiss]);
+
+  const { tag, key, params } = toNoticeText(notification);
+  const button = retry
+    ? {
+        label: t('notice.retry'),
+        onClick: () => {
+          onDismiss(id);
+          retry();
+        },
+      }
+    : action && { label: t(action.labelKey), onClick: action.onClick };
+
+  return (
+    <div
+      role="status"
+      className={`relative inline-flex h-[40px] max-w-[340px] items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
+    >
+      {tag && (
+        <span className={`flex shrink-0 items-center self-stretch px-[11px] font-bold ${TAG_COLORS[tag]}`}>
+          {t(`notice.tag.${tag}`)}
+        </span>
+      )}
+      <span className="truncate px-[14px] py-[2px]">{t(key, params)}</span>
+      {button && (
+        <button
+          type="button"
+          onClick={button.onClick}
+          className="h-[38px] shrink-0 cursor-pointer border-0 bg-transparent pl-0 pr-[14px] font-bold text-white underline underline-offset-[3px] outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
+        >
+          {button.label}
+        </button>
+      )}
+      {/* 저절로 사라지지 않는 알림 중 로그인 만료는 다시 로그인할 때까지 남긴다 */}
+      {retry && (
+        <button
+          type="button"
+          aria-label={t('close')}
+          onClick={() => onDismiss(id)}
+          className="flex h-[38px] w-[36px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-solid border-[#625a52] bg-transparent p-0 text-white outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
+        >
+          <X aria-hidden size={16} strokeWidth={2} />
+        </button>
+      )}
+      {type === 'loading' && <span aria-hidden className="dotbugi-run absolute bottom-0 h-[3px] bg-[#e39a94]" />}
+    </div>
+  );
+}

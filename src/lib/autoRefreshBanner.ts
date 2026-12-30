@@ -1,4 +1,6 @@
 import i18n from '@/i18n';
+import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
+import { ensurePageStyle, PAGE_RESET } from '@/lib/pageStyle';
 
 const BANNER_ID = 'dotbugi-auto-refresh-banner';
 const BANNER_HEIGHT = 36;
@@ -37,25 +39,46 @@ function shiftPage(offset: number) {
   document.body.style.marginTop = offset ? `${offset}px` : '';
 }
 
+const bannerStyle = () =>
+  isNewDesign()
+    ? `${PAGE_RESET}
+      position:fixed;top:0;left:0;right:0;z-index:99999;height:${BANNER_HEIGHT}px;
+      display:flex;align-items:center;justify-content:center;gap:8px;white-space:pre;
+      font-size:13px;line-height:1;font-weight:500;background:#26211c;color:#ffffff;
+    `
+    : `
+      position:fixed;top:0;left:0;right:0;z-index:99999;height:${BANNER_HEIGHT}px;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      font-size:13px;font-weight:500;background:${BANNER_BG};color:${BANNER_TEXT};
+    `;
+
+const linkStyle = () =>
+  isNewDesign()
+    ? `${PAGE_RESET}font-size:13px;line-height:1;font-weight:700;color:#ffffff;
+      text-decoration:underline;text-underline-offset:3px;cursor:pointer;`
+    : `color:${BANNER_TEXT};text-decoration:underline;font-weight:700;cursor:pointer;`;
+
+// 디자인이 바뀌면 마지막 내용으로 다시 그린다
+let repaint: (() => void) | null = null;
+onPageDesignChange(() => repaint?.());
+
 /** 자동 새로고침이 꺼져 있을 때 상단에 계속 띄우는 배너. 다시 부르면 내용만 바꾼다 */
 export function renderAutoRefreshBanner(
   lastRefreshedAt: number | null,
   state: AutoRefreshBannerState,
   onRefresh: () => void
 ) {
+  repaint = () => renderAutoRefreshBanner(lastRefreshedAt, state, onRefresh);
   let banner = document.getElementById(BANNER_ID);
   if (!banner) {
     banner = document.createElement('div');
     banner.id = BANNER_ID;
     banner.setAttribute('role', 'status');
-    banner.style.cssText = `
-      position:fixed;top:0;left:0;right:0;z-index:99999;height:${BANNER_HEIGHT}px;
-      display:flex;align-items:center;justify-content:center;gap:8px;
-      font-size:13px;font-weight:500;background:${BANNER_BG};color:${BANNER_TEXT};
-    `;
     document.body.appendChild(banner);
     shiftPage(BANNER_HEIGHT);
   }
+  ensurePageStyle();
+  banner.style.cssText = bannerStyle();
 
   const parts = [
     t('autoRefresh.banner.off'),
@@ -77,7 +100,8 @@ export function renderAutoRefreshBanner(
   const link = document.createElement('a');
   link.href = '#';
   link.textContent = t('autoRefresh.banner.refresh');
-  link.style.cssText = `color:${BANNER_TEXT};text-decoration:underline;font-weight:700;cursor:pointer;`;
+  link.style.cssText = linkStyle();
+  if (isNewDesign()) link.setAttribute('data-dotbugi-focus', '');
   link.addEventListener('click', (e) => {
     e.preventDefault();
     onRefresh();
@@ -86,6 +110,7 @@ export function renderAutoRefreshBanner(
 }
 
 export function removeAutoRefreshBanner() {
+  repaint = null;
   const banner = document.getElementById(BANNER_ID);
   if (!banner) return;
   banner.remove();

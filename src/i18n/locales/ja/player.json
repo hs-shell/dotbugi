@@ -24,5 +24,12 @@
   "totalLeft": "全体で残り{{left}}",
   "hoursMinutes": "{{hours}}時間{{minutes}}分",
   "minutesOnly": "{{minutes}}分",
-  "progress": "再生位置"
+  "progress": "再生位置",
+  "button": {
+    "name": "Dotbugiプレーヤー",
+    "playing": "再生中",
+    "count": "{{count}}件",
+    "shortIdle": "講義",
+    "shortPlaying": "再生"
+  }
 }

@@ -35,6 +35,7 @@ export function useRefreshNotice(
           type: 'error',
           messageKey: 'autoRefresh.banner.error',
           autoDismiss: true,
+          retry: () => refreshCourseData(),
         });
       } else if (refreshTime !== refreshTimeAtStartRef.current) {
         updateNotification(refreshNotifRef.current, {
@@ -46,8 +47,9 @@ export function useRefreshNotice(
         // 페이지 이동으로 중단되면 오류도 새 새로고침 시각도 없다. 성공으로 알리지 않고 알림만 치운다
         dismissNotification(refreshNotifRef.current);
       }
-      refreshNotifRef.current = null;
+      // 남아 있는 실패 알림은 다음 새로고침이 시작할 때 치운다
+      if (!isError) refreshNotifRef.current = null;
     }
     prevIsPendingRef.current = isPending;
-  }, [isPending, isError, refreshTime, pushNotification, dismissNotification, updateNotification]);
+  }, [isPending, isError, refreshTime, refreshCourseData, pushNotification, dismissNotification, updateNotification]);
 }

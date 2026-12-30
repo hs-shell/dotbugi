@@ -26,6 +26,8 @@ interface PlayerPopoverContentProps {
   setIsPlaying: Dispatch<SetStateAction<boolean>>;
   vods: Vod[];
   setVods: Dispatch<SetStateAction<Vod[]>>;
+  /** 지금 순번과 그 영상의 진행률 (메뉴 버튼 표시용) */
+  onProgress: (progress: { index: number; percent: number }) => void;
 }
 
 const WIDTH = 'clamp(400px, 85vw, 900px)';
@@ -39,6 +41,7 @@ export default function PlayerPopoverContent({
   setIsPlaying,
   vods,
   setVods,
+  onProgress,
 }: PlayerPopoverContentProps) {
   const { t, i18n } = useTranslation('player');
   const design = useDesignSetting();
@@ -70,6 +73,12 @@ export default function PlayerPopoverContent({
     position,
     hasVideoInfo ? time.duration : 0
   );
+
+  // 1% 단위로만 올려 불필요한 렌더를 줄인다
+  const percent = times.length > 0 ? Math.min(100, Math.floor((position / times.length) * 100)) : 0;
+  useEffect(() => {
+    onProgress({ index: currentVideoIndex, percent });
+  }, [currentVideoIndex, percent, onProgress]);
 
   // CJK 는 keep-all 이면 띄어쓰기가 없는 문장이 줄바꿈되지 않아 한국어에만 쓴다
   const newFrame = `dotbugi-new flex w-full flex-col overflow-hidden bg-white text-left text-[14px] leading-[1.4] text-[#26211c] tabular-nums [color-scheme:light] ${

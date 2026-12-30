@@ -107,5 +107,16 @@
     "saved": "保存しました",
     "starTitle": "調査費は\n星ひとつで十分です",
     "starAction": "GitHubでスターを付ける"
+  },
+  "trigger": {
+    "open": "Dotbugiを開く",
+    "openWithCount": "Dotbugiを開く、残り{{count}}件",
+    "close": "Dotbugiを閉じる",
+    "count": "{{count}}件",
+    "done": "完了"
+  },
+  "courseToggle": {
+    "show": "表示",
+    "aria": "{{course}}を表示"
   }
 }

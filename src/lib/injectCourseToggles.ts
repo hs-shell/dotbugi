@@ -1,3 +1,5 @@
+import { createNewCourseToggle } from '@/lib/newCourseToggle';
+import { isNewDesign, isPageDesignLoading, onPageDesignChange } from '@/lib/pageDesign';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
 
@@ -53,24 +55,50 @@ export function injectCourseToggles() {
         const courseId = new URL(link.href).searchParams.get('id');
         if (!courseId) return;
 
-        const isTracked = trackedSet.has(courseId);
-        const toggle = createToggleElement(isTracked);
-        toggle.setAttribute(TOGGLE_ATTR, courseId);
-
-        toggle.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          handleToggle(toggle, courseId);
-        });
-
         const courseBox = li.querySelector('.course_box');
         if (courseBox) {
           (courseBox as HTMLElement).style.position = 'relative';
-          courseBox.appendChild(toggle);
+          const courseTitle = allCourses.find((c) => c.courseId === courseId)?.courseTitle ?? '';
+          mountToggle(courseBox, courseId, courseTitle, trackedSet.has(courseId));
         }
       });
     });
   });
+}
+
+/** 지금 디자인의 토글을 붙이고, 디자인이 바뀌면 바꿔 끼운다 */
+function mountToggle(courseBox: Element, courseId: string, courseTitle: string, initial: boolean) {
+  let isTracked = initial;
+  let element: HTMLElement | null = null;
+
+  const toggle = (onSaved: (tracked: boolean) => void) =>
+    handleToggle(courseId, (tracked) => {
+      isTracked = tracked;
+      onSaved(tracked);
+    });
+
+  const createClassic = () => {
+    const btn = createToggleElement(isTracked);
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggle((tracked) => updateToggleVisual(btn, tracked));
+    });
+    return btn;
+  };
+
+  const paint = () => {
+    if (isPageDesignLoading()) return;
+    const next = isNewDesign()
+      ? createNewCourseToggle(courseTitle, isTracked, () => toggle(() => {}))
+      : createClassic();
+    next.setAttribute(TOGGLE_ATTR, courseId);
+    if (element) element.replaceWith(next);
+    else courseBox.appendChild(next);
+    element = next;
+  };
+  paint();
+  onPageDesignChange(paint);
 }
 
 function createToggleElement(isTracked: boolean): HTMLElement {
@@ -112,7 +140,7 @@ function updateToggleVisual(toggle: HTMLElement, isTracked: boolean) {
   toggle.title = isTracked ? 'Tracking' : 'Not tracking';
 }
 
-function handleToggle(toggle: HTMLElement, courseId: string) {
+function handleToggle(courseId: string, onSaved: (isTracked: boolean) => void) {
   loadDataFromStorage<string[]>('trackedCourseIds', (currentIds) => {
     if (!currentIds) return;
 
@@ -126,6 +154,6 @@ function handleToggle(toggle: HTMLElement, courseId: string) {
     }
 
     saveDataToStorage('trackedCourseIds', newIds);
-    updateToggleVisual(toggle, !isCurrentlyTracked);
+    onSaved(!isCurrentlyTracked);
   });
 }

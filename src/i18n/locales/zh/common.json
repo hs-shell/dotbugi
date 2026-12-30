@@ -2,7 +2,6 @@
   "vod": "课程",
   "assign": "作业",
   "quiz": "测验",
-
   "setting": "设置",
   "dashboard": "仪表盘",
   "close": "关闭",
@@ -155,6 +154,56 @@
       "loading": "正在加载信息...",
       "success": "信息加载完成",
       "error": "信息加载失败"
+    },
+    "tag": {
+      "attended": "已出勤",
+      "absent": "缺勤",
+      "unwatched": "未观看",
+      "watching": "观看中 {{percent}}%",
+      "assignDone": "已提交",
+      "assignTodo": "未提交",
+      "assignClosed": "未提交 · 已截止",
+      "quizDone": "已作答",
+      "quizTodo": "未作答",
+      "quizClosed": "未作答 · 已截止",
+      "hidden": "已隐藏",
+      "thisWeek": "本周",
+      "goToThisWeek": "跳到本周",
+      "daysLeft": "剩{{days}}天",
+      "hoursLeft": "剩{{hours}}小时",
+      "minutesLeft": "剩{{minutes}}分钟"
+    },
+    "banner": {
+      "loading": "正在加载课程信息",
+      "title": "加载课程信息",
+      "done": "完成",
+      "failed": "失败",
+      "retry": "重试"
     }
+  },
+  "notice": {
+    "tag": {
+      "done": "完成",
+      "failed": "失败",
+      "expired": "已过期"
+    },
+    "retry": "重试",
+    "refreshing": "正在刷新",
+    "refresh": "刷新",
+    "courseAdding": "正在添加{{name}}",
+    "courseAdd": "添加{{name}}",
+    "courseRemove": "移除{{name}}",
+    "syncing": "正在添加到日历",
+    "eventsAdded": "添加{{count}}个日程",
+    "noNewEvents": "没有要添加的新日程",
+    "eventsPartial": "{{total}}个日程中{{failed}}个",
+    "eventsFailed": "添加{{failed}}个日程",
+    "calendarLogin": "日历登录",
+    "downloading": "正在下载课程",
+    "download": "课程下载",
+    "downloadCancelled": "已取消下载",
+    "downloadBusy": "正在下载另一个课程",
+    "encrypted": "加密视频",
+    "unsupported": "不支持的浏览器"
   }
 }
