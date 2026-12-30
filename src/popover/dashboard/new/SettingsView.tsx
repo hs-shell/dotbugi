@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import type { DeletableEvents } from '@/hooks/useCalendarDelete';
 import type { DashboardData } from '@/hooks/useDashboard';
+import { useStorageFlag } from '@/hooks/useStorageFlag';
 import { changeLanguage, SUPPORTED_LANGUAGES } from '@/i18n';
+import { HIDE_POPUPS_KEY, saveHidePopups } from '@/lib/hidePopupsSetting';
 import { downloadLogs } from '@/lib/logger';
 
 import CalendarDeleteRow from './CalendarDeleteRow';
@@ -13,6 +15,7 @@ import DesignRadios from './DesignRadios';
 import PlaceRadios from './PlaceRadios';
 import SettingsRow, { ROW_CLASS } from './SettingsRow';
 import StarBanner from './StarBanner';
+import SwitchRow from './SwitchRow';
 
 const CONTACT_EMAIL = 'hsu.dotbugi@gmail.com';
 const KAKAO_LINK = 'https://open.kakao.com/o/sZBnxllh';
@@ -22,6 +25,7 @@ const CONTACT_LINK = 'flex min-h-[36px] items-center justify-between gap-[8px] t
 
 export default function SettingsView({ data, onBack }: { data: DashboardData; onBack: () => void }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
+  const hidePopups = useStorageFlag(HIDE_POPUPS_KEY, false);
   const [logSaved, setLogSaved] = useState(false);
   // 확인 화면을 연 시점의 목록. 화면에 보인 것만 지운다
   const [confirming, setConfirming] = useState<DeletableEvents | null>(null);
@@ -56,6 +60,13 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
       <main className="min-h-0 flex-1 overflow-y-auto">
         <DesignRadios />
         <PlaceRadios />
+        <SwitchRow label={t('common:autoRefresh.label')} on={autoRefresh} onChange={setAutoRefresh} />
+        <SwitchRow
+          label={t('settings.hidePopups')}
+          note={t('settings.hidePopupsNote')}
+          on={hidePopups}
+          onChange={saveHidePopups}
+        />
         <SettingsRow
           label={t('common:language')}
           value={SUPPORTED_LANGUAGES.find((l) => l.code === i18n.language)?.label}
@@ -74,22 +85,6 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
             ))}
           </div>
         </SettingsRow>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={autoRefresh}
-          onClick={() => setAutoRefresh(!autoRefresh)}
-          className={`${ROW_CLASS} cursor-pointer text-left`}
-        >
-          <span>{t('common:autoRefresh.label')}</span>
-          <span
-            className={`relative h-[20px] w-[34px] shrink-0 rounded-full ${autoRefresh ? 'bg-[#7b2f31]' : 'bg-[#a89f94]'}`}
-          >
-            <span
-              className={`absolute top-[2px] h-[16px] w-[16px] rounded-full bg-white ${autoRefresh ? 'left-[16px]' : 'left-[2px]'}`}
-            />
-          </span>
-        </button>
         <div className={ROW_CLASS}>
           <a href={CALENDAR_LINK} target="_blank" rel="noopener noreferrer" className="hover:underline">
             {t('settings.calendar')}

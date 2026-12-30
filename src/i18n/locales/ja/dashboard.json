@@ -118,6 +118,8 @@
     "placeSide": "サイドパネル",
     "placeNote": "サイドパネルはページを移動しても開いたままです",
     "useNew": "新しいデザインを使う",
+    "hidePopups": "LMSのポップアップを非表示",
+    "hidePopupsNote": "重要なお知らせを見逃す可能性があります",
     "calendar": "Google Calendar連携",
     "show": "再表示",
     "kakao": "KakaoTalkオープンチャット",
@@ -125,7 +127,7 @@
     "email": "メール",
     "zip": "ZIPファイル",
     "saved": "保存しました",
-    "starTitle": "調査費は\n星ひとつで十分です",
+    "starTitle": "調査費は\nスターひとつで十分です",
     "starAction": "GitHubでスターを付ける"
   },
   "trigger": {
