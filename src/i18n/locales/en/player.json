@@ -9,5 +9,20 @@
   "noVideos": "No videos to watch",
   "refreshPrompt": "Click Dotbugi to refresh lectures",
   "appIcon": "Dotbugi Icon",
-  "appName": "Dotbugi 🔎"
+  "appName": "Dotbugi 🔎",
+  "endAt": "Done at {{time}}",
+  "startHint": "Press Start to play the video here",
+  "sound": "Sound",
+  "mute": "Mute",
+  "listen": "Listen",
+  "enterFullscreen": "Full screen",
+  "exitFullscreen": "Exit full screen",
+  "fullscreenRefused": "Could not switch to full screen",
+  "foldList": "Collapse lecture list",
+  "unfoldList": "Expand lecture list",
+  "dragHint": "Drag to reorder",
+  "totalLeft": "{{left}} left in total",
+  "hoursMinutes": "{{hours}} h {{minutes}} min",
+  "minutesOnly": "{{minutes}} min",
+  "progress": "Playback position"
 }
