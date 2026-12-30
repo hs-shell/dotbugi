@@ -73,7 +73,7 @@
     "noMatch": "没有符合的任务",
     "allDone": "全部完成了！",
     "allDoneDesc": "没有剩余的课程、作业和测验",
-    "mascot": "放大镜脸的角色 Dotbugi"
+    "mascot": "放大镜脸的角色 Dotboogi"
   },
   "done": {
     "title": "完成",
@@ -101,8 +101,8 @@
     "undo": "撤销"
   },
   "designChoice": {
-    "label": "选择 Dotbugi 设计",
-    "title": "请选择 Dotbugi 的设计",
+    "label": "选择 Dotboogi 设计",
+    "title": "请选择 Dotboogi 的设计",
     "description": "可随时在设置中更改。",
     "classicPreview": "旧版设计预览",
     "newPreview": "新版设计预览",
@@ -139,9 +139,9 @@
     "starAction": "在 GitHub 上加星"
   },
   "trigger": {
-    "open": "打开 Dotbugi",
-    "openWithCount": "打开 Dotbugi，还有{{count}}项",
-    "close": "关闭 Dotbugi",
+    "open": "打开 Dotboogi",
+    "openWithCount": "打开 Dotboogi，还有{{count}}项",
+    "close": "关闭 Dotboogi",
     "count": "{{count}}项",
     "done": "完成"
   },
@@ -152,7 +152,7 @@
   "calendarDelete": {
     "title": "删除所有已添加的日程",
     "failed": "检查失败 · 重试",
-    "marked": "Dotbugi 添加的日程 {{count}}个",
+    "marked": "Dotboogi 添加的日程 {{count}}个",
     "markedDesc": "将从 Google 日历中删除",
     "older": "需要确认的日程 {{count}}个",
     "olderDesc": "标题、时间和颜色与任务相同。如果是您自己创建的日程，请不要勾选。",

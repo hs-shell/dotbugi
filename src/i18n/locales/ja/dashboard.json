@@ -73,7 +73,7 @@
     "noMatch": "該当するタスクはありません",
     "allDone": "すべて完了しました！",
     "allDoneDesc": "残りの講義・課題・クイズはありません",
-    "mascot": "虫眼鏡の顔をしたキャラクター、ドットブギ"
+    "mascot": "虫眼鏡の顔をしたキャラクター、Dotboogi"
   },
   "done": {
     "title": "完了",
@@ -101,8 +101,8 @@
     "undo": "元に戻す"
   },
   "designChoice": {
-    "label": "Dotbugiのデザイン選択",
-    "title": "Dotbugiのデザインを選んでください",
+    "label": "Dotboogiのデザイン選択",
+    "title": "Dotboogiのデザインを選んでください",
     "description": "設定でいつでも変更できます。",
     "classicPreview": "以前のデザインのプレビュー",
     "newPreview": "新しいデザインのプレビュー",
@@ -139,9 +139,9 @@
     "starAction": "GitHubでスターを付ける"
   },
   "trigger": {
-    "open": "Dotbugiを開く",
-    "openWithCount": "Dotbugiを開く、残り{{count}}件",
-    "close": "Dotbugiを閉じる",
+    "open": "Dotboogiを開く",
+    "openWithCount": "Dotboogiを開く、残り{{count}}件",
+    "close": "Dotboogiを閉じる",
     "count": "{{count}}件",
     "done": "完了"
   },
@@ -152,7 +152,7 @@
   "calendarDelete": {
     "title": "追加した予定をすべて削除",
     "failed": "確認に失敗 · 再試行",
-    "marked": "Dotbugiが追加した予定{{count}}件",
+    "marked": "Dotboogiが追加した予定{{count}}件",
     "markedDesc": "Googleカレンダーから削除します",
     "older": "確認が必要な予定{{count}}件",
     "olderDesc": "タイトル、時間、色がタスクと同じです。自分で作った予定は選択しないでください。",

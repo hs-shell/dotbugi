@@ -73,7 +73,7 @@
     "noMatch": "No matching tasks",
     "allDone": "All done!",
     "allDoneDesc": "No videos, assignments or quizzes left",
-    "mascot": "Dotbugi, a character with a magnifying glass face"
+    "mascot": "Dotboogi, a character with a magnifying glass face"
   },
   "done": {
     "title": "Done",
@@ -102,8 +102,8 @@
     "undo": "Undo"
   },
   "designChoice": {
-    "label": "Choose a Dotbugi design",
-    "title": "Choose your Dotbugi design",
+    "label": "Choose a Dotboogi design",
+    "title": "Choose your Dotboogi design",
     "description": "You can change it anytime in Settings.",
     "classicPreview": "Previous design preview",
     "newPreview": "New design preview",
@@ -140,9 +140,9 @@
     "starAction": "Star us on GitHub"
   },
   "trigger": {
-    "open": "Open Dotbugi",
-    "openWithCount": "Open Dotbugi, {{count}} to do",
-    "close": "Close Dotbugi",
+    "open": "Open Dotboogi",
+    "openWithCount": "Open Dotboogi, {{count}} to do",
+    "close": "Close Dotboogi",
     "count": "{{count}}",
     "done": "Done"
   },
@@ -153,7 +153,7 @@
   "calendarDelete": {
     "title": "Delete all added events",
     "failed": "Check failed · Try again",
-    "marked": "Events added by Dotbugi: {{count}}",
+    "marked": "Events added by Dotboogi: {{count}}",
     "markedDesc": "Deletes them from Google Calendar",
     "older": "Needs checking: {{count}}",
     "olderDesc": "Title, time and color match a task. Leave unticked if you made the event yourself.",

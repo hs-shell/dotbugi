@@ -124,7 +124,7 @@
   },
   "calendar": {
     "bannerTitle": "Google Calendar 連携",
-    "bannerDesc": "Dotbugiで講義・課題・クイズの日程をGoogle Calendarで管理しましょう",
+    "bannerDesc": "Dotboogiで講義・課題・クイズの日程をGoogle Calendarで管理しましょう",
     "login": "ログイン",
     "sync": "タスク同期",
     "syncShort": "同期",

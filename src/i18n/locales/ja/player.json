@@ -7,9 +7,9 @@
   "startWatching": "受講開始",
   "lectureList": "講義リスト",
   "noVideos": "受講する映像がありません",
-  "refreshPrompt": "Dotbugiをクリックして講義を更新してください",
-  "appIcon": "Dotbugiアイコン",
-  "appName": "Dotbugi 🔎",
+  "refreshPrompt": "Dotboogiをクリックして講義を更新してください",
+  "appIcon": "Dotboogiアイコン",
+  "appName": "Dotboogi 🔎",
   "endAt": "{{time}} 完了",
   "startHint": "受講開始を押すとここで再生されます",
   "volume": "音量",
@@ -26,7 +26,7 @@
   "minutesOnly": "{{minutes}}分",
   "progress": "再生位置",
   "button": {
-    "name": "Dotbugiプレーヤー",
+    "name": "Dotboogiプレーヤー",
     "playing": "再生中",
     "count": "{{count}}件",
     "shortIdle": "講義",
@@ -44,12 +44,12 @@
     },
     "hidden": {
       "title": "講義を非表示にしていませんか？",
-      "action": "Dotbugiの設定で「再表示」を押してください",
+      "action": "Dotboogiの設定で「再表示」を押してください",
       "example": "第7週の講義"
     },
     "undated": {
       "title": "期限なしの講義ですか？",
-      "action": "Dotbugiのフィルターで期限なしの講義をオンにしてください"
+      "action": "Dotboogiのフィルターで期限なしの講義をオンにしてください"
     },
     "refreshing": "更新しています",
     "refreshed": "更新しましたが、残っている講義はありません",
