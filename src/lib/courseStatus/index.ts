@@ -1,4 +1,4 @@
-import { CourseBase, Quiz } from '@/types';
+import { CourseBase, Quiz, ScrapeKind } from '@/types';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
 import { mergeVodWithAttendance, mergeDueDateItems, withCourse } from '@/lib/transformCourseData';
 import { storeAnnouncements } from '@/lib/announcements';
@@ -62,15 +62,27 @@ async function fetchAndInject(
 
   try {
     const scraped = await scrapeCourseData(courseId, cachedQuizzes, isCommunity, signal);
-    const newVods = mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray);
-    const newAssigns = mergeDueDateItems(course, scraped.assignDataArray);
-    const newQuizzes = mergeDueDateItems(course, scraped.quizDataArray);
+    // 이전 데이터는 조회 뒤에 읽는다. 조회 중 다른 탭이 저장한 값을 옛 값으로 덮지 않기 위해
+    const all = isTracked ? await loadAllData() : null;
+    const previous = all ?? loadSessionCourseData(courseId);
+    // 읽기에 실패한 종류는 빈 값으로 오므로, 저장과 배지 모두 이전 데이터를 쓴다
+    const keepFailed = <T extends { courseId: string }>(kind: ScrapeKind, fresh: T[], old: T[] = []) =>
+      scraped.failed.includes(kind) ? old.filter((item) => item.courseId === courseId) : fresh;
 
-    if (isTracked) {
+    const newVods = keepFailed(
+      'vod',
+      mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray),
+      previous?.vods
+    );
+    const newAssigns = keepFailed('assign', mergeDueDateItems(course, scraped.assignDataArray), previous?.assigns);
+    const newQuizzes = keepFailed('quiz', mergeDueDateItems(course, scraped.quizDataArray), previous?.quizzes);
+
+    if (all) {
       // 트래킹 강좌: chrome.storage에 영구 저장
-      const all = await loadAllData();
       saveCourseData(courseId, newVods, newAssigns, newQuizzes, all);
-      storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([courseId]));
+      if (!scraped.failed.includes('announcement')) {
+        storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([courseId]));
+      }
     } else {
       // 비트래킹 강좌: sessionStorage에 임시 캐시 (탭 닫으면 소멸)
       saveSessionCourseData(courseId, newVods, newAssigns, newQuizzes);

@@ -38,6 +38,7 @@ const EMPTY_SCRAPE = {
   assignDataArray: [],
   quizDataArray: [],
   announcementArray: [],
+  failed: [],
 };
 // 캐시 만료(1시간 초과) 상태
 const STALE_TIME = Date.now() - CACHE_TTL_MS - 60_000;
@@ -137,6 +138,7 @@ const scrapeWith = (title: string, assignDue: string | null = '2099-01-01 00:00'
   ],
   quizDataArray: [],
   announcementArray: [],
+  failed: [],
 });
 const savedOf = (key: string) =>
   vi
@@ -468,5 +470,97 @@ describe('useCourseData — 과목 추가·제거', () => {
     await act(async () => result.setAutoRefresh(true));
     expect(result.autoRefresh).toBe(true);
     expect(saveAutoRefresh).toHaveBeenCalledWith(true);
+  });
+});
+
+describe('useCourseData — partially failed refresh', () => {
+  const COURSE2: CourseBase = { courseId: '2', courseTitle: '운영체제', prof: '교수' };
+  const assignOf = (courseId: string, title: string) => ({ courseId, title, url: title, dueDate: '2099-01-01 00:00' });
+  const NOTICE = { courseId: '1', courseTitle: '자료구조', title: 'old notice', url: 'n1', date: '2024-01-01' };
+  const titles = (items: unknown) => (items as { title: string }[]).map((x) => x.title);
+  const failing = (...failed: string[]) => ({ ...EMPTY_SCRAPE, failed }) as never;
+
+  async function mountShowingStored(courses: CourseBase[] = [COURSE]) {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(false);
+    root = createRoot(document.createElement('div'));
+    await act(async () => root.render(<Harness courses={courses} />));
+    await act(async () => result.loadInitialData(courses));
+    await settle();
+  }
+
+  beforeEach(() => {
+    stored.assign = [assignOf('1', 'stored assign')];
+    stored.announcements = [NOTICE];
+  });
+
+  it('keeps stored and shown assigns when the assign page failed, while replacing vods', async () => {
+    await mountShowingStored();
+    vi.mocked(scrapeCourseData).mockResolvedValue({
+      ...scrapeWith('new vod'),
+      assignDataArray: [],
+      failed: ['assign'],
+    } as never);
+
+    await act(async () => result.refreshCourseData());
+
+    expect(titles(savedOf('assign'))).toEqual(['stored assign']);
+    expect(titles(result.assigns)).toEqual(['stored assign']);
+    expect(titles(savedOf('vod'))).toEqual(['new vod']);
+    expect(titles(result.vods)).toEqual(['new vod']);
+  });
+
+  it('clears old items when a successful read returns an empty list', async () => {
+    await mountShowingStored();
+
+    await act(async () => result.refreshCourseData());
+
+    expect(savedOf('assign')).toEqual([]);
+    expect(result.assigns).toEqual([]);
+    expect(savedOf('announcements')).toEqual([]);
+  });
+
+  it('replaces only the course that was read when another course failed', async () => {
+    stored.assign = [assignOf('1', 'first'), assignOf('2', 'second')];
+    await mountShowingStored([COURSE, COURSE2]);
+    vi.mocked(scrapeCourseData).mockImplementation(async (id) => failing(...(id === '1' ? ['assign'] : [])));
+
+    await act(async () => result.refreshCourseData());
+
+    expect(titles(savedOf('assign'))).toEqual(['first']);
+    expect(titles(result.assigns)).toEqual(['first']);
+  });
+
+  it('still drops a failed course that is no longer tracked', async () => {
+    stored.assign = [assignOf('1', 'first'), assignOf('2', 'second')];
+    await mountShowingStored([COURSE, COURSE2]);
+    let finish!: () => void;
+    vi.mocked(scrapeCourseData).mockImplementation(
+      () => new Promise((resolve) => (finish = () => resolve(failing('vod', 'assign', 'quiz', 'announcement'))))
+    );
+    await act(async () => void result.refreshCourseData([COURSE]));
+    await act(async () => root.render(<Harness courses={[COURSE2]} />));
+    await act(async () => finish());
+
+    expect(titles(savedOf('assign'))).toEqual(['second']);
+    expect(savedOf('vod')).toEqual([]);
+    expect(savedOf('announcements')).toEqual([]);
+  });
+
+  it('keeps announcements when the announcement page failed', async () => {
+    await mountShowingStored();
+    vi.mocked(scrapeCourseData).mockResolvedValue(failing('announcement'));
+
+    await act(async () => result.refreshCourseData());
+
+    expect(savedOf('announcements')).toEqual([NOTICE]);
+  });
+
+  it('does not replace announcements when adding a course whose announcement page failed', async () => {
+    await mountShowingStored();
+    vi.mocked(scrapeCourseData).mockResolvedValue(failing('announcement'));
+
+    await act(async () => result.addCourseData(COURSE));
+
+    expect(savedOf('announcements')).toBeUndefined();
   });
 });

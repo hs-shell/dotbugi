@@ -1,7 +1,7 @@
 import { scrapeCourseData as scrapeLmsCourseData } from '@dotbugi/lms-parser';
 
 import { fetchHtml } from './fetchHtml';
-import { Announcement, Quiz } from '@/types';
+import { Announcement, Quiz, ScrapeKind } from '@/types';
 import { logger } from './logger';
 
 /**
@@ -21,7 +21,10 @@ export async function scrapeCourseData(
     onError: (reason) => logger.course.warn((reason as Error | undefined)?.message ?? reason),
   });
   signal?.throwIfAborted();
-  // 공지는 파서 0.3.0 부터 준다. 그전 버전이면 비어 있다
-  const { announcementArray = [] } = result as { announcementArray?: Pick<Announcement, 'title' | 'url' | 'date'>[] };
-  return { ...result, announcementArray };
+  // 공지는 파서 0.3.0 부터, 읽기에 실패한 종류(failed)는 그다음 버전부터 준다. 그전 버전이면 비어 있다
+  const { announcementArray = [], failed = [] } = result as {
+    announcementArray?: Pick<Announcement, 'title' | 'url' | 'date'>[];
+    failed?: ScrapeKind[];
+  };
+  return { ...result, announcementArray, failed };
 }

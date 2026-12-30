@@ -6,6 +6,7 @@ import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
 import {
   isFetchCacheValid,
   load,
+  loadAllData,
   loadCourseData,
   loadSessionCourseData,
   saveCourseData,
@@ -42,6 +43,7 @@ const EMPTY_SCRAPE = {
   assignDataArray: [],
   quizDataArray: [],
   announcementArray: [],
+  failed: [],
 };
 
 const chromeStore: Record<string, unknown> = {};
@@ -200,5 +202,51 @@ describe('강의 상세 페이지 — 자동 새로고침 켜짐', () => {
 
     expect(injectBadgesIntoDOM).toHaveBeenCalledWith([], [], [], new Set(['h']));
     expect(scrapeCourseData).not.toHaveBeenCalled();
+  });
+});
+
+describe('course page — partially failed read', () => {
+  const OLD_ASSIGN = { courseId: COURSE_ID, title: 'old assign' };
+  const OTHER_ASSIGN = { courseId: '7', title: 'other course' };
+  const NOTICE = { courseId: COURSE_ID, courseTitle: '', title: 'old notice', url: 'n1', date: '2024-01-01' };
+
+  beforeEach(() => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+    chromeStore.announcements = [NOTICE];
+    vi.mocked(scrapeCourseData).mockResolvedValue({ ...EMPTY_SCRAPE, failed: ['assign', 'announcement'] } as never);
+  });
+
+  afterEach(() => {
+    delete chromeStore.announcements;
+  });
+
+  it('keeps the stored items of a failed kind for a tracked course, in storage and badges', async () => {
+    const all = { vods: [STORED_VOD], assigns: [OLD_ASSIGN, OTHER_ASSIGN], quizzes: [] };
+    vi.mocked(loadAllData).mockResolvedValueOnce(all as never);
+
+    await injectCourseStatus();
+    await flush();
+    await flush();
+
+    expect(saveCourseData).toHaveBeenCalledWith(COURSE_ID, [], [OLD_ASSIGN], [], all);
+    expect(injectBadgesIntoDOM).toHaveBeenLastCalledWith([], [OLD_ASSIGN], [], expect.any(Set));
+    expect(chromeStore.announcements).toEqual([NOTICE]);
+    expect(setFetchCache).toHaveBeenCalledWith(COURSE_ID);
+    expect(showStatusBar).toHaveBeenLastCalledWith('success');
+  });
+
+  it('keeps the session items of a failed kind for an untracked course', async () => {
+    vi.mocked(load).mockResolvedValue(null);
+    vi.mocked(loadSessionCourseData).mockReturnValueOnce({
+      vods: [STORED_VOD],
+      assigns: [OLD_ASSIGN],
+      quizzes: [],
+    } as never);
+
+    await injectCourseStatus();
+    await flush();
+
+    expect(saveSessionCourseData).toHaveBeenCalledWith(COURSE_ID, [], [OLD_ASSIGN], []);
+    expect(injectBadgesIntoDOM).toHaveBeenLastCalledWith([], [OLD_ASSIGN], [], expect.any(Set));
   });
 });
