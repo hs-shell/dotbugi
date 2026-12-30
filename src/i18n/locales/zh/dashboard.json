@@ -118,5 +118,15 @@
   "courseToggle": {
     "show": "显示",
     "aria": "显示{{course}}"
+  },
+  "calendarDelete": {
+    "title": "删除所有已添加的日程",
+    "failed": "检查失败 · 重试",
+    "marked": "Dotbugi 添加的日程 {{count}}个",
+    "markedDesc": "将从 Google 日历中删除",
+    "older": "需要确认的日程 {{count}}个",
+    "olderDesc": "标题、时间和颜色与任务相同。如果是您自己创建的日程，请不要勾选。",
+    "note": "剩余的任务可以通过日历同步重新添加。",
+    "confirm": "删除{{count}}个"
   }
 }

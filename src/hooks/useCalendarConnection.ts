@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { useCalendarDelete } from '@/hooks/useCalendarDelete';
 import type { Notifications } from '@/hooks/useNotifications';
 import {
   addCalendarEventsBatch,
@@ -14,11 +15,12 @@ import type { Assign, Quiz, Vod } from '@/types';
 
 /** Google Calendar 로그인·로그아웃·동기화 */
 export function useCalendarConnection(
-  { pushNotification, dismissNotification, updateNotification }: Notifications,
+  notifications: Notifications,
   visibleVods: Vod[],
   visibleAssigns: Assign[],
   visibleQuizzes: Quiz[]
 ) {
+  const { pushNotification, dismissNotification, updateNotification } = notifications;
   const [calendarToken, setCalendarToken] = useState<string | null>(null);
   const tokenExpiredNotifRef = useRef<string | null>(null);
 
@@ -169,5 +171,7 @@ export function useCalendarConnection(
     }
   };
 
-  return { isCalendarConnected, handleCalendarLogin, handleCalendarLogout, handleCalendarSync };
+  const cleanup = useCalendarDelete(notifications, calendarToken, handleTokenExpired);
+
+  return { isCalendarConnected, handleCalendarLogin, handleCalendarLogout, handleCalendarSync, cleanup };
 }

@@ -101,7 +101,10 @@
     "syncFailed": "Failed to add {{failed}} events",
     "syncPartial": "{{added}} added, {{failed}} failed",
     "tokenExpired": "Google login has expired",
-    "tokenExpiredAction": "Log in again"
+    "tokenExpiredAction": "Log in again",
+    "deleting": "Deleting events...",
+    "deleteSuccess": "{{count}} events deleted",
+    "deletePartial": "Failed to delete {{failed}} of {{total}} events"
   },
   "refresh": "Refresh",
   "refreshing": "Refreshing...",
@@ -204,6 +207,9 @@
     "downloadCancelled": "Download cancelled",
     "downloadBusy": "Another lecture is downloading",
     "encrypted": "Encrypted video",
-    "unsupported": "Unsupported browser"
+    "unsupported": "Unsupported browser",
+    "deleting": "Deleting from calendar",
+    "eventsDeleted": "Events deleted: {{count}}",
+    "eventsLeft": "Events left: {{failed}} of {{total}}"
   }
 }

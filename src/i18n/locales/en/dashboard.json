@@ -120,5 +120,15 @@
   "courseToggle": {
     "show": "Show",
     "aria": "Show {{course}}"
+  },
+  "calendarDelete": {
+    "title": "Delete all added events",
+    "failed": "Check failed · Try again",
+    "marked": "Events added by Dotbugi: {{count}}",
+    "markedDesc": "Deletes them from Google Calendar",
+    "older": "Needs checking: {{count}}",
+    "olderDesc": "Title, time and color match a task. Leave unticked if you made the event yourself.",
+    "note": "You can add remaining tasks again with calendar sync.",
+    "confirm": "Delete {{count}}"
   }
 }

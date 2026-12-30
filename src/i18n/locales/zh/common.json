@@ -101,7 +101,10 @@
     "syncFailed": "{{failed}}个日程添加失败",
     "syncPartial": "已添加{{added}}个，{{failed}}个失败",
     "tokenExpired": "Google登录已过期",
-    "tokenExpiredAction": "重新登录"
+    "tokenExpiredAction": "重新登录",
+    "deleting": "正在删除日程...",
+    "deleteSuccess": "已删除{{count}}个日程",
+    "deletePartial": "{{total}}个日程中有{{failed}}个删除失败"
   },
   "refresh": "刷新",
   "refreshing": "刷新中...",
@@ -204,6 +207,9 @@
     "downloadCancelled": "已取消下载",
     "downloadBusy": "正在下载另一个课程",
     "encrypted": "加密视频",
-    "unsupported": "不支持的浏览器"
+    "unsupported": "不支持的浏览器",
+    "deleting": "正在从日历中删除",
+    "eventsDeleted": "删除{{count}}个日程",
+    "eventsLeft": "{{total}}个日程中剩余{{failed}}个"
   }
 }
