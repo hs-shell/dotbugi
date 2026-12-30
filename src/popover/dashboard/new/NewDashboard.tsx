@@ -12,6 +12,7 @@ import FilterPanel from './FilterPanel';
 import type { FilterOption } from './filterOptions';
 import Header from './Header';
 import ListView from './ListView';
+import Notices from './Notices';
 import SettingsView from './SettingsView';
 import UndoToast from './UndoToast';
 import { useUndoableHide } from './useUndoableHide';
@@ -21,7 +22,7 @@ import WeekView from './WeekView';
 interface NewDashboardProps {
   data: DashboardData;
   view: ViewState;
-  /** 바깥에 띄울 자리가 없어 다운로드 막대를 목록 아래에 두고, 세로로 길어 주간 표를 접지 않는다 */
+  /** 바깥에 띄울 자리가 없어 알림과 다운로드 막대를 목록 아래에 두고, 세로로 길어 주간 표를 접지 않는다 */
   inSidePanel?: boolean;
 }
 
@@ -33,6 +34,10 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
   const now = new Date();
   const isNew = useNewMarks(data.seen, !data.isPending && !data.isError && view.screen !== 'settings');
   const downloading = inSidePanel && data.download.activeUrl !== null;
+  const notices = inSidePanel ? data.notifications : [];
+  const inSettings = view.screen === 'settings';
+  // 저절로 사라지지 않는 것이 목록의 마지막 줄을 계속 가리지 않게 한다
+  const coversList = downloading || notices.some((n) => n.type !== 'loading' && (!n.autoDismiss || n.retry));
   const undated = {
     tasks: toTasks(data.undated.vods, [], []),
     show: data.undated.show,
@@ -56,7 +61,7 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
   return (
     <div
       // CJK 는 keep-all 이면 띄어쓰기가 없는 문장이 줄바꿈되지 않아 한국어에만 쓴다
-      className={`dotbugi-new relative flex h-full w-full flex-col overflow-hidden rounded-[inherit] bg-white text-left text-[14px] leading-[1.4] text-[#26211c] tabular-nums [color-scheme:light] ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''} ${downloading ? '[&_main]:pb-[56px]' : ''}`}
+      className={`dotbugi-new relative flex h-full w-full flex-col overflow-hidden rounded-[inherit] bg-white text-left text-[14px] leading-[1.4] text-[#26211c] tabular-nums [color-scheme:light] ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''} ${coversList ? '[&_main]:pb-[56px]' : ''}`}
     >
       {view.screen === 'settings' ? (
         <SettingsView data={data} onBack={() => view.setScreen('list')} />
@@ -104,13 +109,17 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
           ) : (
             <WeekView {...common} inSidePanel={inSidePanel} />
           )}
-          {(canUndo || downloading) && (
-            <div className="absolute bottom-[58px] left-[12px] right-[12px] z-[3] grid gap-[6px]">
-              {canUndo && <UndoToast onUndo={undo} />}
-              {downloading && <DownloadToast {...data.download} />}
-            </div>
-          )}
         </>
+      )}
+      {(notices.length > 0 || (!inSettings && (canUndo || downloading))) && (
+        // 설정에는 아래쪽 줄이 없다
+        <div
+          className={`absolute left-[12px] right-[12px] z-[3] grid gap-[6px] ${inSettings ? 'bottom-[12px]' : 'bottom-[58px]'}`}
+        >
+          {notices.length > 0 && <Notices notifications={notices} onDismiss={data.dismissNotification} fullWidth />}
+          {!inSettings && canUndo && <UndoToast onUndo={undo} />}
+          {!inSettings && downloading && <DownloadToast {...data.download} />}
+        </div>
       )}
     </div>
   );
