@@ -18,7 +18,7 @@
 
 ## 코드 오너십
 
-리뷰어 지정 규칙은 [`.github/CODEOWNERS`](./.github/CODEOWNERS) 에 있다. 배포·권한·공급망에 영향을 주는 경로는 메인테이너가 늘어나도 **프로젝트 오너 리뷰**를 유지한다.
+리뷰어 지정 규칙은 [`.github/CODEOWNERS`](./CODEOWNERS) 에 있다. 배포·권한·공급망에 영향을 주는 경로는 메인테이너가 늘어나도 **프로젝트 오너 리뷰**를 유지한다.
 
 ```mermaid
 flowchart LR

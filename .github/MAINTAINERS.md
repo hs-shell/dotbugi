@@ -18,7 +18,7 @@ This covers maintainer permissions, release approval, and operating procedures. 
 
 ## Code ownership
 
-Reviewer assignment rules are in [`.github/CODEOWNERS`](./.github/CODEOWNERS). Paths that affect releases, permissions, or the supply chain stay under **project owner review** even as maintainers are added.
+Reviewer assignment rules are in [`.github/CODEOWNERS`](./CODEOWNERS). Paths that affect releases, permissions, or the supply chain stay under **project owner review** even as maintainers are added.
 
 ```mermaid
 flowchart LR

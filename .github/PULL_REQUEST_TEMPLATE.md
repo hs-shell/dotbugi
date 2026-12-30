@@ -6,7 +6,7 @@
 
 Also, please make sure you do the following:
 
-- Read the Contributing Guidelines (CONTRIBUTING.md).
+- Read the Contributing Guidelines (.github/CONTRIBUTING.md).
 - Check that there isn't already a PR that solves the problem the same way.
 - Update the documentation (docs/) if user-facing behavior changed.
 - Include tests that fail without this PR but pass with it. If not, explain why (src/ changes are enforced by the test-required check).
