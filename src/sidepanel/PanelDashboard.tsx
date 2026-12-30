@@ -21,7 +21,7 @@ export default function PanelDashboard({ coursesDocument, onError }: PanelDashbo
 
   return (
     <>
-      <NewDashboard data={withUndated(data)} view={view} downloadInside />
+      <NewDashboard data={withUndated(data)} view={view} inSidePanel />
       {/* 팝오버에서는 창 위에 뜨던 알림. 패널은 바깥이 없어 되돌리기 알림 위에 겹쳐 띄운다 */}
       {data.notifications.length > 0 && (
         <div className="fixed bottom-[108px] right-[12px] z-10">

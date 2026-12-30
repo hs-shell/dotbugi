@@ -38,6 +38,8 @@ export default function WeekGrid(props: WeekGridProps) {
   const days = weeks * WEEK_DAYS;
   const lastFirstDay = days - WEEK_DAYS;
   const dates = Array.from({ length: days }, (_, i) => addDays(now, i));
+  // 줄 높이는 보이는 주에 맞춘다. 움직이는 동안 출렁이지 않게 스크롤 위치가 아니라 옮겨 갈 주를 따른다
+  const shownFrom = Math.round(position * WEEK_DAYS);
   const hasPick = pick.day !== null || pick.course !== null;
   // 보이는 폭에 과목 칸과 7일이 꼭 맞고, 나머지 주는 오른쪽으로 이어진다
   const grid = {
@@ -107,6 +109,7 @@ export default function WeekGrid(props: WeekGridProps) {
             <button
               key={day}
               type="button"
+              tabIndex={rows.some((row) => row.cells[day].length > 0) ? undefined : -1}
               aria-pressed={pick.day === day && pick.course === null}
               aria-label={formatLongDate(date, i18n.language)}
               onClick={() => onPick({ day, course: null }, firstDay)}
@@ -126,8 +129,8 @@ export default function WeekGrid(props: WeekGridProps) {
             <div
               key={row.course}
               data-course={row.course}
-              className="box-border grid border-t border-[#d8d2ca] transition-[height] duration-200 motion-reduce:transition-none"
-              style={{ ...grid, height: weekRowHeight(row.cells, isOpen) }}
+              className="box-border grid border-t border-[#d8d2ca] [overflow-y:clip] transition-[height] duration-200 motion-reduce:transition-none"
+              style={{ ...grid, height: weekRowHeight(row.cells.slice(shownFrom, shownFrom + WEEK_DAYS), isOpen) }}
             >
               <button
                 type="button"
@@ -146,6 +149,8 @@ export default function WeekGrid(props: WeekGridProps) {
                   <button
                     key={day}
                     type="button"
+                    // 빈 칸까지 Tab 으로 지나면 목록에 닿기 어렵다
+                    tabIndex={marks.length > 0 ? undefined : -1}
                     aria-label={`${row.course} ${formatLongDate(dates[day], i18n.language)} ${kinds || t('week.noItems')}`}
                     onClick={() => onPick({ day, course: row.course }, firstDay)}
                     className={`relative z-0 cursor-pointer ${passed(day)} ${tinted && inCourse ? TINT : ''}`}

@@ -60,7 +60,7 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-const render = (query = '', shownTasks = tasks) =>
+const render = (query = '', shownTasks = tasks, inSidePanel = false) =>
   act(async () =>
     root.render(
       <WeekView
@@ -71,6 +71,7 @@ const render = (query = '', shownTasks = tasks) =>
         isLoading={false}
         isError={false}
         row={row as unknown as TaskRowActions}
+        inSidePanel={inSidePanel}
       />
     )
   );
@@ -193,6 +194,33 @@ describe('giving room to the part in use', () => {
     expect(rowHeights()).toEqual(['29px', '51px']);
     await act(async () => cell().click());
     expect(rowHeights()).toEqual(['29px', '29px']);
+  });
+
+  it('sizes open rows by the week in view', async () => {
+    await render('', [...several, ...tasks]);
+    await wheel(table());
+    expect(rowHeights()).toEqual(['38px', '51px']);
+    await click('Go to the next week');
+    expect(rowHeights()).toEqual(['38px', '38px']);
+  });
+
+  it('keeps the table open in the side panel', async () => {
+    await render('', several, true);
+    expect(rowHeights()).toEqual(['38px', '51px']);
+  });
+
+  it('skips days and cells without tasks when moving with Tab', () => {
+    const labels = [...table().querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
+      .filter((el) => el.tabIndex === 0)
+      .map((el) => el.getAttribute('aria-label') ?? el.textContent);
+    expect(labels).toEqual([
+      'Thursday, October 15',
+      'Friday, October 16',
+      'Database',
+      'Database Thursday, October 15 Assignment 1',
+      'Networks',
+      expect.stringMatching(/^Networks Friday, October 16/),
+    ]);
   });
 
   it('counts everything stacked in a folded cell', () => {

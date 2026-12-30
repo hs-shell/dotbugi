@@ -32,6 +32,7 @@ interface WeekViewProps {
   isLoading: boolean;
   isError: boolean;
   row: TaskRowActions;
+  inSidePanel?: boolean;
 }
 
 const shortDate = (date: Date) => `${date.getMonth() + 1}/${date.getDate()}`;
@@ -46,7 +47,7 @@ function sectionTitle(key: WeekKey, now: Date, t: TFunction<'dashboard'>): strin
 }
 
 export default function WeekView(props: WeekViewProps) {
-  const { tasks, now, filter, query, isLoading, isError, row } = props;
+  const { tasks, now, filter, query, isLoading, isError, row, inSidePanel = false } = props;
   const { t } = useTranslation('dashboard');
   const [pick, setPick] = useState<WeekPick>(NO_PICK);
   const weeks = countWeeks(tasks, now);
@@ -119,7 +120,7 @@ export default function WeekView(props: WeekViewProps) {
         }}
         scrollRef={tableRef}
         position={position}
-        isWide={isTableWide}
+        isWide={inSidePanel || isTableWide}
         onWiden={() => setIsTableWide(true)}
         onUserScroll={() => onUserScroll('table')}
         onScroll={onTableScroll}
