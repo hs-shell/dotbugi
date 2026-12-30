@@ -202,6 +202,49 @@
   }
 }
 
+/* 새 대시보드: :host 의 버튼 배경·링크 색을 되돌린다. 유틸리티 클래스가 덮을 수 있게 base 에 둔다 */
+@layer base {
+  .dotbugi-new button {
+    background-color: transparent;
+  }
+  .dotbugi-new a,
+  .dotbugi-new a:hover {
+    color: inherit;
+    font-weight: inherit;
+  }
+}
+.dotbugi-new :is(button, a, input):focus-visible {
+  outline: 2px solid #7b2f31;
+  outline-offset: -2px;
+}
+
+/* GitHub 별 배너 */
+.dotbugi-star:hover .dotbugi-star-text,
+.dotbugi-star:focus-visible .dotbugi-star-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dotbugi-star-icon {
+  transform-origin: 50% 53%;
+}
+@keyframes dotbugi-star-pop {
+  0% {
+    transform: none;
+  }
+  45% {
+    transform: rotate(50deg) scale(1.35);
+  }
+  100% {
+    transform: rotate(72deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dotbugi-star:hover .dotbugi-star-icon,
+  .dotbugi-star:focus-visible .dotbugi-star-icon {
+    animation: dotbugi-star-pop 0.5s ease-out;
+  }
+}
+
 /* 플레이어 팝오버는 닫혀도 마운트돼 있다(재생 유지). Radix 위치 래퍼는 내용 크기만큼 남아 클릭을 가로채므로 닫힌 동안만 통과시킨다 */
 [data-radix-popper-content-wrapper]:has(> [data-player-popover][data-state='closed']) {
   pointer-events: none;

@@ -1,0 +1,81 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { Task, TaskKind } from '@/lib/dashboardTasks';
+import { countByKind, filterTasks, isDoneOnly, searchTasks, type TaskFilter } from '@/lib/taskFilters';
+import { groupByDeadline } from '@/lib/taskGroups';
+
+import AllDone from './AllDone';
+import DoneSheet from './DoneSheet';
+import DoneToggle from './DoneToggle';
+import KindTabs from './KindTabs';
+import LoadStatus from './LoadStatus';
+import TaskRow, { type TaskRowActions } from './TaskRow';
+import { groupHeading } from './taskText';
+
+interface ListViewProps {
+  tasks: Task[];
+  now: Date;
+  filter: TaskFilter;
+  query: string;
+  kind: TaskKind | 'all';
+  onKindChange: (kind: TaskKind | 'all') => void;
+  isPending: boolean;
+  isError: boolean;
+  row: TaskRowActions;
+}
+
+export default function ListView(props: ListViewProps) {
+  const { tasks, now, filter, query, kind, onKindChange, isPending, isError, row } = props;
+  const { t, i18n } = useTranslation('dashboard');
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  const shown = searchTasks(filterTasks(tasks, filter), query).filter((task) => kind === 'all' || task.kind === kind);
+  const groups = groupByDeadline(
+    shown.filter((task) => !task.done),
+    now
+  );
+  const done = shown.filter((task) => task.done);
+  const doneOnly = isDoneOnly(filter);
+  const allDone = !doneOnly && tasks.every((task) => task.done);
+  const noMatch = !allDone && groups.length === 0 && !(doneOnly && done.length > 0);
+  const ready = !isPending && !isError;
+  const hasSheet = ready && !doneOnly && done.length > 0;
+
+  return (
+    <>
+      <KindTabs active={kind} counts={countByKind(tasks, filter)} onSelect={onKindChange} />
+      {!ready ? (
+        <LoadStatus isPending={isPending} />
+      ) : (
+        <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          {groups.map((group) => {
+            const heading = groupHeading(group.key, now, i18n.language, t);
+            return (
+              <section key={group.key} className="shrink-0 pt-[14px]">
+                <h2 className="m-0 flex items-baseline gap-[8px] px-[16px] pb-[4px] text-[13px] font-bold">
+                  <span>{heading.title}</span>
+                  <span className="text-[12px] font-normal text-[#625a52]">{heading.date}</span>
+                </h2>
+                {group.tasks.map((task) => (
+                  <TaskRow key={task.id} task={task} now={now} {...row} />
+                ))}
+              </section>
+            );
+          })}
+          {noMatch && <p className="m-0 px-[16px] py-[32px] text-[#625a52]">{t('list.noMatch')}</p>}
+          {allDone && <AllDone />}
+          {doneOnly && (
+            <div className="py-[8px]">
+              {done.map((task) => (
+                <TaskRow key={task.id} task={task} now={now} {...row} />
+              ))}
+            </div>
+          )}
+        </main>
+      )}
+      {hasSheet && !sheetOpen && <DoneToggle count={done.length} open={false} onClick={() => setSheetOpen(true)} />}
+      {hasSheet && sheetOpen && <DoneSheet tasks={done} now={now} row={row} onClose={() => setSheetOpen(false)} />}
+    </>
+  );
+}

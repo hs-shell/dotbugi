@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGUAGES, changeLanguage, type LanguageCode } from '@/i18n';
-import { Globe, X, Download, RefreshCw } from 'lucide-react';
+import { Globe, X, Download, RefreshCw, LayoutList } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import GoogleCalendar from '@/assets/calendar.webp';
 import GmailIcon from '@/assets/gmail.webp';
 import { downloadLogs } from '@/lib/logger';
+import { saveDesign } from '@/lib/designSetting';
 
 const CONTACT_EMAIL = 'hsu.dotbugi@gmail.com';
 const KAKAO_LINK = 'https://open.kakao.com/o/sZBnxllh';
@@ -44,6 +45,17 @@ export default function Setting({
 
   return (
     <div className="w-full h-full flex flex-col gap-3 py-2">
+      {/* 새 디자인으로 돌아가기 */}
+      <Card className="bg-white rounded-2xl w-full border-0 shadow-none px-1.5 py-1.5">
+        <button
+          onClick={() => saveDesign('new')}
+          className="flex items-center w-full h-14 rounded-2xl px-4 py-3 gap-x-3 cursor-pointer bg-white hover:bg-zinc-100 transition-colors duration-500"
+        >
+          <LayoutList className="w-5 h-5 text-zinc-500 shrink-0" />
+          <span className="flex-1 text-lg font-semibold text-zinc-600 text-left">{t('dashboard:settings.useNew')}</span>
+        </button>
+      </Card>
+
       {/* Google Calendar 배너 */}
       <Card
         className="bg-white rounded-2xl w-full border-0 shadow-none px-4 py-4 cursor-pointer"

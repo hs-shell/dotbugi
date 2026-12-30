@@ -1,0 +1,111 @@
+{
+  "view": {
+    "label": "表示方法",
+    "list": "リスト",
+    "week": "週間"
+  },
+  "header": {
+    "search": "検索",
+    "searchPlaceholder": "科目やタイトル",
+    "filter": "フィルター",
+    "refresh": "更新",
+    "more": "その他",
+    "sync": "カレンダー同期",
+    "settings": "設定"
+  },
+  "filter": {
+    "applied": "適用中のフィルター",
+    "remove": "{{name}}を解除",
+    "course": "科目",
+    "due": "締切",
+    "status": "状態",
+    "dated": "期限あり",
+    "undated": "期限なし",
+    "todo": "未完了",
+    "done": "完了"
+  },
+  "tabs": {
+    "label": "種類",
+    "all": "すべて",
+    "vod": "講義",
+    "assign": "課題",
+    "quiz": "クイズ"
+  },
+  "kind": {
+    "vod": "講義",
+    "assign": "課題",
+    "quiz": "クイズ"
+  },
+  "mark": {
+    "vod": "講",
+    "assign": "課",
+    "quiz": "ク"
+  },
+  "group": {
+    "today": "今日",
+    "tomorrow": "明日",
+    "dayAfter": "明後日",
+    "inDays": "{{count}}日後",
+    "later": "7日以降",
+    "undated": "期限なし",
+    "expired": "締切済み"
+  },
+  "row": {
+    "daysLeft": "残り{{count}}日",
+    "noTime": "なし",
+    "submitted": "提出済み",
+    "attended": "出席",
+    "unwatched": "未視聴",
+    "undated": "期限なし",
+    "expired": "締切"
+  },
+  "list": {
+    "noMatch": "該当するタスクはありません",
+    "allDone": "すべて完了しました！",
+    "allDoneDesc": "残りの講義・課題・クイズはありません",
+    "mascot": "虫眼鏡の顔をしたキャラクター、ドットブギ"
+  },
+  "done": {
+    "title": "完了",
+    "count": "{{count}}件",
+    "expand": "開く",
+    "collapse": "閉じる",
+    "close": "完了リストを閉じる"
+  },
+  "week": {
+    "thisWeek": "今週",
+    "wholeWeek": "今週すべて",
+    "dayDue": "{{day}}締切",
+    "searchResults": "検索結果{{count}}件",
+    "nothingDue": "締切はありません",
+    "noItems": "なし",
+    "rest": "表にないもの: {{list}}",
+    "restExpired": "締切済み{{count}}",
+    "restLater": "7日以降{{count}}",
+    "restUndated": "期限なし{{count}}"
+  },
+  "hide": {
+    "hidden": "非表示にしました",
+    "undo": "元に戻す"
+  },
+  "settings": {
+    "title": "設定",
+    "back": "タスクに戻る",
+    "design": "画面デザイン",
+    "newDesign": "新しいデザイン",
+    "newDesignDesc": "締切順のリストと週間表",
+    "classicDesign": "以前のデザイン",
+    "classicDesignDesc": "カードリストと下部タブ",
+    "designNote": "ダッシュボードと講義プレーヤーに適用されます",
+    "useNew": "新しいデザインを使う",
+    "calendar": "Google Calendar連携",
+    "show": "再表示",
+    "kakao": "KakaoTalkオープンチャット",
+    "newTab": "新しいタブ",
+    "email": "メール",
+    "zip": "ZIPファイル",
+    "saved": "保存しました",
+    "starTitle": "調査費は\n星ひとつで十分です",
+    "starAction": "GitHubでスターを付ける"
+  }
+}
