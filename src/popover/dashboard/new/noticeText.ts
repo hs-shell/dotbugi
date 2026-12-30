@@ -32,6 +32,8 @@ const NOTICES: Record<string, [NoticeTag | null, string]> = {
   'vodDownload.failed': ['failed', 'download'],
   'vodDownload.encrypted': ['failed', 'encrypted'],
   'vodDownload.unsupported': ['failed', 'unsupported'],
+  'vodDownload.allDone': ['done', 'downloads'],
+  'vodDownload.partial': ['failed', 'downloadsPartial'],
 };
 
 export function toNoticeText({ messageKey, messageParams }: Notification): NoticeText {

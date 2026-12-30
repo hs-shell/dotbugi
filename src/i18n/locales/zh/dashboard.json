@@ -90,6 +90,10 @@
     "restLater": "7天以后{{count}}",
     "restUndated": "无期限{{count}}"
   },
+  "download": {
+    "running": "下载中",
+    "cancel": "取消"
+  },
   "hide": {
     "hidden": "已隐藏",
     "undo": "撤销"

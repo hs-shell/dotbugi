@@ -86,7 +86,22 @@
     "failed": "下载失败",
     "encrypted": "视频已加密，无法下载",
     "unsupported": "此浏览器不支持保存文件",
-    "busy": "已有下载正在进行"
+    "busy": "已有下载正在进行",
+    "allDone": "{{count}}个课程下载完成",
+    "partial": "{{total}}个课程中{{failed}}个下载失败",
+    "menu": {
+      "download": "下载",
+      "downloadAll": "全部下载"
+    },
+    "tag": {
+      "started": "下载中",
+      "done": "下载完成",
+      "cancelled": "已取消下载",
+      "busy": "正在下载另一个课程",
+      "failed": "下载失败",
+      "encrypted": "视频已加密，无法下载",
+      "unsupported": "此浏览器不支持保存文件"
+    }
   },
   "calendar": {
     "bannerTitle": "Google Calendar 同步",
@@ -210,6 +225,8 @@
     "unsupported": "不支持的浏览器",
     "deleting": "正在从日历中删除",
     "eventsDeleted": "删除{{count}}个日程",
-    "eventsLeft": "{{total}}个日程中剩余{{failed}}个"
+    "eventsLeft": "{{total}}个日程中剩余{{failed}}个",
+    "downloads": "下载{{count}}个课程",
+    "downloadsPartial": "下载{{total}}个课程中{{failed}}个"
   }
 }

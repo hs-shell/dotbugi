@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
 import { useCalendarConnection } from '@/hooks/useCalendarConnection';
+import { useDesignSetting } from '@/hooks/useDesignSetting';
 import { useHiddenTasks } from '@/hooks/useHiddenTasks';
 import { useNotifications } from '@/hooks/useNotifications';
 import { useRefreshNotice } from '@/hooks/useRefreshNotice';
@@ -64,7 +65,7 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
 
   const showUndated = useUndatedSetting();
 
-  const download = useVodDownload(notifications.pushNotification);
+  const download = useVodDownload(notifications.pushNotification, useDesignSetting() === 'classic');
 
   useRefreshNotice(courseData, notifications, pageBanner);
 

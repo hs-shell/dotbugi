@@ -6,6 +6,7 @@ import StickyPopoverTrigger from './components/StickyPopoverTrigger';
 import InfoBubble from './components/InfoBubble';
 import NotificationBubble from './components/NotificationBubble';
 import ClassicDashboard from './ClassicDashboard';
+import DownloadToast from './new/DownloadToast';
 import NewPopover from './new/NewPopover';
 import NewTrigger from './new/NewTrigger';
 import Notices from './new/Notices';
@@ -83,8 +84,22 @@ export default function Dashboard() {
 
   // 설정을 읽기 전에는 어느 쪽 알림도 그리지 않는다
   const NoticeList = design === 'new' ? Notices : design === 'classic' ? NotificationBubble : null;
-  const noticeList = NoticeList && notifications.length > 0 && (
+  const notices = NoticeList && notifications.length > 0 && (
     <NoticeList notifications={notifications} onDismiss={dismissNotification} />
+  );
+  // 새 디자인의 다운로드 막대는 목록을 가리지 않도록 알림과 같은 자리에 띄운다
+  const downloadBar = design === 'new' && data.download.activeUrl !== null && (
+    <div className="min-w-[200px] whitespace-nowrap">
+      <DownloadToast {...data.download} />
+    </div>
+  );
+  const noticeList = downloadBar ? (
+    <div className="flex flex-col items-end gap-[6px]">
+      {notices}
+      {downloadBar}
+    </div>
+  ) : (
+    notices
   );
 
   const bubbles = isOpen && noticeList && (

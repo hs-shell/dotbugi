@@ -86,7 +86,22 @@
     "failed": "다운로드에 실패했어요",
     "encrypted": "암호화된 영상이라 다운로드할 수 없어요",
     "unsupported": "이 브라우저는 파일 저장을 지원하지 않아요",
-    "busy": "이미 다운로드 중이에요"
+    "busy": "이미 다운로드 중이에요",
+    "allDone": "강의 {{count}}개 다운로드 완료",
+    "partial": "강의 {{total}}개 중 {{failed}}개 다운로드 실패",
+    "menu": {
+      "download": "다운로드",
+      "downloadAll": "전체 다운로드"
+    },
+    "tag": {
+      "started": "다운로드 중",
+      "done": "다운로드 완료",
+      "cancelled": "다운로드를 취소했습니다",
+      "busy": "다른 강의를 다운로드 중입니다",
+      "failed": "다운로드에 실패했습니다",
+      "encrypted": "암호화된 영상이라 다운로드할 수 없습니다",
+      "unsupported": "이 브라우저는 파일 저장을 지원하지 않습니다"
+    }
   },
   "calendar": {
     "bannerTitle": "Google Calendar 연동",
@@ -210,6 +225,8 @@
     "unsupported": "지원하지 않는 브라우저",
     "deleting": "캘린더에서 삭제하는 중",
     "eventsDeleted": "일정 {{count}}개 삭제",
-    "eventsLeft": "일정 {{total}}개 중 {{failed}}개 남음"
+    "eventsLeft": "일정 {{total}}개 중 {{failed}}개 남음",
+    "downloads": "강의 {{count}}개 다운로드",
+    "downloadsPartial": "강의 {{total}}개 중 {{failed}}개 다운로드"
   }
 }
