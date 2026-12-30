@@ -108,7 +108,12 @@
     "description": "設定でいつでも変更できます。",
     "classicPreview": "以前のデザインのプレビュー",
     "newPreview": "新しいデザインのプレビュー",
-    "changes": "何が変わりましたか？"
+    "changes": "何が変わりましたか？",
+    "popupsTitle": "ポップアップも非表示にしますか？",
+    "popupsDescription": "トップページのお知らせポップアップを非表示にします。",
+    "popupsNote": "重要なお知らせを見逃す可能性があります。設定でいつでも変更できます。",
+    "popupsKeep": "そのまま",
+    "popupsHide": "非表示にする"
   },
   "settings": {
     "title": "設定",

@@ -108,7 +108,12 @@
     "description": "설정에서 언제든 바꿀 수 있습니다.",
     "classicPreview": "이전 디자인 미리보기",
     "newPreview": "새 디자인 미리보기",
-    "changes": "무엇이 바뀌었나요?"
+    "changes": "무엇이 바뀌었나요?",
+    "popupsTitle": "팝업도 숨길까요?",
+    "popupsDescription": "메인 화면에 뜨는 공지 팝업을 숨깁니다.",
+    "popupsNote": "중요한 공지를 놓칠 수 있습니다. 설정에서 언제든 바꿀 수 있습니다.",
+    "popupsKeep": "그대로 두기",
+    "popupsHide": "숨기기"
   },
   "settings": {
     "title": "설정",
