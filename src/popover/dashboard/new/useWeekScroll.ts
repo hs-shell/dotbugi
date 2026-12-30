@@ -14,6 +14,8 @@ export function useWeekScroll(weeks: number) {
   const listRef = useRef<HTMLElement>(null);
   // 옮겨 갈 주. 스크롤이 끝나기 전에 화살표를 또 눌러도 그다음 주로 간다. 표를 손으로 밀면 주 중간(소수)일 수 있다
   const [position, setPosition] = useState(0);
+  // 보고 있는 쪽을 넓힌다
+  const [isTableWide, setIsTableWide] = useState(false);
   // 화살표나 날짜로 옮기는 동안에는 서로 따라가지 않는다. 사용자가 직접 움직인 쪽만 따라간다
   const movedByUserRef = useRef<'table' | 'list' | null>(null);
 
@@ -38,7 +40,10 @@ export function useWeekScroll(weeks: number) {
     tableRef,
     listRef,
     position,
+    isTableWide,
+    setIsTableWide,
     goToWeek: (week: number) => {
+      setIsTableWide(true);
       movedByUserRef.current = null;
       moveTable(week);
       moveList(`[data-week="${week}"]`);
@@ -57,6 +62,7 @@ export function useWeekScroll(weeks: number) {
     onListScroll: () => {
       const list = listRef.current;
       if (!list || movedByUserRef.current !== 'list') return;
+      setIsTableWide(false);
       const passed = [...list.querySelectorAll<HTMLElement>('[data-week]')].filter(
         (section) => section.offsetTop <= list.scrollTop + HEADING_HEIGHT
       );

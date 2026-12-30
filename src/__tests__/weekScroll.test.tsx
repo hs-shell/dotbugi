@@ -5,10 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '@/i18n';
 import { toTasks } from '@/lib/dashboardTasks';
 import { EMPTY_FILTER } from '@/lib/taskFilters';
+import type { WeekMark } from '@/lib/weekTable';
 import type { TaskRowActions } from '@/popover/dashboard/new/TaskRow';
+import WeekMarks from '@/popover/dashboard/new/WeekMarks';
 import WeekView from '@/popover/dashboard/new/WeekView';
 
-import { assign, NOW } from './dashboardFixtures';
+import { assign, NOW, vod } from './dashboardFixtures';
 
 vi.unmock('@/i18n');
 
@@ -58,11 +60,11 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-const render = (query = '') =>
+const render = (query = '', shownTasks = tasks) =>
   act(async () =>
     root.render(
       <WeekView
-        tasks={tasks}
+        tasks={shownTasks}
         now={NOW}
         filter={EMPTY_FILTER}
         query={query}
@@ -150,5 +152,64 @@ describe('moving between weeks', () => {
     expect(headings()).toEqual(['In 2 weeks (10/28 – 11/3)']);
     await render('nothing like this');
     expect(list().textContent).toBe('No matching tasks');
+  });
+});
+
+describe('giving room to the part in use', () => {
+  const rowHeights = () => [...table().querySelectorAll<HTMLElement>('[data-course]')].map((el) => el.style.height);
+  const several = toTasks(
+    [vod('lecture', { courseTitle: 'Networks', range: '2026-10-12 00:00:00 ~ 2026-10-16 23:59:59' })],
+    [
+      assign('first', '2026-10-15 23:00:00'),
+      assign('report', '2026-10-16 23:59:00', { courseTitle: 'Networks' }),
+      assign('essay', '2026-10-16 23:59:00', { courseTitle: 'Networks' }),
+    ],
+    []
+  );
+  const wheel = (el: Element) => act(async () => void el.dispatchEvent(new WheelEvent('wheel', { bubbles: true })));
+
+  beforeEach(() => render('', several));
+
+  it('opens the table while it is used and folds it again for the list', async () => {
+    expect(rowHeights()).toEqual(['29px', '29px']);
+    await wheel(table());
+    expect(rowHeights()).toEqual(['38px', '51px']);
+    await wheel(list());
+    await act(async () => void list().dispatchEvent(new Event('scroll', { bubbles: true })));
+    expect(rowHeights()).toEqual(['29px', '29px']);
+  });
+
+  it('opens the table with the arrows', async () => {
+    await render();
+    await click('Go to the next week');
+    expect(rowHeights()).toEqual(['38px']);
+    await act(async () => list().click());
+    expect(rowHeights()).toEqual(['29px']);
+  });
+
+  it('opens only the row of the picked cell and closes it when picked again', async () => {
+    const cell = () => table().querySelector<HTMLButtonElement>('button[aria-label^="Networks Friday, October 16"]')!;
+    await act(async () => cell().click());
+    expect(rowHeights()).toEqual(['29px', '51px']);
+    await act(async () => cell().click());
+    expect(rowHeights()).toEqual(['29px', '29px']);
+  });
+
+  it('counts everything stacked in a folded cell', () => {
+    expect([...table().querySelectorAll('[data-total]')].map((el) => el.textContent)).toEqual(['3']);
+  });
+});
+
+describe('WeekMarks', () => {
+  it('keeps the most urgent mark in front while folded', async () => {
+    const marks: WeekMark[] = [
+      { kind: 'vod', count: 1, tone: 'done' },
+      { kind: 'assign', count: 1, tone: 'left' },
+      { kind: 'quiz', count: 1, tone: 'soon' },
+    ];
+    await act(async () => root.render(<WeekMarks marks={marks} isOpen={false} />));
+    const layers = [...host.querySelectorAll<HTMLElement>('[data-mark]')];
+    layers.sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
+    expect(layers.map((el) => el.dataset.mark)).toEqual(['quiz', 'assign', 'vod']);
   });
 });

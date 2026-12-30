@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { WEEK_DAYS } from '@/lib/dueStatus';
 import type { WeekPick, WeekRow } from '@/lib/weekTable';
 
-import { TONE_BOX } from './statusStyle';
 import { formatLongDate, formatWeekday } from './taskText';
+import WeekMarks from './WeekMarks';
+import { weekRowHeight } from './weekRowHeight';
 
 interface WeekGridProps {
   rows: WeekRow[];
@@ -19,6 +20,9 @@ interface WeekGridProps {
   scrollRef: RefObject<HTMLDivElement>;
   /** 지금 있거나 옮겨 가는 주 */
   position: number;
+  /** 표를 보는 중이면 펼치고, 아니면 줄여서 목록에 자리를 준다 */
+  isWide: boolean;
+  onWiden: () => void;
   onUserScroll: () => void;
   onScroll: (firstDay: number) => void;
 }
@@ -27,7 +31,8 @@ const TINT = 'bg-[#efe9e0]';
 const FIXED = 'sticky left-0 z-[1] bg-white';
 
 export default function WeekGrid(props: WeekGridProps) {
-  const { rows, weeks, now, pick, onPick, onGoToWeek, scrollRef, position, onUserScroll, onScroll } = props;
+  const { rows, weeks, now, pick, onPick, onGoToWeek, scrollRef, position, isWide, onWiden, onUserScroll, onScroll } =
+    props;
   const { t, i18n } = useTranslation('dashboard');
   const [firstDay, setFirstDay] = useState(0);
   const days = weeks * WEEK_DAYS;
@@ -67,8 +72,10 @@ export default function WeekGrid(props: WeekGridProps) {
   );
 
   return (
-    // 과목이 많아도 아래 목록이 절반은 남도록 표는 그 안에서 위아래로 스크롤한다
-    <div className="flex max-h-[50%] min-h-0 shrink flex-col border-b border-[#a89f94] pl-[16px] pr-[8px]">
+    // 과목이 아주 많아도 목록이 남도록, 넘치는 만큼은 표 안에서 위아래로 스크롤한다
+    <div
+      className={`flex min-h-0 shrink flex-col border-b border-[#a89f94] pl-[16px] pr-[8px] ${isWide ? '' : 'max-h-[60%]'}`}
+    >
       <div
         ref={scrollRef}
         onScroll={({ currentTarget: el }) => {
@@ -78,11 +85,17 @@ export default function WeekGrid(props: WeekGridProps) {
           setFirstDay(first);
           onScroll(first);
         }}
-        onWheel={onUserScroll}
+        onWheel={() => {
+          onUserScroll();
+          onWiden();
+        }}
         onPointerDown={onUserScroll}
-        onTouchMove={onUserScroll}
+        onTouchMove={() => {
+          onUserScroll();
+          onWiden();
+        }}
         onKeyDown={onUserScroll}
-        className="snap-x snap-mandatory scroll-pl-[88px] overflow-auto overscroll-x-contain [&::-webkit-scrollbar]:h-0"
+        className="snap-x snap-mandatory scroll-pl-[88px] overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="sticky top-0 z-[2] grid bg-white" style={grid}>
           {/* 화살표를 누른 것은 표를 직접 민 것이 아니다. 움직이는 중에 또 눌러도 옮겨 갈 주를 지킨다 */}
@@ -106,43 +119,44 @@ export default function WeekGrid(props: WeekGridProps) {
             </button>
           ))}
         </div>
-        {rows.map((row) => (
-          <div key={row.course} className="grid border-t border-[#d8d2ca]" style={grid}>
-            <button
-              type="button"
-              title={row.course}
-              aria-pressed={pick.course === row.course && pick.day === null}
-              onClick={() => onPick({ day: null, course: row.course }, firstDay)}
-              className={`min-h-[38px] min-w-0 cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap pr-[2px] text-left text-[12px] tracking-[-0.03em] ${FIXED} ${pick.course === row.course ? 'font-bold' : 'font-medium'}`}
+        {rows.map((row) => {
+          // 접힌 표에서는 고른 과목의 줄만 펼친다
+          const isOpen = isWide || pick.course === row.course;
+          return (
+            <div
+              key={row.course}
+              data-course={row.course}
+              className="box-border grid border-t border-[#d8d2ca] transition-[height] duration-200 motion-reduce:transition-none"
+              style={{ ...grid, height: weekRowHeight(row.cells, isOpen) }}
             >
-              {row.course}
-            </button>
-            {row.cells.map((marks, day) => {
-              const tinted = hasPick && (pick.day === day || pick.day === null);
-              const inCourse = pick.course === null || pick.course === row.course;
-              const kinds = marks.map((m) => `${t(`kind.${m.kind}`)} ${m.count}`).join(', ');
-              return (
-                <button
-                  key={day}
-                  type="button"
-                  aria-label={`${row.course} ${formatLongDate(dates[day], i18n.language)} ${kinds || t('week.noItems')}`}
-                  onClick={() => onPick({ day, course: row.course }, firstDay)}
-                  className={`flex min-h-[38px] cursor-pointer flex-col items-center justify-center gap-[2px] py-[4px] ${passed(day)} ${tinted && inCourse ? TINT : ''}`}
-                >
-                  {marks.map((m) => (
-                    <span
-                      key={m.kind}
-                      className={`flex h-[21px] min-w-[21px] items-center justify-center border px-[3px] text-[12px] font-bold leading-none ${TONE_BOX[m.tone]}`}
-                    >
-                      {t(`mark.${m.kind}`)}
-                      {m.count > 1 ? m.count : ''}
-                    </span>
-                  ))}
-                </button>
-              );
-            })}
-          </div>
-        ))}
+              <button
+                type="button"
+                title={row.course}
+                aria-pressed={pick.course === row.course && pick.day === null}
+                onClick={() => onPick({ day: null, course: row.course }, firstDay)}
+                className={`min-w-0 cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap pr-[2px] text-left text-[12px] tracking-[-0.03em] ${FIXED} ${pick.course === row.course ? 'font-bold' : 'font-medium'}`}
+              >
+                {row.course}
+              </button>
+              {row.cells.map((marks, day) => {
+                const tinted = hasPick && (pick.day === day || pick.day === null);
+                const inCourse = pick.course === null || pick.course === row.course;
+                const kinds = marks.map((m) => `${t(`kind.${m.kind}`)} ${m.count}`).join(', ');
+                return (
+                  <button
+                    key={day}
+                    type="button"
+                    aria-label={`${row.course} ${formatLongDate(dates[day], i18n.language)} ${kinds || t('week.noItems')}`}
+                    onClick={() => onPick({ day, course: row.course }, firstDay)}
+                    className={`relative z-0 cursor-pointer ${passed(day)} ${tinted && inCourse ? TINT : ''}`}
+                  >
+                    <WeekMarks marks={marks} isOpen={isOpen} />
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

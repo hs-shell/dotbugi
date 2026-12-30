@@ -50,8 +50,18 @@ export default function WeekView(props: WeekViewProps) {
   const { t } = useTranslation('dashboard');
   const [pick, setPick] = useState<WeekPick>(NO_PICK);
   const weeks = countWeeks(tasks, now);
-  const { tableRef, listRef, goToWeek, goToTask, position, onUserScroll, onTableScroll, onListScroll } =
-    useWeekScroll(weeks);
+  const {
+    tableRef,
+    listRef,
+    position,
+    isTableWide,
+    setIsTableWide,
+    goToWeek,
+    goToTask,
+    onUserScroll,
+    onTableScroll,
+    onListScroll,
+  } = useWeekScroll(weeks);
   if (isLoading) return <WeekSkeleton />;
   if (isError) return <LoadStatus isPending={false} />;
 
@@ -68,6 +78,7 @@ export default function WeekView(props: WeekViewProps) {
   const choose = (next: WeekPick, firstDay: number) => {
     const picked = togglePick(pick, next);
     setPick(picked);
+    setIsTableWide(false);
     const found = ordered.filter((task) => isPicked(task, picked, now));
     // 과목만 고르면 보고 있던 주부터 찾는다
     const task = found.find((item) => (dayOffset(item, now) ?? -1) >= firstDay) ?? found[0];
@@ -108,17 +119,20 @@ export default function WeekView(props: WeekViewProps) {
         }}
         scrollRef={tableRef}
         position={position}
+        isWide={isTableWide}
+        onWiden={() => setIsTableWide(true)}
         onUserScroll={() => onUserScroll('table')}
         onScroll={onTableScroll}
       />
       <main
         ref={listRef}
+        onClick={() => setIsTableWide(false)}
         onScroll={onListScroll}
         onWheel={() => onUserScroll('list')}
         onPointerDown={() => onUserScroll('list')}
         onTouchMove={() => onUserScroll('list')}
         onKeyDown={() => onUserScroll('list')}
-        className="relative min-h-[112px] flex-1 overflow-y-auto"
+        className="relative min-h-[92px] flex-1 overflow-y-auto"
       >
         {sections.slice(0, split).map(renderSection)}
         {split < sections.length && <div className="min-h-full">{sections.slice(split).map(renderSection)}</div>}
