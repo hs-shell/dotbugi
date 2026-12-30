@@ -22,13 +22,13 @@ const assign = (title: string): Assign => ({
 const assigns = [assign('A'), assign('B'), assign('C')];
 const none: never[] = [];
 
-const midnight = new Date(2026, 9, 14).toISOString();
-const expectedEvent = (title: string) => ({
-  summary: `Databases - ${title}`,
-  colorId: '9',
-  start: { dateTime: midnight, timeZone: 'Asia/Seoul' },
-  end: { dateTime: midnight, timeZone: 'Asia/Seoul' },
-});
+const at = (hours: number) => {
+  const time = { dateTime: new Date(2026, 9, 14, hours).toISOString(), timeZone: 'Asia/Seoul' };
+  return { start: time, end: time };
+};
+const expectedEvent = (title: string) => ({ summary: `Databases - ${title}`, colorId: '9', ...at(22) });
+/** 마감 시각을 버리던 버전이 넣어 둔 일정 */
+const oldEvent = (title: string, id = `old-${title}`) => ({ ...expectedEvent(title), id, ...at(0) });
 
 const reply = (status: number, body: unknown = {}) =>
   ({ status, ok: status >= 200 && status < 300, json: async () => body }) as Response;
@@ -50,24 +50,43 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-/** 목록은 existing, POST 는 제목별로 정한 상태를 차례로 돌려준다 */
-function stubCalendar({ existing = [] as object[], listStatus = 200, post = {} as Record<string, number[]> } = {}) {
+/** 목록은 지금 캘린더, POST 는 제목별, PATCH 는 id 별로 정한 상태를 차례로 돌려준다 */
+function stubCalendar({
+  existing = [] as { id?: string; [key: string]: unknown }[],
+  listStatus = 200,
+  post = {} as Record<string, number[]>,
+  patch = {} as Record<string, number[]>,
+} = {}) {
   const posted: Record<string, unknown>[] = [];
+  const patched: { id: string; body: object }[] = [];
+  const calendar: object[] = [...existing];
   const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-    if (init?.method !== 'POST') return reply(listStatus, { items: existing });
+    if (init?.method === 'PATCH') {
+      expect(url.startsWith(`${EVENTS_URL}/`)).toBe(true);
+      const id = url.slice(EVENTS_URL.length + 1);
+      const body = JSON.parse(init.body as string);
+      patched.push({ id, body });
+      const status = patch[id]?.shift() ?? 200;
+      const index = existing.findIndex((e) => e.id === id);
+      if (status === 200) calendar[index] = { ...calendar[index], ...body };
+      return reply(status);
+    }
+    if (init?.method !== 'POST') return reply(listStatus, { items: [...calendar] });
     expect(url).toBe(EVENTS_URL);
     const body = JSON.parse(init.body as string);
     posted.push(body);
-    return reply(post[body.summary]?.shift() ?? 200);
+    const status = post[body.summary]?.shift() ?? 200;
+    if (status === 200) calendar.push(body);
+    return reply(status);
   });
   vi.stubGlobal('fetch', fetchMock);
-  return { posted, fetchMock };
+  return { posted, patched, fetchMock };
 }
 
-async function sync() {
+async function sync(visible: Assign[] = assigns) {
   const hook = await renderHook(() => {
     const notifications = useNotifications();
-    return { notifications, calendar: useCalendarConnection(notifications, none, assigns, none) };
+    return { notifications, calendar: useCalendarConnection(notifications, none, visible, none) };
   }, undefined);
   // 이미 연결된 사용자의 흐름
   await act(async () => {
@@ -129,5 +148,112 @@ describe('calendar sync (current behaviour)', () => {
     const result = await sync();
     expect(posted).toHaveLength(5);
     expect(notices(result)).toEqual([{ messageKey: 'calendar.syncPartial', messageParams: { added: 2, failed: 1 } }]);
+  });
+});
+
+describe('events that older versions put at 00:00', () => {
+  const [a] = assigns;
+  const upToDate = [{ messageKey: 'calendar.syncNoNew', messageParams: undefined }];
+  const old = ['A', 'B', 'C'].map((title) => oldEvent(title));
+
+  it('moves them to the deadline instead of adding them again', async () => {
+    const { posted, patched } = stubCalendar({ existing: old });
+    const result = await sync();
+    expect(posted).toEqual([]);
+    expect(patched).toEqual(old.map(({ id }) => ({ id, body: at(22) })));
+    expect(notices(result)).toEqual(upToDate);
+  });
+
+  it('does nothing on the second sync', async () => {
+    const { posted, patched, fetchMock } = stubCalendar({ existing: old });
+    await sync();
+    vi.useRealTimers();
+    fetchMock.mockClear();
+    const result = await sync();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect([posted.length, patched.length]).toEqual([0, 3]);
+    expect(notices(result)).toEqual(upToDate);
+  });
+
+  it('leaves both alone when one is already at the deadline', async () => {
+    const { posted, patched } = stubCalendar({ existing: [oldEvent('A'), expectedEvent('A')] });
+    await sync([a]);
+    expect([posted, patched]).toEqual([[], []]);
+  });
+
+  it.each([
+    ['a description', { description: 'mine' }],
+    ['a location', { location: 'Room 1' }],
+    ['attendees', { attendees: [{ email: 'a@b.c' }] }],
+    ['a series', { recurringEventId: 's' }],
+    ['another title', { summary: 'Databases - a' }],
+    ['another colour', { colorId: '6' }],
+    ['another time', at(1)],
+  ])('adds a new event and leaves one the user changed (%s)', async (_name, changes) => {
+    const { posted, patched } = stubCalendar({ existing: [{ ...oldEvent('A'), ...changes }] });
+    await sync([a]);
+    expect(patched).toEqual([]);
+    expect(posted).toHaveLength(1);
+  });
+
+  const twins = [a, { ...a, url: `${a.url}-2`, dueDate: '2026-10-14 23:00:00' }];
+
+  it('uses one old event once for two tasks with the same title and day', async () => {
+    const { posted, patched } = stubCalendar({ existing: [oldEvent('A')] });
+    await sync(twins);
+    expect(patched).toEqual([{ id: 'old-A', body: at(22) }]);
+    expect(posted).toMatchObject([at(23)]);
+  });
+
+  it('moves one old event for each of two tasks with the same title and day', async () => {
+    const { posted, patched } = stubCalendar({ existing: [oldEvent('A', 'x'), oldEvent('A', 'y')] });
+    await sync(twins);
+    expect(patched).toEqual([
+      { id: 'x', body: at(22) },
+      { id: 'y', body: at(23) },
+    ]);
+    expect(posted).toEqual([]);
+  });
+
+  it('keeps the event of a task whose deadline really is 00:00', async () => {
+    const atMidnight = { ...a, dueDate: '2026-10-14 00:00:00' };
+    const { posted, patched } = stubCalendar({ existing: [oldEvent('A')] });
+    await sync([atMidnight]);
+    expect([posted, patched]).toEqual([[], []]);
+  });
+
+  it('does not take that event away for another task with the same title', async () => {
+    const atMidnight = { ...a, dueDate: '2026-10-14 00:00:00' };
+    const { posted, patched } = stubCalendar({ existing: [oldEvent('A')] });
+    await sync([atMidnight, a]);
+    expect(patched).toEqual([]);
+    expect(posted).toMatchObject([at(22)]);
+  });
+
+  it('retries a failed move once', async () => {
+    const { patched } = stubCalendar({ existing: old, patch: { 'old-A': [500, 200] } });
+    const result = await sync();
+    expect(patched).toHaveLength(4);
+    expect(notices(result)).toEqual(upToDate);
+  });
+
+  it('reports a move that keeps failing as failed', async () => {
+    stubCalendar({ existing: [oldEvent('A')], patch: { 'old-A': [500, 500] } });
+    const result = await sync([a]);
+    expect(notices(result)).toEqual([{ messageKey: 'calendar.syncFailed', messageParams: { failed: 1 } }]);
+  });
+
+  it('does not count moves as added when something else fails', async () => {
+    stubCalendar({ existing: [oldEvent('A')], patch: { 'old-A': [500, 500] } });
+    const result = await sync();
+    expect(notices(result)).toEqual([{ messageKey: 'calendar.syncPartial', messageParams: { added: 2, failed: 1 } }]);
+  });
+
+  it('drops the token on a 401 from a move', async () => {
+    const { posted } = stubCalendar({ existing: [oldEvent('A')], patch: { 'old-A': [401] } });
+    const result = await sync();
+    expect(result.current.calendar.isCalendarConnected).toBe(false);
+    expect(notices(result)).toEqual([{ messageKey: 'calendar.tokenExpired', messageParams: undefined }]);
+    expect(posted).toHaveLength(2);
   });
 });

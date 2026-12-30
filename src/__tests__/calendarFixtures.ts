@@ -15,10 +15,12 @@ export const storedAssign: Assign = {
 
 /** 마커가 생기기 전 버전이 storedAssign 으로 만든 모습 */
 export function unmarkedEvent(id: string, changes: object = {}) {
-  const [{ summary, colorId, start, end }] = convertCalendarEventsToGoogleEvents([
+  const [{ summary, colorId, start }] = convertCalendarEventsToGoogleEvents([
     dueDateItemToEvent(storedAssign, 'assign'),
   ]);
-  return { id, status: 'confirmed', summary, colorId, start, end, ...changes };
+  // 그 버전들은 마감 시각 대신 그날 0시에 넣었다
+  const midnight = { ...start, dateTime: new Date(2026, 8, 11).toISOString() };
+  return { id, status: 'confirmed', summary, colorId, start: midnight, end: midnight, ...changes };
 }
 
 export const markedEvent = (id: string, changes: object = {}) => ({

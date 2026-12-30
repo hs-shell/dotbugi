@@ -8,8 +8,8 @@ export interface ListedEvent {
   description?: string;
   location?: string;
   colorId?: string;
-  start?: { dateTime?: string };
-  end?: { dateTime?: string };
+  start?: { dateTime?: string; date?: string };
+  end?: { dateTime?: string; date?: string };
   attendees?: unknown[];
   attendeesOmitted?: boolean;
   recurrence?: string[];
@@ -49,7 +49,7 @@ async function listAll(token: string, query: Record<string, string>): Promise<Li
   return events.filter((event) => event.status !== 'cancelled');
 }
 
-const matchKey = (event: Pick<ListedEvent, 'summary' | 'colorId' | 'start' | 'end'>) =>
+export const matchKey = (event: Pick<ListedEvent, 'summary' | 'colorId' | 'start' | 'end'>) =>
   JSON.stringify([
     event.summary,
     event.colorId,
@@ -58,7 +58,7 @@ const matchKey = (event: Pick<ListedEvent, 'summary' | 'colorId' | 'start' | 'en
   ]);
 
 /** 사용자가 손댄 흔적(반복·참석자·설명·장소)이 있으면 후보로도 올리지 않는다 */
-const isPlainEvent = (event: ListedEvent) =>
+export const isPlainEvent = (event: ListedEvent) =>
   !event.recurrence &&
   !event.recurringEventId &&
   !event.attendees?.length &&
@@ -66,18 +66,20 @@ const isPlainEvent = (event: ListedEvent) =>
   !event.description &&
   !event.location;
 
-/** 마커가 없던 버전이 만든 일정 후보. 저장된 할 일과 제목·시작·끝·색이 모두 같아야 한다 */
+/** 마커가 없던 버전이 만든 일정 후보. 저장된 할 일과 제목·색이 같고 시작·끝이 지금 또는 이전 버전의 값이어야 한다 */
 async function findOlder(token: string, known: GoogleCalendarEvent[]): Promise<ListedEvent[] | null> {
   if (known.length === 0) return [];
 
-  const times = known.flatMap((e) => [Date.parse(e.start.dateTime), Date.parse(e.end.dateTime)]);
+  // 이미 옮긴 일정은 지금 시각에, 아직 옮기지 않은 일정은 이전 시각에 있다
+  const shapes = known.flatMap((e) => [e, ...(e.older ?? []).map((times) => ({ ...e, ...times }))]);
+  const times = shapes.flatMap((e) => [Date.parse(e.start.dateTime), Date.parse(e.end.dateTime)]);
   const events = await listAll(token, {
     // timeMin·timeMax 는 경계를 빼고 거르므로 하루씩 넓힌다
     timeMin: new Date(Math.min(...times) - DAY_MS).toISOString(),
     timeMax: new Date(Math.max(...times) + DAY_MS).toISOString(),
   });
 
-  const keys = new Set(known.map(matchKey));
+  const keys = new Set(shapes.map(matchKey));
   return events && events.filter((e) => !hasDotbugiMarker(e) && isPlainEvent(e) && keys.has(matchKey(e)));
 }
 
