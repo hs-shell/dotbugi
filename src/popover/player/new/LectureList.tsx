@@ -31,7 +31,7 @@ export default function LectureList(props: LectureListProps) {
 
   return (
     // 목록이 길어도 창 높이를 늘리지 않게 내용은 absolute 로 채운다
-    <aside className="relative w-[clamp(170px,34%,300px)] shrink-0 border-l border-[#d8d2ca]">
+    <aside className="relative w-[var(--player-list)] shrink-0 border-l border-[#d8d2ca]">
       <div className="absolute inset-0 flex flex-col">
         <div className="flex shrink-0 items-center gap-[8px] py-[6px] pl-[16px] pr-[6px]">
           <h2 className="m-0 text-[16px] font-bold">{t('lectureList')}</h2>
