@@ -31,5 +31,25 @@
     "count": "{{count}}",
     "shortIdle": "Videos",
     "shortPlaying": "Playing"
+  },
+  "empty": {
+    "hint": "No lectures left for the current period",
+    "open": "Missing a video?",
+    "fold": "Hide help",
+    "refresh": "Still missing? Press Refresh in Dotbugi",
+    "course": {
+      "title": "Is the course shown?",
+      "action": "Turn on Show next to the course on the LMS main page",
+      "example": "Algorithms"
+    },
+    "hidden": {
+      "title": "Did you hide the lecture?",
+      "action": "Press Show again in the Dotbugi settings",
+      "example": "Week 7"
+    },
+    "undated": {
+      "title": "Does it have no due date?",
+      "action": "Turn on videos with no due date in the Dotbugi filter"
+    }
   }
 }

@@ -31,5 +31,25 @@
     "count": "{{count}}件",
     "shortIdle": "講義",
     "shortPlaying": "再生"
+  },
+  "empty": {
+    "hint": "現在の期間に残っている講義はありません",
+    "open": "映像が表示されませんか？",
+    "fold": "案内を閉じる",
+    "refresh": "それでも表示されない場合は、Dotbugiで更新を押してください",
+    "course": {
+      "title": "科目を表示していますか？",
+      "action": "LMSメインの科目の横にある「表示」をオンにしてください",
+      "example": "データ構造"
+    },
+    "hidden": {
+      "title": "講義を非表示にしていませんか？",
+      "action": "Dotbugiの設定で「再表示」を押してください",
+      "example": "第7週の講義"
+    },
+    "undated": {
+      "title": "期限なしの講義ですか？",
+      "action": "Dotbugiのフィルターで期限なしの講義をオンにしてください"
+    }
   }
 }

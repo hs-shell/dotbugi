@@ -8,7 +8,7 @@ import { useDesignSetting } from '@/hooks/useDesignSetting';
 export default function PlayerApp() {
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const { vods, setVods, loadUnattendedVods } = useUnattendedVods(isPlaying);
+  const { vods, setVods, isLoaded, loadUnattendedVods } = useUnattendedVods(isPlaying);
   const design = useDesignSetting();
   // 재생 상태는 팝오버 안에서 만들어지므로 메뉴 버튼에 필요한 값만 받아 온다
   const [progress, setProgress] = useState({ index: 0, percent: 0 });
@@ -39,7 +39,8 @@ export default function PlayerApp() {
       <PlayerPopoverTrigger
         onClick={handleTriggerClick}
         isPlaying={isPlaying}
-        design={design}
+        // 목록을 읽기 전에 그리면 '들을 강의 없음' 모양이 잠깐 비친다
+        design={isLoaded ? design : null}
         count={vods.length}
         index={progress.index}
         percent={progress.percent}

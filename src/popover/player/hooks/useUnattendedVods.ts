@@ -41,7 +41,7 @@ async function readUnattendedVods(onLoad: (vods: Vod[]) => void): Promise<void> 
   }
   const showUndated = await loadShowUndated();
   loadDataFromStorage<Vod[]>('vod', (data) => {
-    if (!data) return;
+    if (!data) return onLoad([]);
     loadDataFromStorage<string[]>('hiddenTaskUrls', (hiddenUrls) => {
       const hidden = new Set(hiddenUrls ?? []);
       const playable = data.filter(
@@ -60,12 +60,16 @@ async function readUnattendedVods(onLoad: (vods: Vod[]) => void): Promise<void> 
 /** 플레이어에 띄울 미시청 영상 목록. 로드는 마운트, 팝오버 열기(호출 측), 스토리지 변경 이벤트에서 일어난다. */
 export function useUnattendedVods(isPlaying: boolean) {
   const [vods, setVods] = useState<Vod[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const loadUnattendedVods = useCallback(() => readUnattendedVods(setVods), []);
 
   // 첫 열기 때 "영상 없음" 이 먼저 보이지 않도록 마운트 시 미리 불러 둔다
   useEffect(() => {
-    readUnattendedVods(setVods);
+    readUnattendedVods((loaded) => {
+      setVods(loaded);
+      setIsLoaded(true);
+    });
   }, []);
 
   // Dashboard에서 새로고침 시 storage 변경을 감지해서 player 목록 갱신
@@ -79,5 +83,5 @@ export function useUnattendedVods(isPlaying: boolean) {
     return () => chrome.storage.onChanged.removeListener(listener);
   }, [loadUnattendedVods, isPlaying]);
 
-  return { vods, setVods, loadUnattendedVods };
+  return { vods, setVods, isLoaded, loadUnattendedVods };
 }
