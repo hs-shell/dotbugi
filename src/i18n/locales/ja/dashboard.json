@@ -88,6 +88,14 @@
     "hidden": "非表示にしました",
     "undo": "元に戻す"
   },
+  "designChoice": {
+    "label": "Dotbugiのデザイン選択",
+    "title": "Dotbugiのデザインを選んでください",
+    "description": "設定でいつでも変更できます。",
+    "classicPreview": "以前のデザインのプレビュー",
+    "newPreview": "新しいデザインのプレビュー",
+    "changes": "何が変わりましたか？"
+  },
   "settings": {
     "title": "設定",
     "back": "タスクに戻る",

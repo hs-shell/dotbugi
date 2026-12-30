@@ -88,6 +88,14 @@
     "hidden": "已隐藏",
     "undo": "撤销"
   },
+  "designChoice": {
+    "label": "选择 Dotbugi 设计",
+    "title": "请选择 Dotbugi 的设计",
+    "description": "可随时在设置中更改。",
+    "classicPreview": "旧版设计预览",
+    "newPreview": "新版设计预览",
+    "changes": "有哪些变化？"
+  },
   "settings": {
     "title": "设置",
     "back": "返回任务",

@@ -5,7 +5,7 @@ vi.mock('@/lib/mcpConnect/registerConnectListener', () => ({ registerConnectList
 
 type Listener = (message: unknown, sender: unknown, sendResponse: (r: unknown) => void) => boolean | undefined;
 let onMessage: Listener;
-let onInstalled: (details: { reason: string }) => void;
+let onInstalled: (details: { reason: string; previousVersion?: string }) => void;
 let onClicked: () => void;
 const tabsCreate = vi.fn();
 const local: Record<string, unknown> = {};
@@ -35,6 +35,7 @@ vi.stubGlobal('chrome', {
   storage: {
     local: {
       get: (key: string, cb: (r: Record<string, unknown>) => void) => cb(key in local ? { [key]: local[key] } : {}),
+      set: (items: Record<string, unknown>) => Object.assign(local, items),
     },
     session: {
       get: async (key: string) => (key in session ? { [key]: session[key] } : {}),
@@ -139,6 +140,22 @@ describe('background 설치·아이콘 클릭', () => {
   it('opens nothing after an update', () => {
     onInstalled({ reason: 'update' });
     expect(tabsCreate).not.toHaveBeenCalled();
+  });
+
+  it.each(['5.4.2', '4.0.0', '5.10.0'])('asks for a design choice after updating from %s', (previousVersion) => {
+    onInstalled({ reason: 'update', previousVersion });
+    expect(local).toEqual({ designChoicePending: true });
+    expect(tabsCreate).not.toHaveBeenCalled();
+  });
+
+  it.each(['6.0.0', '6.0.0.1', undefined])('asks nothing after updating from %s', (previousVersion) => {
+    onInstalled({ reason: 'update', previousVersion });
+    expect(local).toEqual({});
+  });
+
+  it.each(['install', 'chrome_update'])('asks for no design choice on %s', (reason) => {
+    onInstalled({ reason, previousVersion: '5.4.2' });
+    expect(local).toEqual({});
   });
 
   it('아이콘을 누르면 설정한 언어의 문서를 열고, 한국어·미설정이면 기본 문서를 연다', () => {

@@ -90,6 +90,14 @@
     "hidden": "Task hidden",
     "undo": "Undo"
   },
+  "designChoice": {
+    "label": "Choose a Dotbugi design",
+    "title": "Choose your Dotbugi design",
+    "description": "You can change it anytime in Settings.",
+    "classicPreview": "Previous design preview",
+    "newPreview": "New design preview",
+    "changes": "What changed?"
+  },
   "settings": {
     "title": "Settings",
     "back": "Back to tasks",

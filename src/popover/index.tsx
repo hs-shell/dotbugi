@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/i18n';
 import Dashboard from './dashboard/Dashboard';
+import DesignChoiceDialog from './designChoice/DesignChoiceDialog';
 import styles from '@/styles/shadow.css?inline';
 import { createShadowRoot } from '@/popover/lib/createShadowRoot';
 import { ShadowRootContext } from '@/popover/lib/ShadowRootContext';
@@ -60,6 +61,7 @@ if (footer && url === HANSUNG_URL) {
       <React.StrictMode>
         <TooltipProvider>
           <Dashboard />
+          <DesignChoiceDialog />
         </TooltipProvider>
       </React.StrictMode>
     </ShadowRootContext.Provider>
