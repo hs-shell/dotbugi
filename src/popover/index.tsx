@@ -13,10 +13,10 @@ import { injectCourseToggles } from '@/lib/injectCourseToggles';
 import { injectAbsenceButton } from '@/lib/absenceButton';
 import { injectCourseStatus } from '@/lib/courseStatus';
 import { relayConnectRequest } from '@/lib/mcpConnect/relayConnectRequest';
-import { loadAutoRefresh, loadPausedUntil } from '@/lib/autoRefreshSetting';
+import { loadAutoRefresh, loadOffHidden, loadPausedUntil } from '@/lib/autoRefreshSetting';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
-import { startPageDesign } from '@/lib/pageDesign';
+import { isNewDesign, startPageDesign } from '@/lib/pageDesign';
 import { refreshOnMainPage } from '@/lib/pageRefresh';
 
 const HANSUNG_URL = 'https://learn.hansung.ac.kr/';
@@ -87,9 +87,9 @@ if (isCoursePage) {
 
 // 대시보드·강의 페이지는 각자 배너를 띄운다. 그 밖의 페이지에서는 메인 페이지로 가서 새로고침한다
 if (url !== HANSUNG_URL && !isCoursePage && url.startsWith(HANSUNG_URL)) {
-  Promise.all([loadAutoRefresh(), loadPausedUntil(), getLastRequestTime(), designReady]).then(
-    ([enabled, paused, lastRefreshed]) => {
-      if (enabled || paused) return;
+  Promise.all([loadAutoRefresh(), loadPausedUntil(), loadOffHidden(), getLastRequestTime(), designReady]).then(
+    ([enabled, paused, hidden, lastRefreshed]) => {
+      if (enabled || paused || (hidden && isNewDesign())) return;
       renderAutoRefreshBanner(lastRefreshed, 'idle', refreshOnMainPage);
     }
   );

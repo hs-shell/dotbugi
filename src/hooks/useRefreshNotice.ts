@@ -8,6 +8,7 @@ import { removeAutoRefreshBanner, renderAutoRefreshBanner } from '@/lib/autoRefr
 export function useRefreshNotice(
   courseData: ReturnType<typeof useCourseData>,
   { pushNotification, dismissNotification, updateNotification }: Notifications,
+  /** 이전 디자인의 상단 배너를 띄울지 */
   pageBanner: boolean
 ) {
   const { autoRefresh, refreshTime, isPending, isError, refreshCourseData } = courseData;
@@ -16,8 +17,7 @@ export function useRefreshNotice(
   // 자동 새로고침이 꺼져 있으면 페이지 상단에 배너를 계속 띄운다. 오늘만 멈췄으면 내일 저절로 켜지므로 띄우지 않는다
   const isOff = autoRefreshMode === 'off';
   useEffect(() => {
-    if (!pageBanner) return;
-    if (!isOff) {
+    if (!pageBanner || !isOff) {
       removeAutoRefreshBanner();
       return;
     }

@@ -19,7 +19,7 @@ beforeAll(async () => {
   vi.stubGlobal('chrome', {
     runtime: {},
     storage: {
-      local: { get: (_keys: string[], cb: (r: object) => void) => cb({}) },
+      local: { get: (_keys: string[], cb: (r: object) => void) => cb({}), set: vi.fn() },
       onChanged: { addListener: (l: Listener) => listeners.push(l) },
     },
   });
@@ -113,12 +113,29 @@ describe('course status banner in the new design', () => {
 });
 
 describe('page elements that follow the design', () => {
-  it('restyles the auto refresh banner', () => {
-    renderAutoRefreshBanner(null, 'idle', () => {});
+  it('turns the auto refresh bar into a floating message that leaves the page in place', () => {
+    const onRefresh = vi.fn();
+    renderAutoRefreshBanner(null, 'idle', onRefresh);
     const banner = () => document.getElementById('dotbugi-auto-refresh-banner')!;
-    expect(banner().style.background).toBe('rgb(38, 33, 28)');
+    const buttons = () => [...banner().querySelectorAll('button')];
+    expect(banner().style.left).toBe('50%');
+    expect(document.body.style.marginTop).toBe('');
+    expect(banner().textContent).toContain('autoRefresh.banner.notLoaded');
+    buttons()[0].click();
+    expect(onRefresh).toHaveBeenCalledOnce();
+
     switchDesign('classic');
     expect(banner().style.background).toBe('rgb(255, 251, 235)');
+    expect(document.body.style.marginTop).toBe('36px');
+    switchDesign('new');
+    expect(document.body.style.marginTop).toBe('');
+    expect(document.querySelectorAll('#dotbugi-auto-refresh-banner')).toHaveLength(1);
+
+    buttons()[1].click();
+    expect(banner()).toBeNull();
+    expect(vi.mocked(chrome.storage.local.set).mock.lastCall![0]).toEqual({
+      autoRefreshOffHiddenUntil: new Date().setHours(24, 0, 0, 0),
+    });
   });
 
   it('switches the current week marker and scroll button wording', () => {
