@@ -3,8 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useCalendarConnection } from '@/hooks/useCalendarConnection';
 import { useNotifications } from '@/hooks/useNotifications';
-import type { Assign } from '@/types';
+import type { Assign, Vod } from '@/types';
 
+import { storedVod } from './calendarFixtures';
 import { renderHook } from './renderHook';
 
 const EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
@@ -83,10 +84,10 @@ function stubCalendar({
   return { posted, patched, fetchMock };
 }
 
-async function sync(visible: Assign[] = assigns) {
+async function sync(visible: Assign[] = assigns, vods: Vod[] = none) {
   const hook = await renderHook(() => {
     const notifications = useNotifications();
-    return { notifications, calendar: useCalendarConnection(notifications, none, visible, none) };
+    return { notifications, calendar: useCalendarConnection(notifications, vods, visible, none) };
   }, undefined);
   // 이미 연결된 사용자의 흐름
   await act(async () => {
@@ -255,5 +256,59 @@ describe('events that older versions put at 00:00', () => {
     expect(result.current.calendar.isCalendarConnected).toBe(false);
     expect(notices(result)).toEqual([{ messageKey: 'calendar.tokenExpired', messageParams: undefined }]);
     expect(posted).toHaveLength(2);
+  });
+});
+
+describe('lectures at their closing time', () => {
+  const time = (day: number, hours: number) => ({
+    dateTime: new Date(2026, 9, day, hours).toISOString(),
+    timeZone: 'Asia/Seoul',
+  });
+  const closing = { start: time(14, 23), end: time(14, 23) };
+  const lecture = { summary: 'Databases - Week 1', colorId: '1' };
+  const bar = (id: string, openDay: number) => ({ ...lecture, id, start: time(openDay, 9), end: time(14, 23) });
+  const laterOpening = { ...storedVod, range: '2026-10-09 09:00:00 ~ 2026-10-14 23:00:00' };
+  const syncVods = (vods: Vod[]) => sync([], vods);
+
+  it('adds one short event at the closing time', async () => {
+    const { posted } = stubCalendar();
+    await syncVods([storedVod]);
+    expect(posted).toMatchObject([{ ...lecture, ...closing }]);
+  });
+
+  it('moves an old bar instead of adding the lecture again, and does nothing afterwards', async () => {
+    const { posted, patched } = stubCalendar({ existing: [bar('b', 7)] });
+    await syncVods([storedVod]);
+    vi.useRealTimers();
+    await syncVods([storedVod]);
+    expect(posted).toEqual([]);
+    expect(patched).toEqual([{ id: 'b', body: closing }]);
+  });
+
+  it('adds one event for two ranges that close at the same time', async () => {
+    const { posted } = stubCalendar();
+    await syncVods([storedVod, laterOpening]);
+    expect(posted).toMatchObject([closing]);
+  });
+
+  it('moves one of two old bars and never touches the other', async () => {
+    const { posted, patched } = stubCalendar({ existing: [bar('b1', 7), bar('b2', 9)] });
+    await syncVods([storedVod, laterOpening]);
+    vi.useRealTimers();
+    await syncVods([storedVod, laterOpening]);
+    expect(posted).toEqual([]);
+    expect(patched).toEqual([{ id: 'b1', body: closing }]);
+  });
+
+  it('moves the bar of the later opening when it is the only one', async () => {
+    const { posted, patched } = stubCalendar({ existing: [bar('b2', 9)] });
+    await syncVods([storedVod, laterOpening]);
+    expect([posted.length, patched.map((p) => p.id)]).toEqual([0, ['b2']]);
+  });
+
+  it('leaves out a lecture without dates', async () => {
+    const { posted, patched } = stubCalendar();
+    await syncVods([{ ...storedVod, range: null }]);
+    expect([posted, patched]).toEqual([[], []]);
   });
 });

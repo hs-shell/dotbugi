@@ -22,18 +22,38 @@ export function vodGroupsToEvents(vods: Vod[]): CalendarEvent[] {
     (grouped[key] ??= []).push(vod);
   }
 
-  return Object.entries(grouped).map(([key, items]) => {
+  const events = Object.entries(grouped).map(([key, items]) => {
     const range = items[0].range;
     const [startStr, endStr] = range ? range.split(' ~ ') : [null, null];
-    return {
+    const start = startStr ? parseDate(startStr) : null;
+    const end = endStr ? parseDate(endStr) : null;
+    // 열람 기간이 온전한 강의만 마감 시각에 넣는다
+    const closing = start && end ? end : null;
+    const event: CalendarEvent = {
       id: key,
-      type: 'vod' as const,
-      start: startStr ? parseDate(startStr) : null,
-      end: endStr ? parseDate(endStr) : null,
+      type: 'vod',
+      start: closing,
+      end: closing,
+      // 이전 버전은 열람 기간 전체를 막대로 넣었다
+      older: start && end ? [{ start, end }] : undefined,
       title: removeSquareBrackets(items[0].courseTitle),
       subject: removeSquareBrackets(items[0].subject),
     };
+    return { courseId: items[0].courseId, event };
   });
+  return mergeSameClosing(events);
+}
+
+/** 여는 시각만 다른 묶음은 캘린더에서 똑같이 보이므로 하나만 둔다. 이전 막대를 찾을 수 있게 기간은 모두 남긴다 */
+function mergeSameClosing(events: { courseId: string; event: CalendarEvent }[]): CalendarEvent[] {
+  const merged = new Map<string, CalendarEvent>();
+  for (const { courseId, event } of events) {
+    const key = event.end ? JSON.stringify([courseId, event.subject, event.end.getTime()]) : event.id;
+    const same = merged.get(key);
+    if (same) same.older = [...(same.older ?? []), ...(event.older ?? [])];
+    else merged.set(key, event);
+  }
+  return [...merged.values()];
 }
 
 export function dueDateItemToEvent(
