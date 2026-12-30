@@ -4,7 +4,7 @@ title: サービス概要
 
 <div class="guide-row">
 
-## Dotbugi
+## Dotboogi
 
 <div class="guide-body">
 
@@ -55,7 +55,7 @@ title: サービス概要
 
 <div class="guide-body">
 
-読み取った情報は使用中のブラウザにのみ保存され、Dotbugi のサーバーには送信されません。
+読み取った情報は使用中のブラウザにのみ保存され、Dotboogi のサーバーには送信されません。
 
 カレンダーに追加した予定は、ユーザー自身の Google カレンダーに保存されます。
 

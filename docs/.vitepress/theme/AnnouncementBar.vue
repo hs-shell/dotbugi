@@ -18,17 +18,17 @@ const messages: Record<string, { text: string; link: string; linkText: string }>
   'en-US': {
     text: 'Notice regarding LMS attendance:',
     link: '/dotbugi/en/guide/notice',
-    linkText: 'Dotbugi is NOT a speed-up program. Learn more →',
+    linkText: 'Dotboogi is NOT a speed-up program. Learn more →',
   },
   'ja-JP': {
     text: 'LMS出席認定に関するお知らせ:',
     link: '/dotbugi/ja/guide/notice',
-    linkText: 'ドットブギは倍速プログラムではありません。詳細はこちら →',
+    linkText: 'Dotboogiは倍速プログラムではありません。詳細はこちら →',
   },
   'zh-CN': {
     text: 'LMS出勤认定相关公告:',
     link: '/dotbugi/zh/guide/notice',
-    linkText: '돋부기不是倍速程序。了解详情 →',
+    linkText: 'Dotboogi 不是倍速程序。了解详情 →',
   },
 };
 

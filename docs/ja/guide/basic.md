@@ -8,7 +8,7 @@ title: はじめる
 
 <div class="guide-body">
 
-1. Chromeウェブストアで [Dotbugi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) を開きます。
+1. Chromeウェブストアで [Dotboogi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) を開きます。
 2. **Chromeに追加** を押します。
 3. [大学LMS](https://learn.hansung.ac.kr/) にアクセスします。
 
@@ -21,7 +21,7 @@ title: はじめる
 
 <div class="guide-body">
 
-LMS画面の右下にドットブギボタンが表示されます。押すとダッシュボードが開きます。
+LMS画面の右下にDotboogiボタンが表示されます。押すとダッシュボードが開きます。
 
 <LauncherDrawing />
 
@@ -43,9 +43,9 @@ LMS画面の右下にドットブギボタンが表示されます。押すと�
 | <StatusTag kind="urgent">残り22時間</StatusTag> | 24時間以内に締切       |
 | <StatusTag kind="closed">締切</StatusTag>       | 期限切れ               |
 
-前回開いた後に追加されたタスクには **NEW** が付きます。残りのタスク数は、ブラウザのツールバーのドットブギアイコンにも表示されます。
+前回開いた後に追加されたタスクには **NEW** が付きます。残りのタスク数は、ブラウザのツールバーのDotboogiアイコンにも表示されます。
 
-<DashboardDrawing view="list" label="ドットブギのダッシュボードのタスク一覧" />
+<DashboardDrawing view="list" label="Dotboogiのダッシュボードのタスク一覧" />
 
 </div>
 </div>
@@ -56,7 +56,7 @@ LMS画面の右下にドットブギボタンが表示されます。押すと�
 
 <div class="guide-body">
 
-未視聴の講義を順番に続けて再生します。LMSの左メニューにあるドットブギプレーヤーを押すと開きます。
+未視聴の講義を順番に続けて再生します。LMSの左メニューにあるDotboogiプレーヤーを押すと開きます。
 
 <PlayerButtonDrawing />
 

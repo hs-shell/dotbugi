@@ -51,7 +51,7 @@ Click **Sync calendar** in the ⋯ menu to add your tasks to Google Calendar.
 
 <div class="guide-body">
 
-When your login expires, a notice appears above the Dotbugi button. Click **Log in again**.
+When your login expires, a notice appears above the Dotboogi button. Click **Log in again**.
 
 <ExpiredDrawing />
 

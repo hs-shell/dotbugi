@@ -1,5 +1,5 @@
 <div align="center">
-<h2>Dotbugi (돋부기)</h2>
+<h2>Dotboogi (돋부기)</h2>
 
 <a target="_blank" href="https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome_Web_Store-v5.4.2-%234285F4?style=plastic&logo=chromewebstore&logoColor=white&labelColor=black" style="display:inline-block;"></a><!-- x-release-please-version -->
 <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-%2300465B?style=plastic&labelColor=black" style="display:inline-block;">
@@ -12,7 +12,7 @@
 > [!NOTE]
 > On the Hansung University LMS, lectures, assignments and quizzes are scattered across courses, so it is hard to see at a glance what is left and what is urgent. Students keep missing deadlines or finding unwatched lectures too late.
 >
-> **Dotbugi** gathers online lectures, assignments and quizzes from across the LMS into one dashboard and shows their deadline status at a glance. It plays unwatched lectures one after another in line with the attendance rules, and syncs deadlines with Google Calendar.
+> **Dotboogi** gathers online lectures, assignments and quizzes from across the LMS into one dashboard and shows their deadline status at a glance. It plays unwatched lectures one after another in line with the attendance rules, and syncs deadlines with Google Calendar.
 >
 > **Students can manage scattered course information in one place and stop missing deadlines.**
 

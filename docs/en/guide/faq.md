@@ -12,7 +12,7 @@ title: FAQ
 You can use it on Chromium-based browsers such as **Edge**, **Brave**, and **Dia**. Firefox and Safari are not supported.
 :::
 
-::: details The Dotbugi button doesn't appear.
+::: details The Dotboogi button doesn't appear.
 Check that you are logged in to the LMS. If you have just installed it, refresh the page. If the dashboard location is the side panel, a handle on the right of the page replaces the button.
 :::
 
@@ -51,7 +51,7 @@ It plays exactly as if you were watching it yourself, so there are no speed-rela
 :::
 
 ::: details Playback won't start.
-On the course page, click the Dotbugi player in the left menu.
+On the course page, click the Dotboogi player in the left menu.
 :::
 
 ::: details Does it replay lectures I already attended?
@@ -72,7 +72,7 @@ It is used only to add events to your calendar.
 :::
 
 ::: details I synced, but the events don't appear.
-Events are added to the primary calendar of the Google account you signed in with, not to a separate Dotbugi calendar. Check that Google Calendar is open with the same account, and that your primary calendar is selected under "My calendars".
+Events are added to the primary calendar of the Google account you signed in with, not to a separate Dotboogi calendar. Check that Google Calendar is open with the same account, and that your primary calendar is selected under "My calendars".
 :::
 
 </div>

@@ -30,14 +30,17 @@ export default defineConfig({
     en: {
       label: 'English',
       lang: 'en-US',
+      title: 'Dotboogi',
     },
     ja: {
       label: '日本語',
       lang: 'ja-JP',
+      title: 'Dotboogi',
     },
     zh: {
       label: '中文',
       lang: 'zh-CN',
+      title: 'Dotboogi',
     },
   },
 });

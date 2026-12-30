@@ -9,7 +9,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-These Terms govern your use of "Dotbugi" (the "Extension"). By installing and using the Extension, you agree to these Terms.
+These Terms govern your use of "Dotboogi" (the "Extension"). By installing and using the Extension, you agree to these Terms.
 
 </div>
 </div>
