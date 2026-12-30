@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDesignSetting } from '@/hooks/useDesignSetting';
 import { isLmsUrl } from '@/lib/lmsUrl';
-import { playerSizeStyle, videoWidthFor } from '@/lib/playerSize';
+import { playerSizeStyle } from '@/lib/playerSize';
 import { playbackTimes } from '@/lib/playTime';
 import type { Vod } from '@/types';
 
@@ -18,7 +18,7 @@ import EmptyPlayer from '../new/EmptyPlayer';
 import LectureList from '../new/LectureList';
 import LectureRail from '../new/LectureRail';
 import PlayerControls from '../new/PlayerControls';
-import ResizeCorners from '../new/ResizeCorners';
+import ResizeHandles from '../new/ResizeHandles';
 import StageMessage from '../new/StageMessage';
 import ClassicSidebar from './ClassicSidebar';
 import ClassicStageOverlay from './ClassicStageOverlay';
@@ -52,7 +52,7 @@ export default function PlayerPopoverContent({
   const playlist = usePlaylist({ vods, setVods, isPlaying, setIsPlaying });
   const { currentVideoIndex, isDone } = playlist;
   const [isListOpen, setIsListOpen] = useState(true);
-  const size = usePlayerSize();
+  const { size, resize, saveSize } = usePlayerSize();
   const sound = usePlayerSound(isPlaying, isNew);
   const { setFrame, isFull, isRefused: isFullRefused, toggle: toggleFull, exit } = useFullscreen();
   const now = useNow();
@@ -85,7 +85,7 @@ export default function PlayerPopoverContent({
   // CJK 는 keep-all 이면 띄어쓰기가 없는 문장이 줄바꿈되지 않아 한국어에만 쓴다
   const newFrame = `dotbugi-new flex w-full flex-col overflow-hidden bg-white text-left text-[14px] leading-[1.4] text-[#26211c] tabular-nums [color-scheme:light] ${
     i18n.language === 'ko' ? '[word-break:keep-all]' : ''
-  } ${isFull ? 'h-full' : 'max-h-[inherit] rounded-[16px] shadow-2xl shadow-zinc-700'}`;
+  } ${vods.length > 0 ? 'h-full' : 'max-h-[inherit]'} ${isFull ? '' : 'rounded-[16px] shadow-2xl shadow-zinc-700'}`;
   const classicFrame =
     'bg-white rounded-3xl border-none shadow-2xl shadow-zinc-700 w-full h-full flex flex-col p-6 gap-4';
 
@@ -104,10 +104,9 @@ export default function PlayerPopoverContent({
       style={
         !isNew
           ? { width: WIDTH, height: HEIGHT }
-          : {
-              ...(vods.length === 0 ? { width: EMPTY_WIDTH } : playerSizeStyle(size.videoWidth, isListOpen)),
-              maxHeight: 'calc(100vh - 16px)',
-            }
+          : vods.length > 0
+            ? playerSizeStyle(size)
+            : { width: EMPTY_WIDTH, maxHeight: 'calc(100vh - 16px)' }
       }
     >
       {/* 설정을 읽기 전에는 어느 디자인도 그리지 않는다 */}
@@ -119,7 +118,7 @@ export default function PlayerPopoverContent({
                 <div
                   className={
                     isNew
-                      ? `flex min-h-0 items-center justify-center bg-[#14110f] ${isFull ? 'flex-1' : 'aspect-video'}`
+                      ? 'flex min-h-0 flex-1 items-center justify-center bg-[#1f1a16] [container-type:size]'
                       : 'h-full w-full'
                   }
                 >
@@ -129,7 +128,7 @@ export default function PlayerPopoverContent({
                     isPlaying={isPlaying}
                     className={
                       isNew
-                        ? 'relative aspect-video max-h-full w-full bg-[#1f1a16]'
+                        ? 'relative aspect-video w-[min(100cqw,100cqh*16/9)]'
                         : `relative w-full h-full items-center justify-center rounded-xl ${!isPlaying && 'bg-black'}`
                     }
                     iframeClassName={
@@ -210,12 +209,7 @@ export default function PlayerPopoverContent({
           )}
         </div>
       )}
-      {isNew && vods.length > 0 && !isFull && (
-        <ResizeCorners
-          onResize={(width) => size.setVideoWidth(videoWidthFor(width, isListOpen))}
-          onEnd={size.saveVideoWidth}
-        />
-      )}
+      {isNew && vods.length > 0 && !isFull && <ResizeHandles onResize={resize} onEnd={saveSize} />}
     </PopoverContent>
   );
 }

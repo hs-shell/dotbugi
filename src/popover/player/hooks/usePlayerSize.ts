@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 
-import { DEFAULT_VIDEO_WIDTH, PLAYER_VIDEO_WIDTH_KEY } from '@/lib/playerSize';
+import { clampPlayerSize, DEFAULT_PLAYER_SIZE, PLAYER_SIZE_KEY, type PlayerSize } from '@/lib/playerSize';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 
-/** 끌어서 정한 영상 폭. 다음에 열 때도 유지한다 */
+/** 끌어서 정한 창 크기. 다음에 열 때도 유지한다 */
 export function usePlayerSize() {
-  const [videoWidth, setVideoWidth] = useState(DEFAULT_VIDEO_WIDTH);
+  const [size, setSize] = useState(DEFAULT_PLAYER_SIZE);
 
   useEffect(() => {
-    loadDataFromStorage<number>(PLAYER_VIDEO_WIDTH_KEY, (saved) => {
-      if (saved) setVideoWidth(saved);
+    loadDataFromStorage<PlayerSize>(PLAYER_SIZE_KEY, (saved) => {
+      if (saved) setSize(saved);
     });
   }, []);
 
-  return { videoWidth, setVideoWidth, saveVideoWidth: () => saveDataToStorage(PLAYER_VIDEO_WIDTH_KEY, videoWidth) };
+  return {
+    size,
+    resize: (next: Partial<PlayerSize>) => setSize((prev) => clampPlayerSize({ ...prev, ...next })),
+    saveSize: () => saveDataToStorage(PLAYER_SIZE_KEY, size),
+  };
 }
