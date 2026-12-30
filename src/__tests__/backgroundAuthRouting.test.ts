@@ -124,11 +124,21 @@ describe('background 설치·아이콘 클릭', () => {
     for (const key of Object.keys(local)) delete local[key];
   });
 
-  it('처음 설치할 때만 안내 문서를 연다', () => {
+  it.each([
+    ['ko-KR', 'welcome'],
+    ['en-US', 'en/welcome'],
+    ['ja', 'ja/welcome'],
+    ['zh-CN', 'zh/welcome'],
+    ['fr-FR', 'welcome'],
+  ])('opens the welcome page after installing with the browser language %s', (language, path) => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue(language);
+    onInstalled({ reason: 'install' });
+    expect(tabsCreate.mock.calls).toEqual([[{ url: `https://hs-shell.github.io/dotbugi/${path}` }]]);
+  });
+
+  it('opens nothing after an update', () => {
     onInstalled({ reason: 'update' });
     expect(tabsCreate).not.toHaveBeenCalled();
-    onInstalled({ reason: 'install' });
-    expect(tabsCreate).toHaveBeenCalledWith({ url: 'https://hs-shell.github.io/dotbugi/' });
   });
 
   it('아이콘을 누르면 설정한 언어의 문서를 열고, 한국어·미설정이면 기본 문서를 연다', () => {
