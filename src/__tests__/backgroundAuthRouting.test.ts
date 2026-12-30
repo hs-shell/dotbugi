@@ -128,21 +128,21 @@ describe('background 설치·아이콘 클릭', () => {
     onInstalled({ reason: 'update' });
     expect(tabsCreate).not.toHaveBeenCalled();
     onInstalled({ reason: 'install' });
-    expect(tabsCreate).toHaveBeenCalledWith({ url: 'https://hs-shell.github.io/dotbugi/' });
+    expect(tabsCreate).toHaveBeenCalledWith({ url: 'https://hs-shell.github.io/dotboogi/' });
   });
 
   it('아이콘을 누르면 설정한 언어의 문서를 열고, 한국어·미설정이면 기본 문서를 연다', () => {
     local.language = 'ja';
     onClicked();
-    expect(tabsCreate).toHaveBeenLastCalledWith({ url: 'https://hs-shell.github.io/dotbugi/ja/' });
+    expect(tabsCreate).toHaveBeenLastCalledWith({ url: 'https://hs-shell.github.io/dotboogi/ja/' });
 
     local.language = 'ko';
     onClicked();
-    expect(tabsCreate).toHaveBeenLastCalledWith({ url: 'https://hs-shell.github.io/dotbugi/' });
+    expect(tabsCreate).toHaveBeenLastCalledWith({ url: 'https://hs-shell.github.io/dotboogi/' });
 
     delete local.language;
     onClicked();
-    expect(tabsCreate).toHaveBeenLastCalledWith({ url: 'https://hs-shell.github.io/dotbugi/' });
+    expect(tabsCreate).toHaveBeenLastCalledWith({ url: 'https://hs-shell.github.io/dotboogi/' });
     expect(tabsCreate).toHaveBeenCalledTimes(3);
   });
 });

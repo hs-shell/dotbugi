@@ -35,12 +35,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
-    chrome.tabs.create({ url: 'https://hs-shell.github.io/dotbugi/' });
+    chrome.tabs.create({ url: 'https://hs-shell.github.io/dotboogi/' });
   }
 });
 
 chrome.action.onClicked.addListener(() => {
-  const BASE_URL = 'https://hs-shell.github.io/dotbugi/';
+  const BASE_URL = 'https://hs-shell.github.io/dotboogi/';
   const LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/' };
 
   chrome.storage.local.get<{ language?: string }>('language', (result) => {

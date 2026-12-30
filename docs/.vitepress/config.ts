@@ -2,13 +2,13 @@ import { defineConfig } from 'vitepress';
 
 export default defineConfig({
   title: '돋부기',
-  base: '/dotbugi/',
-  description: 'dotbugi 사용 가이드 및 업데이트 내역',
+  base: '/dotboogi/',
+  description: '돋부기 사용 가이드 및 업데이트 내역',
   // 디자인이 밝은 화면 하나라 시스템 설정과 무관하게 항상 밝게 보여준다
   appearance: false,
 
   head: [
-    ['link', { rel: 'icon', href: '/dotbugi/favicon.png', type: 'image/png' }],
+    ['link', { rel: 'icon', href: '/dotboogi/favicon.png', type: 'image/png' }],
     [
       'link',
       {

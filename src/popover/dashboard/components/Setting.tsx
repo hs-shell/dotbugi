@@ -198,7 +198,7 @@ function GitHubStarBanner() {
   return (
     <Card className="bg-white rounded-2xl w-full border-0 shadow-none px-1.5 py-1.5">
       <div
-        onClick={() => window.open('https://github.com/hs-shell/dotbugi', '_blank')}
+        onClick={() => window.open('https://github.com/hs-shell/dotboogi', '_blank')}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="flex flex-col items-center text-center w-full rounded-2xl px-4 py-4 cursor-pointer bg-white hover:bg-zinc-100 transition-colors duration-500 group"

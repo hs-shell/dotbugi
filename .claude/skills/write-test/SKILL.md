@@ -6,7 +6,7 @@ Write **vitest** tests following this repository's patterns. A PR that changes `
 
 ## Step 1: State what to check in one sentence
 
-"With what input / what is expected". If there is an issue, read the done criteria with `gh issue view <number> --repo hs-shell/dotbugi`.
+"With what input / what is expected". If there is an issue, read the done criteria with `gh issue view <number> --repo hs-shell/dotboogi`.
 
 ## Step 2: Location
 

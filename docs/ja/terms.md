@@ -98,7 +98,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-本拡張機能のソースコードのライセンスは [GitHub リポジトリ](https://github.com/hs-shell/dotbugi)の LICENSE ファイルに従います。
+本拡張機能のソースコードのライセンスは [GitHub リポジトリ](https://github.com/hs-shell/dotboogi)の LICENSE ファイルに従います。
 
 </div>
 </div>

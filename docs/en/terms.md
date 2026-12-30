@@ -98,7 +98,7 @@ The developer may modify, add, or discontinue features of the Extension at any t
 
 <div class="guide-body">
 
-The source code of the Extension is licensed under the terms specified in the LICENSE file of the [GitHub repository](https://github.com/hs-shell/dotbugi).
+The source code of the Extension is licensed under the terms specified in the LICENSE file of the [GitHub repository](https://github.com/hs-shell/dotboogi).
 
 </div>
 </div>

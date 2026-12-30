@@ -98,7 +98,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-본 확장 프로그램의 소스 코드 라이선스는 [GitHub 저장소](https://github.com/hs-shell/dotbugi)의 LICENSE 파일을 따릅니다.
+본 확장 프로그램의 소스 코드 라이선스는 [GitHub 저장소](https://github.com/hs-shell/dotboogi)의 LICENSE 파일을 따릅니다.
 
 </div>
 </div>

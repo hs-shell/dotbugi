@@ -98,7 +98,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-本扩展程序的源代码许可证遵循 [GitHub 仓库](https://github.com/hs-shell/dotbugi)的 LICENSE 文件。
+本扩展程序的源代码许可证遵循 [GitHub 仓库](https://github.com/hs-shell/dotboogi)的 LICENSE 文件。
 
 </div>
 </div>
