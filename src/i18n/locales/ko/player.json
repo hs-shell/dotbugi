@@ -7,7 +7,7 @@
   "startWatching": "수강 시작",
   "lectureList": "강의 목록",
   "noVideos": "수강할 영상이 없습니다",
-  "refreshPrompt": "이클래스 돋부기를 눌러 강의를 새로고침 해주세요",
+  "refreshPrompt": "돋부기를 눌러 강의를 새로고침 해주세요",
   "appIcon": "돋부기 아이콘",
   "appName": "돋부기 🔎",
   "endAt": "{{time}} 완료",
