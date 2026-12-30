@@ -13,6 +13,7 @@ Every change **needs an issue first** (`1 PR = 1 Issue`). Write issues in Englis
 ## 2. Development environment
 
 ```bash
+nvm use            # Node 24 (`nvm install` the first time)
 npm install        # Install dependencies (sets up the husky git hooks automatically)
 ```
 
