@@ -17,6 +17,7 @@ import { useVideoControl } from '../hooks/useVideoControl';
 import EmptyPlayer from '../new/EmptyPlayer';
 import LectureList from '../new/LectureList';
 import LectureRail from '../new/LectureRail';
+import ListPane from '../new/ListPane';
 import PlayerControls from '../new/PlayerControls';
 import ResizeHandles from '../new/ResizeHandles';
 import StageMessage from '../new/StageMessage';
@@ -113,7 +114,13 @@ export default function PlayerPopoverContent({
       {design && (
         <div ref={setFrame} className={isNew ? newFrame : classicFrame}>
           {vods.length !== 0 ? (
-            <div className={isNew ? 'flex min-h-0 flex-1' : 'flex w-full overflow-hidden flex-1 min-h-0 space-x-4'}>
+            <div
+              className={
+                isNew
+                  ? 'flex min-h-0 flex-1 [container-type:inline-size]'
+                  : 'flex w-full overflow-hidden flex-1 min-h-0 space-x-4'
+              }
+            >
               <div className={isNew ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'w-2/3 shrink-0'}>
                 <div
                   className={
@@ -174,26 +181,27 @@ export default function PlayerPopoverContent({
                   onToggle={playlist.togglePlaying}
                   onDragEnd={playlist.handleDragEnd}
                 />
-              ) : isListOpen ? (
-                <LectureList
-                  vods={vods}
-                  currentVideoIndex={currentVideoIndex}
-                  now={now}
-                  totalLeft={times.totalLeft}
-                  isFinished={isDone && !isPlaying}
-                  onSelect={playlist.selectVideo}
-                  onDragEnd={playlist.handleDragEnd}
-                  skippedCount={playlist.skippedCount}
-                  onPlaySkipped={playlist.playSkippedNext}
-                  onDismissSkipped={playlist.dismissSkipped}
-                  onFold={() => setIsListOpen(false)}
-                />
               ) : (
-                <LectureRail
-                  vods={vods}
-                  currentVideoIndex={currentVideoIndex}
-                  onSelect={playlist.selectVideo}
-                  onUnfold={() => setIsListOpen(true)}
+                <ListPane
+                  isOpen={isListOpen}
+                  onToggle={() => setIsListOpen(!isListOpen)}
+                  list={
+                    <LectureList
+                      vods={vods}
+                      currentVideoIndex={currentVideoIndex}
+                      now={now}
+                      totalLeft={times.totalLeft}
+                      isFinished={isDone && !isPlaying}
+                      onSelect={playlist.selectVideo}
+                      onDragEnd={playlist.handleDragEnd}
+                      skippedCount={playlist.skippedCount}
+                      onPlaySkipped={playlist.playSkippedNext}
+                      onDismissSkipped={playlist.dismissSkipped}
+                    />
+                  }
+                  rail={
+                    <LectureRail vods={vods} currentVideoIndex={currentVideoIndex} onSelect={playlist.selectVideo} />
+                  }
                 />
               )}
             </div>
