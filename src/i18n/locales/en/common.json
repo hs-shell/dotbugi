@@ -76,6 +76,12 @@
       "error": "Refresh failed"
     }
   },
+  "materials": {
+    "download": "Download materials ({{count}})",
+    "progress": "Materials {{index}}/{{total}}",
+    "saved": "Materials saved: {{count}}",
+    "partial": "Material downloads failed: {{failed}} of {{total}}"
+  },
   "vodDownload": {
     "button": "Download lecture",
     "started": "Downloading…",
@@ -227,6 +233,7 @@
     "eventsDeleted": "Events deleted: {{count}}",
     "eventsLeft": "Events left: {{failed}} of {{total}}",
     "downloads": "Lecture downloads: {{count}}",
-    "downloadsPartial": "Lecture downloads: {{failed}} of {{total}}"
+    "downloadsPartial": "Lecture downloads: {{failed}} of {{total}}",
+    "materialsPartial": "Material downloads: {{failed}} of {{total}}"
   }
 }

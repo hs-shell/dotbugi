@@ -23,6 +23,7 @@ import { injectBadgesIntoDOM } from './badge';
 import { highlightCurrentWeek } from './currentWeek';
 import { showStatusBar, hideStatusBar } from './statusBar';
 import { injectDownloadButtons } from './injectDownloadButtons';
+import { injectMaterialButton } from './materialButton';
 
 // Course info from DOM
 
@@ -132,6 +133,7 @@ export async function injectCourseStatus() {
 
   highlightCurrentWeek();
   injectDownloadButtons(parseCourseInfoFromDOM(courseId).courseTitle);
+  injectMaterialButton();
 
   const [trackedIds, communityIds, autoRefresh] = await Promise.all([
     load<string[]>('trackedCourseIds'),

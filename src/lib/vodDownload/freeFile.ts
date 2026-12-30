@@ -3,7 +3,8 @@
  * downloadVod 는 실패·취소하면 받은 파일을 지우므로, 이미 있는 파일은 절대 넘기면 안 된다.
  */
 export async function createFreeFile(dir: FileSystemDirectoryHandle, fileName: string): Promise<FileSystemFileHandle> {
-  const dot = fileName.lastIndexOf('.');
+  // 확장자 없는 이름은 번호를 맨 뒤에 붙인다
+  const dot = fileName.lastIndexOf('.') > 0 ? fileName.lastIndexOf('.') : fileName.length;
   const [stem, extension] = [fileName.slice(0, dot), fileName.slice(dot)];
   for (let n = 0; ; n++) {
     const name = n === 0 ? fileName : `${stem} (${n})${extension}`;

@@ -76,6 +76,12 @@
       "error": "새로고침 실패"
     }
   },
+  "materials": {
+    "download": "자료 {{count}}개 다운로드",
+    "progress": "자료 {{index}}/{{total}}",
+    "saved": "자료 {{count}}개 저장됨",
+    "partial": "자료 {{total}}개 중 {{failed}}개 다운로드 실패"
+  },
   "vodDownload": {
     "button": "강의 다운로드",
     "started": "다운로드 중…",
@@ -227,6 +233,7 @@
     "eventsDeleted": "일정 {{count}}개 삭제",
     "eventsLeft": "일정 {{total}}개 중 {{failed}}개 남음",
     "downloads": "강의 {{count}}개 다운로드",
-    "downloadsPartial": "강의 {{total}}개 중 {{failed}}개 다운로드"
+    "downloadsPartial": "강의 {{total}}개 중 {{failed}}개 다운로드",
+    "materialsPartial": "자료 {{total}}개 중 {{failed}}개 다운로드"
   }
 }
