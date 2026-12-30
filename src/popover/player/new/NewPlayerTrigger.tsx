@@ -10,7 +10,7 @@ interface NewPlayerTriggerProps extends ComponentPropsWithoutRef<'button'> {
   isCompact: boolean;
 }
 
-/** 새 디자인의 왼쪽 메뉴 버튼. 재생 중에는 지금 강의의 진행만큼 와인색으로 채운다 */
+/** 새 디자인의 왼쪽 메뉴 버튼. 재생 중에는 옆의 순서(3/7)와 맞게 목록 전체의 진행만큼 와인색으로 채운다 */
 const NewPlayerTrigger = forwardRef<HTMLButtonElement, NewPlayerTriggerProps>(function NewPlayerTrigger(
   { isPlaying, count, index, percent, isCompact, ...props },
   ref
@@ -19,9 +19,10 @@ const NewPlayerTrigger = forwardRef<HTMLButtonElement, NewPlayerTriggerProps>(fu
   const isEmpty = !isPlaying && count === 0;
   const value = isPlaying ? `${index + 1}/${count}` : t('button.count', { count });
   const label = isPlaying ? t('button.playing') : t('button.name');
+  const listPercent = (index * 100 + percent) / count;
   const fill = isPlaying
     ? ({
-        '--plaid-fill': `linear-gradient(to right, rgba(123,47,49,0.86) ${percent}%, rgba(38,33,28,0.80) ${percent}%)`,
+        '--plaid-fill': `linear-gradient(to right, rgba(123,47,49,0.86) ${listPercent}%, rgba(38,33,28,0.80) ${listPercent}%)`,
       } as CSSProperties)
     : undefined;
 
