@@ -179,6 +179,9 @@ export default function PlayerPopoverContent({
                   isFinished={isDone && !isPlaying}
                   onSelect={playlist.selectVideo}
                   onDragEnd={playlist.handleDragEnd}
+                  skippedCount={playlist.skippedCount}
+                  onPlaySkipped={playlist.playSkippedNext}
+                  onDismissSkipped={playlist.dismissSkipped}
                   onFold={() => setIsListOpen(false)}
                 />
               ) : (

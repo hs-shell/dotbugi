@@ -55,5 +55,9 @@
     "refreshed": "Refreshed, but no lectures are left",
     "refreshFailed": "Could not refresh. Please try again",
     "noCourse": "No course is shown. Check step 1 first"
+  },
+  "skipped": {
+    "message": "Lectures above the current one are skipped: {{count}}",
+    "playNext": "Play them next"
   }
 }
