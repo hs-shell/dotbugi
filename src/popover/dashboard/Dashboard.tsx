@@ -14,6 +14,7 @@ import { withUndated } from './new/withUndated';
 import { useDashboard } from '@/hooks/useDashboard';
 import { useDashboardPlace } from '@/hooks/useDashboardPlace';
 import { useDesignSetting } from '@/hooks/useDesignSetting';
+import { publishPageRefresh } from '@/lib/pageRefresh';
 
 const BUBBLE_DISMISS_KEY = 'dotbugi_bubble_dismissed';
 const BUBBLE_DISMISS_DURATION = import.meta.env.VITE_MOCK ? 1000 * 30 : 1000 * 60 * 60; // mock: 30초, prod: 1시간
@@ -38,6 +39,18 @@ export default function Dashboard() {
   const [notifHiddenByOpen, setNotifHiddenByOpen] = useState(false);
   const bubbleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const notifTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 플레이어의 안내에서도 같은 새로고침을 누를 수 있게 한다
+  useEffect(() => {
+    publishPageRefresh({
+      isPending,
+      isError: data.isError,
+      refreshTime: data.refreshTime,
+      hasCourses: data.seen.trackedIds.length > 0,
+      run: data.handleRefresh,
+    });
+  });
+  useEffect(() => () => publishPageRefresh(null), []);
 
   const handleToggleOpen = (e: React.MouseEvent) => {
     setIsOpen((prev) => {

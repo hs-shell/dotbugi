@@ -9,15 +9,17 @@ export default function EmptyPlayer() {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const guideId = useId();
   return (
-    <div className="flex min-h-0 flex-col items-center overflow-y-auto px-[20px] py-[24px] text-center">
-      <p className="text-[18px] font-bold">{t('noVideos')}</p>
-      <p className="mt-[4px] text-[13px] text-[#625a52]">{t('empty.hint')}</p>
+    <div
+      className={`flex flex-col items-center overflow-y-auto px-[20px] text-center ${isGuideOpen ? 'min-h-0 py-[24px]' : 'h-[260px] justify-center'}`}
+    >
+      <p className="text-[20px] font-bold">{t('noVideos')}</p>
+      <p className="mt-[6px] text-[14px] text-[#625a52]">{t('empty.hint')}</p>
       <button
         type="button"
         aria-expanded={isGuideOpen}
         aria-controls={guideId}
         onClick={() => setIsGuideOpen((prev) => !prev)}
-        className="mt-[8px] cursor-pointer border-0 bg-transparent px-[8px] py-[6px] text-[13px] font-bold text-[#26211c] underline underline-offset-[3px]"
+        className="mt-[20px] h-[38px] shrink-0 cursor-pointer border border-solid border-[#26211c] bg-white px-[16px] text-[13px] font-bold text-[#26211c]"
       >
         {t(isGuideOpen ? 'empty.fold' : 'empty.open')}
       </button>

@@ -13,10 +13,11 @@ import { injectCourseToggles } from '@/lib/injectCourseToggles';
 import { injectAbsenceButton } from '@/lib/absenceButton';
 import { injectCourseStatus } from '@/lib/courseStatus';
 import { relayConnectRequest } from '@/lib/mcpConnect/relayConnectRequest';
-import { loadAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
+import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
 import { startPageDesign } from '@/lib/pageDesign';
+import { refreshOnMainPage } from '@/lib/pageRefresh';
 
 const HANSUNG_URL = 'https://learn.hansung.ac.kr/';
 const footer = document.getElementById('page-footer');
@@ -88,10 +89,7 @@ if (isCoursePage) {
 if (url !== HANSUNG_URL && !isCoursePage && url.startsWith(HANSUNG_URL)) {
   Promise.all([loadAutoRefresh(), getLastRequestTime(), designReady]).then(([enabled, lastRefreshed]) => {
     if (enabled) return;
-    renderAutoRefreshBanner(lastRefreshed, 'idle', () => {
-      sessionStorage.setItem(REFRESH_REQUEST_KEY, '1');
-      location.href = HANSUNG_URL;
-    });
+    renderAutoRefreshBanner(lastRefreshed, 'idle', refreshOnMainPage);
   });
 }
 

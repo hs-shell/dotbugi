@@ -15,6 +15,7 @@ vi.mock('@/hooks/useDashboard', () => ({
     assigns: [],
     quizzes: [],
     undated: { vods: [], hiddenTasks: [], show: false },
+    seen: { trackedIds: [] },
     taskCount: 0,
     download: { activeUrl: null },
     notifications: [{ id: 'n1', type: 'success', messageKey: 'refreshSuccess', autoDismiss: true }],
