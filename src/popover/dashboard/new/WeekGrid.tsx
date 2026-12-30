@@ -67,8 +67,8 @@ export default function WeekGrid(props: WeekGridProps) {
   );
 
   return (
-    // 과목이 많으면 아래 목록을 밀어내지 않고 표 안에서 스크롤한다
-    <div className="min-h-0 shrink overflow-y-auto border-b border-[#a89f94] pl-[16px] pr-[8px]">
+    // 과목이 많아도 아래 목록이 절반은 남도록 표는 그 안에서 위아래로 스크롤한다
+    <div className="flex max-h-[50%] min-h-0 shrink flex-col border-b border-[#a89f94] pl-[16px] pr-[8px]">
       <div
         ref={scrollRef}
         onScroll={({ currentTarget: el }) => {
@@ -82,10 +82,11 @@ export default function WeekGrid(props: WeekGridProps) {
         onPointerDown={onUserScroll}
         onTouchMove={onUserScroll}
         onKeyDown={onUserScroll}
-        className="snap-x snap-mandatory scroll-pl-[88px] overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="snap-x snap-mandatory scroll-pl-[88px] overflow-auto overscroll-x-contain [&::-webkit-scrollbar]:h-0"
       >
-        <div className="grid" style={grid}>
-          <span className={`flex ${FIXED}`}>
+        <div className="sticky top-0 z-[2] grid bg-white" style={grid}>
+          {/* 화살표를 누른 것은 표를 직접 민 것이 아니다. 움직이는 중에 또 눌러도 옮겨 갈 주를 지킨다 */}
+          <span className={`flex ${FIXED}`} onPointerDown={(event) => event.stopPropagation()}>
             {arrow(t('week.goPrev'), Math.ceil(position) - 1, 'M14.5 5l-7 7 7 7')}
             {arrow(t('week.goNext'), Math.floor(position) + 1, 'M9.5 5l7 7-7 7')}
           </span>

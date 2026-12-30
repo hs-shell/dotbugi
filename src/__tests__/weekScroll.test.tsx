@@ -99,6 +99,18 @@ describe('moving between weeks', () => {
     expect(button('Go to the next week').disabled).toBe(true);
   });
 
+  it('keeps the target week when an arrow is pressed while the table is still moving', async () => {
+    Element.prototype.scrollTo = () => {};
+    await click('Go to the next week');
+    await act(async () => {
+      button('Go to the next week').dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      table().scrollLeft = WEEK * 0.3;
+      table().dispatchEvent(new Event('scroll', { bubbles: true }));
+    });
+    await click('Go to the next week');
+    expect(button('Go to the next week').disabled).toBe(true);
+  });
+
   it('moves from where the user left the table', async () => {
     await act(async () => {
       table().dispatchEvent(new WheelEvent('wheel', { bubbles: true }));
