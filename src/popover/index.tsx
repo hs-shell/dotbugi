@@ -43,7 +43,8 @@ if (footer && url === HANSUNG_URL) {
   placeholder.style.display = 'block';
   placeholder.style.position = 'relative';
   placeholder.style.bottom = '8px';
-  placeholder.style.zIndex = '10';
+  // LMS 공지 팝업(누를 때마다 51부터 올라간다)보다 위, LMS 확인 창(1050)보다 아래
+  placeholder.style.zIndex = '1000';
   placeholder.style.height = '80px';
   placeholder.style.backgroundColor = 'transparent';
   footer.prepend(placeholder);
