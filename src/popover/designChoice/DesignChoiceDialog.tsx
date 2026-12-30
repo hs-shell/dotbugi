@@ -1,11 +1,12 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import classicPreview from '@/assets/design-classic.webp';
-import newPreview from '@/assets/design-new.webp';
 import { useDesignChoicePending } from '@/hooks/useDesignChoicePending';
+import type { LanguageCode } from '@/i18n';
 import { clearDesignChoicePending } from '@/lib/designChoice';
 import { saveDesign, type Design } from '@/lib/designSetting';
+
+import { DESIGN_PREVIEWS } from './designPreviews';
 
 const CHANGELOG_PATH = 'updates/changelog';
 const DOCS_URL = 'https://hs-shell.github.io/dotbugi/';
@@ -13,18 +14,16 @@ const DOCS_LANG_PATHS: Record<string, string> = { en: 'en/', ja: 'ja/', zh: 'zh/
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7b2f31]';
 
-const OPTIONS: { design: Design; name: string; preview: string; alt: string; style: string }[] = [
+const OPTIONS: { design: Design; name: string; alt: string; style: string }[] = [
   {
     design: 'classic',
     name: 'settings.classicDesign',
-    preview: classicPreview,
     alt: 'designChoice.classicPreview',
     style: 'border-[#26211c] bg-white text-[#26211c]',
   },
   {
     design: 'new',
     name: 'settings.newDesign',
-    preview: newPreview,
     alt: 'designChoice.newPreview',
     style: 'border-[#7b2f31] bg-[#7b2f31] text-white',
   },
@@ -88,11 +87,11 @@ export default function DesignChoiceDialog() {
       <h2 className="m-0 text-[24px] font-bold leading-[1.3]">{t('designChoice.title')}</h2>
       <p className="mb-[20px] mt-[6px] text-[15px] text-[#625a52]">{t('designChoice.description')}</p>
       <div className="flex gap-[20px]">
-        {OPTIONS.map(({ design, name, preview, alt, style }) => (
+        {OPTIONS.map(({ design, name, alt, style }) => (
           <div key={design} className="min-w-0 flex-1">
             <div className="box-border h-[300px] overflow-hidden bg-[#efe9e0] pt-[20px]">
               <img
-                src={preview}
+                src={DESIGN_PREVIEWS[i18n.language as LanguageCode][design]}
                 alt={t(alt)}
                 className="mx-auto block w-[238px] max-w-full rounded-t-[11px] shadow-[0_4px_16px_rgba(38,33,28,0.22)]"
               />
