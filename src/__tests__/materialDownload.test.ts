@@ -138,6 +138,16 @@ describe('runMaterialDownloads', () => {
     expect([...files.keys()]).toEqual(['n.pdf']);
   });
 
+  it('fails a page with several files, because the right one is unknown', async () => {
+    const files = pickFolder();
+    const links = ['a.pdf', 'b.pdf'].map((name) => `<a href="${fileUrl(name)}">f</a>`).join('');
+    serve({ [viewUrl(1)]: page(viewUrl(1), links), [fileUrl('a.pdf')]: { url: fileUrl('a.pdf') } });
+
+    await expect(run(material(1))).resolves.toEqual({ done: 0, failed: 1 });
+
+    expect(files.size).toBe(0);
+  });
+
   it('keeps an html file served from pluginfile', async () => {
     const files = pickFolder();
     serve({ [viewUrl(1)]: { url: fileUrl('page.html'), type: 'text/html', body: '<p>' } });

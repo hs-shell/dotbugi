@@ -21,15 +21,17 @@ function isFile(response: Response): boolean {
   return !response.headers.get('content-type')?.toLowerCase().includes('text/html');
 }
 
+/** 파일 링크가 하나일 때만 돌려준다. 여럿이면 어느 것이 자료인지 알 수 없다 */
 function findPluginfile(html: string, baseUrl: string): string | null {
   const main = new DOMParser().parseFromString(html, 'text/html').querySelector(MAIN_CONTENT_SELECTOR);
+  const found = new Set<string>();
   for (const el of main?.querySelectorAll(EMBEDDED_FILE_SELECTOR) ?? []) {
     const value = el.getAttribute('href') ?? el.getAttribute('src') ?? el.getAttribute('data');
     if (!value) continue;
     const url = new URL(value, baseUrl);
-    if (isLmsUrl(url.href) && url.pathname.includes(PLUGINFILE_PATH)) return url.href;
+    if (isLmsUrl(url.href) && url.pathname.includes(PLUGINFILE_PATH)) found.add(url.href);
   }
-  return null;
+  return found.size === 1 ? [...found][0] : null;
 }
 
 /**
