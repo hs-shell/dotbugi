@@ -163,10 +163,11 @@ export async function addCalendarEventsBatch(
 
 /**
  * 구글 캘린더 API를 사용해 현재 이벤트 목록을 가져옵니다.
+ * 끝까지 읽지 못하면 failed 로 알립니다. 빈 목록으로 보면 이미 있는 일정을 다시 추가하게 됩니다.
  */
 export async function getCalendarEvents(
   token: string
-): Promise<{ events: GoogleCalendarEvent[]; tokenExpired: boolean }> {
+): Promise<{ events: GoogleCalendarEvent[]; tokenExpired: boolean; failed: boolean }> {
   try {
     const pastDate = new Date();
     pastDate.setMonth(pastDate.getMonth() - 4);
@@ -187,7 +188,12 @@ export async function getCalendarEvents(
       });
 
       if (response.status === 401) {
-        return { events: [], tokenExpired: true };
+        return { events: [], tokenExpired: true, failed: false };
+      }
+
+      if (!response.ok) {
+        logger.calendar.error('캘린더 이벤트 가져오기 실패:', response.status);
+        return { events: [], tokenExpired: false, failed: true };
       }
 
       const data = await response.json();
@@ -195,10 +201,10 @@ export async function getCalendarEvents(
       pageToken = data.nextPageToken;
     } while (pageToken);
 
-    return { events: allEvents, tokenExpired: false };
+    return { events: allEvents, tokenExpired: false, failed: false };
   } catch (error) {
     logger.calendar.error('캘린더 이벤트 가져오기 실패:', error);
-    return { events: [], tokenExpired: false };
+    return { events: [], tokenExpired: false, failed: true };
   }
 }
 

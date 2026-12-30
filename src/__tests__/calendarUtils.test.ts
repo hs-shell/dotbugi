@@ -223,13 +223,13 @@ describe('getCalendarEvents', () => {
 
   it('items 가 없는 응답은 빈 목록으로 본다', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(200, {})));
-    await expect(getCalendarEvents('tok')).resolves.toEqual({ events: [], tokenExpired: false });
+    await expect(getCalendarEvents('tok')).resolves.toEqual({ events: [], tokenExpired: false, failed: false });
   });
 
-  it('401 이면 토큰 만료, 네트워크 오류면 빈 목록', async () => {
+  it('401 이면 토큰 만료, 네트워크 오류면 실패', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(401)));
-    await expect(getCalendarEvents('tok')).resolves.toEqual({ events: [], tokenExpired: true });
+    await expect(getCalendarEvents('tok')).resolves.toEqual({ events: [], tokenExpired: true, failed: false });
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('network')));
-    await expect(getCalendarEvents('tok')).resolves.toEqual({ events: [], tokenExpired: false });
+    await expect(getCalendarEvents('tok')).resolves.toEqual({ events: [], tokenExpired: false, failed: true });
   });
 });
