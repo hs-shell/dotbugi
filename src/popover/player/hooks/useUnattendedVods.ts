@@ -4,6 +4,7 @@ import type { Vod } from '@/types';
 import { isLmsUrl, urlOriginForLog } from '@/lib/lmsUrl';
 import { logger } from '@/lib/logger';
 import { loadDataFromStorage } from '@/lib/storage';
+import { loadShowUndated, SHOW_UNDATED_KEY } from '@/lib/undatedSetting';
 import { isAttended, isCurrentDateInRange } from '@/lib/utils';
 
 const skipPlayerFilter = !!import.meta.env.VITE_MOCK_COURSES;
@@ -38,23 +39,20 @@ async function readUnattendedVods(onLoad: (vods: Vod[]) => void): Promise<void> 
     );
     return;
   }
+  const showUndated = await loadShowUndated();
   loadDataFromStorage<Vod[]>('vod', (data) => {
     if (!data) return;
     loadDataFromStorage<string[]>('hiddenTaskUrls', (hiddenUrls) => {
       const hidden = new Set(hiddenUrls ?? []);
-      if (skipPlayerFilter) {
-        onLoad(data.filter((vod) => !hidden.has(vod.url) && isPlayableUrl(vod.url)));
-      } else {
-        onLoad(
-          data.filter(
-            (vod) =>
-              !hidden.has(vod.url) &&
-              isCurrentDateInRange(vod.range) &&
-              !isAttended(vod.isAttendance) &&
-              isPlayableUrl(vod.url)
-          )
-        );
-      }
+      const playable = data.filter(
+        (vod) =>
+          !hidden.has(vod.url) &&
+          (vod.range === null ? showUndated : skipPlayerFilter || isCurrentDateInRange(vod.range)) &&
+          (skipPlayerFilter || !isAttended(vod.isAttendance)) &&
+          isPlayableUrl(vod.url)
+      );
+      // 기한 없는 영상은 기한 있는 영상을 모두 본 뒤에 (각 묶음 안의 순서는 그대로)
+      onLoad(playable.sort((a, b) => Number(a.range === null) - Number(b.range === null)));
     });
   });
 }
@@ -73,7 +71,7 @@ export function useUnattendedVods(isPlaying: boolean) {
   // Dashboard에서 새로고침 시 storage 변경을 감지해서 player 목록 갱신
   useEffect(() => {
     const listener = (changes: { [key: string]: chrome.storage.StorageChange }) => {
-      if ((changes.vod || changes.hiddenTaskUrls) && !isPlaying) {
+      if ((changes.vod || changes.hiddenTaskUrls || changes[SHOW_UNDATED_KEY]) && !isPlaying) {
         loadUnattendedVods();
       }
     };

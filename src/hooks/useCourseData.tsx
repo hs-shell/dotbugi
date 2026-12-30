@@ -22,7 +22,8 @@ import {
 const skipDateFilter = !!import.meta.env.VITE_MOCK_SKIP_DATE_FILTER;
 
 function filterVodsForDisplay(vods: Vod[]): Vod[] {
-  return skipDateFilter ? vods : vods.filter((v) => isCurrentDateInRange(v.range));
+  // 열람 기간이 없는 강의도 남긴다. 보일지는 화면(useDashboard)에서 설정에 따라 정한다
+  return skipDateFilter ? vods : vods.filter((v) => v.range === null || isCurrentDateInRange(v.range));
 }
 
 function filterItemsForDisplay<T extends { dueDate: string | null }>(items: T[]): T[] {

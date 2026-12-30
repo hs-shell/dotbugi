@@ -24,6 +24,12 @@
     "todo": "To do",
     "done": "Done"
   },
+  "undated": {
+    "count": "Videos with no due date: {{count}}",
+    "show": "Show",
+    "hide": "Hide",
+    "group": "Show"
+  },
   "tabs": {
     "label": "Type",
     "all": "All",

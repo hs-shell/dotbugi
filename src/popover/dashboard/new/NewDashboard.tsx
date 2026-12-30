@@ -22,6 +22,11 @@ export default function NewDashboard({ data, view }: { data: DashboardData; view
   const { canUndo, hide, undo } = useUndoableHide(data.hideTasks, data.unhideTask);
   const tasks = toTasks(data.vods, data.assigns, data.quizzes);
   const now = new Date();
+  const undated = {
+    tasks: toTasks(data.undated.vods, [], []),
+    show: data.undated.show,
+    toggle: data.undated.toggle,
+  };
 
   const toggleFilterOption = (option: FilterOption) =>
     view.setFilter((prev) => toggleOption(prev, option.key, option.value));
@@ -71,12 +76,12 @@ export default function NewDashboard({ data, view }: { data: DashboardData; view
             </div>
           )}
           {view.filterOpen ? (
-            <FilterPanel tasks={tasks} filter={view.filter} onToggle={toggleFilterOption} />
+            <FilterPanel tasks={tasks} filter={view.filter} onToggle={toggleFilterOption} undated={undated} />
           ) : (
             hasFilter(view.filter) && <ActiveFilters filter={view.filter} onToggle={toggleFilterOption} />
           )}
           {view.screen === 'list' ? (
-            <ListView {...common} kind={view.kind} onKindChange={view.setKind} />
+            <ListView {...common} kind={view.kind} onKindChange={view.setKind} undated={undated} />
           ) : (
             <WeekView
               {...common}

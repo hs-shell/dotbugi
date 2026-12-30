@@ -24,6 +24,12 @@
     "todo": "미완료",
     "done": "완료"
   },
+  "undated": {
+    "count": "기한 없는 강의 {{count}}개",
+    "show": "보기",
+    "hide": "가리기",
+    "group": "표시"
+  },
   "tabs": {
     "label": "종류",
     "all": "전체",

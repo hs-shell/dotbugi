@@ -69,9 +69,12 @@ export const compareByDue = (a: Task, b: Task) =>
   (a.due?.getTime() ?? Number.MAX_SAFE_INTEGER) - (b.due?.getTime() ?? Number.MAX_SAFE_INTEGER);
 
 export function toTasks(vods: Vod[], assigns: Assign[], quizzes: Quiz[]): Task[] {
+  const lectures = vodTasks(vods);
   return [
-    ...vodTasks(vods),
+    ...lectures.filter((task) => task.due),
     ...assigns.map((a) => dueDateTask(a, 'assign')),
     ...quizzes.map((q) => dueDateTask(q, 'quiz')),
+    // 기한 없는 강의는 기한 없는 과제·퀴즈 뒤에 둔다 (정렬이 같은 기한의 순서를 지킨다)
+    ...lectures.filter((task) => !task.due),
   ].sort(compareByDue);
 }

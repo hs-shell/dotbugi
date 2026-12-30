@@ -9,6 +9,7 @@ import ClassicDashboard from './ClassicDashboard';
 import NewPopover from './new/NewPopover';
 import NewTrigger from './new/NewTrigger';
 import Notices from './new/Notices';
+import { withUndated } from './new/withUndated';
 import { useDashboard } from '@/hooks/useDashboard';
 import { useDesignSetting } from '@/hooks/useDesignSetting';
 
@@ -24,6 +25,7 @@ function isBubbleDismissed(): boolean {
 export default function Dashboard() {
   const data = useDashboard();
   const design = useDesignSetting();
+  const newData = withUndated(data);
   const { notifications, dismissNotification, taskCount, remainingTime, isPending } = data;
   const [isOpen, setIsOpen] = useState(false);
   const [bubbleDismissed, setBubbleDismissed] = useState(isBubbleDismissed);
@@ -124,13 +126,13 @@ export default function Dashboard() {
           )}
           {design === 'new' && (
             <PopoverTrigger asChild>
-              <NewTrigger data={data} isOpen={isOpen} onClick={handleToggleOpen} />
+              <NewTrigger data={newData} isOpen={isOpen} onClick={handleToggleOpen} />
             </PopoverTrigger>
           )}
         </StickyPopoverTrigger>
         {/* 설정을 읽기 전에는 그리지 않는다. 다른 디자인이 잠깐 비치는 것을 막는다 */}
         {design === 'classic' && <ClassicDashboard data={data} bubbles={bubbles} />}
-        {design === 'new' && <NewPopover data={data} bubbles={bubbles} />}
+        {design === 'new' && <NewPopover data={newData} bubbles={bubbles} />}
       </Popover>
     </>
   );

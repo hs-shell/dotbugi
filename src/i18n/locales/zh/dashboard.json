@@ -24,6 +24,12 @@
     "todo": "未完成",
     "done": "已完成"
   },
+  "undated": {
+    "count": "无期限课程 {{count}}个",
+    "show": "显示",
+    "hide": "隐藏",
+    "group": "显示"
+  },
   "tabs": {
     "label": "类型",
     "all": "全部",
