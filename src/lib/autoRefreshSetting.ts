@@ -4,6 +4,8 @@ export const AUTO_REFRESH_KEY = 'autoRefresh';
 export const PAUSED_UNTIL_KEY = 'autoRefreshPausedUntil';
 const CANCELLED_AT_KEY = 'refreshCancelledAt';
 
+const OFF_HIDDEN_UNTIL_KEY = 'autoRefreshOffHiddenUntil';
+
 export type AutoRefreshMode = 'on' | 'today' | 'off';
 
 /** 다른 LMS 페이지의 배너에서 요청한 새로고침 — 메인 페이지 대시보드가 읽고 지운다 (탭 단위) */
@@ -32,9 +34,15 @@ export const loadPausedUntil = async () => {
   return until > Date.now() ? until : 0;
 };
 
+const nextMidnight = () => new Date().setHours(24, 0, 0, 0);
+
+/** "자동 새로고침 꺼짐" 알림을 닫았는지. 닫으면 오늘은 다시 띄우지 않는다 (새 디자인) */
+export const loadOffHidden = async () => (await loadTime(OFF_HIDDEN_UNTIL_KEY)) > Date.now();
+export const hideOffToday = () => saveDataToStorage(OFF_HIDDEN_UNTIL_KEY, nextMidnight());
+
 /** 오늘만 멈추면 다시 시작하는 시각(다음 자정), 아니면 0 을 돌려준다 */
 export function saveAutoRefreshMode(mode: AutoRefreshMode): number {
-  const pausedUntil = mode === 'today' ? new Date().setHours(24, 0, 0, 0) : 0;
+  const pausedUntil = mode === 'today' ? nextMidnight() : 0;
   saveDataToStorage(PAUSED_UNTIL_KEY, pausedUntil);
   saveDataToStorage(AUTO_REFRESH_KEY, mode !== 'off');
   return pausedUntil;

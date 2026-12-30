@@ -70,6 +70,8 @@
     "banner": {
       "off": "자동 새로고침 꺼짐",
       "last": "마지막 새로고침 {{time}}",
+      "lastShort": "마지막 {{time}}",
+      "notLoaded": "아직 불러오지 않았습니다",
       "never": "새로고침 기록 없음",
       "refresh": "새로고침",
       "loading": "새로고침 중",

@@ -70,6 +70,8 @@
     "banner": {
       "off": "Auto refresh is off",
       "last": "Last refreshed {{time}}",
+      "lastShort": "Last {{time}}",
+      "notLoaded": "Not loaded yet",
       "never": "Never refreshed",
       "refresh": "Refresh",
       "loading": "Refreshing",

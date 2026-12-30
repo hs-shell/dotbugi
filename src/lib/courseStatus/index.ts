@@ -5,7 +5,8 @@ import { storeAnnouncements } from '@/lib/announcements';
 import { storeAbsences } from '@/lib/absences';
 import { logger } from '@/lib/logger';
 import { abortOnLeave } from '@/lib/abortOnLeave';
-import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
+import { loadAutoRefresh, loadOffHidden } from '@/lib/autoRefreshSetting';
+import { isNewDesign } from '@/lib/pageDesign';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
 import { startRefreshRecord } from '@/lib/refreshRecorder';
@@ -115,6 +116,7 @@ async function fetchAndInject(
 
 /** 자동 새로고침 꺼짐: 상단 배너를 띄우고, 배너의 새로고침 링크로만 조회한다 */
 async function showManualRefreshBanner(courseId: string, isTracked: boolean, isCommunity: boolean) {
+  if (isNewDesign() && (await loadOffHidden())) return;
   let lastRefreshed = await getLastRequestTime();
 
   const refresh = () =>

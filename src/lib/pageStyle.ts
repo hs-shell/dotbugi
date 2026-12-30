@@ -9,7 +9,9 @@ export const RUN_CLASS = 'dotbugi-page-run';
 // 인라인 스타일로 쓸 수 없는 것(포커스 테두리·키프레임)만 문서에 넣는다. all:initial 인라인 값을 이겨야 해서 !important
 const CSS = `
 [data-dotbugi-focus]:focus-visible{outline:2px solid #7b2f31 !important;outline-offset:2px !important}
-#dotbugi-status-bar [data-dotbugi-focus]:focus-visible{outline-color:#fff !important;outline-offset:-2px !important}
+#dotbugi-status-bar [data-dotbugi-focus]:focus-visible,#dotbugi-auto-refresh-banner [data-dotbugi-focus]:focus-visible{outline-color:#fff !important;outline-offset:-2px !important}
+/* 같은 자리에 잠깐 뜨는 다운로드 알림과 겹치지 않게 한다 */
+body:has(>#dotbugi-status-bar[role=status])>#dotbugi-auto-refresh-banner{display:none !important}
 @keyframes dotbugi-page-run{from{left:-30%}to{left:100%}}
 .${RUN_CLASS}{animation:dotbugi-page-run 1.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.${RUN_CLASS}{animation:none;left:0 !important;width:100% !important}}

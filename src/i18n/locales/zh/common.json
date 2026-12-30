@@ -70,6 +70,8 @@
     "banner": {
       "off": "自动刷新已关闭",
       "last": "上次刷新 {{time}}",
+      "lastShort": "上次 {{time}}",
+      "notLoaded": "尚未加载",
       "never": "暂无刷新记录",
       "refresh": "刷新",
       "loading": "刷新中",

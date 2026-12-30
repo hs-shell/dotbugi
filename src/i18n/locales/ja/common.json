@@ -70,6 +70,8 @@
     "banner": {
       "off": "自動更新オフ",
       "last": "最終更新 {{time}}",
+      "lastShort": "最終 {{time}}",
+      "notLoaded": "まだ読み込んでいません",
       "never": "更新履歴なし",
       "refresh": "更新",
       "loading": "更新中",

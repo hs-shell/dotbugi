@@ -65,9 +65,11 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
 
   const showUndated = useUndatedSetting();
 
-  const download = useVodDownload(notifications.pushNotification, useDesignSetting() === 'classic');
+  const isClassic = useDesignSetting() === 'classic';
+  const download = useVodDownload(notifications.pushNotification, isClassic);
 
-  useRefreshNotice(courseData, notifications, pageBanner);
+  // 새 디자인은 대시보드 버튼 위에 알린다 (AutoRefreshOff)
+  useRefreshNotice(courseData, notifications, pageBanner && isClassic);
 
   const calendar = useCalendarConnection(notifications, visibleVods, visibleAssigns, visibleQuizzes);
 

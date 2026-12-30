@@ -7,6 +7,7 @@ import InfoBubble from './components/InfoBubble';
 import NotificationBubble from './components/NotificationBubble';
 import ClassicDashboard from './ClassicDashboard';
 import { noticesBesideList } from './new/firstLoad';
+import AutoRefreshOff from './new/AutoRefreshOff';
 import DownloadToast from './new/DownloadToast';
 import NewPopover from './new/NewPopover';
 import NewTrigger from './new/NewTrigger';
@@ -142,6 +143,7 @@ export default function Dashboard() {
               }
             >
               {!notifHiddenByOpen && noticeList}
+              {!notifHiddenByOpen && design === 'new' && !downloadBar && <AutoRefreshOff data={newData} />}
               {showBubble && (
                 <InfoBubble taskCount={taskCount} remainingTime={remainingTime} onDismiss={handleDismissBubble} />
               )}
@@ -162,6 +164,11 @@ export default function Dashboard() {
             <PopoverTrigger asChild>
               <NewTrigger data={newData} isOpen={isOpen} onClick={handleToggleOpen} />
             </PopoverTrigger>
+          )}
+          {place === 'side' && !panelOpen && (
+            <div className="absolute bottom-0 right-0 w-max">
+              <AutoRefreshOff data={newData} />
+            </div>
           )}
           {place === 'side' && notifications.length > 0 && (
             // 패널이 열려 있으면 패널에 뜬다. 닫을 때 지난 알림이 나오지 않게, 지우지 않고 숨겨 사라지는 시간을 흘려보낸다
