@@ -1,6 +1,6 @@
 import type { Notification } from '@/popover/dashboard/components/NotificationBubble';
 
-export type NoticeTag = 'done' | 'failed' | 'expired';
+export type NoticeTag = 'done' | 'failed' | 'expired' | 'refresh';
 
 interface NoticeText {
   tag: NoticeTag | null;
@@ -10,7 +10,10 @@ interface NoticeText {
 
 /** 이전 디자인의 문구 키를 새 디자인의 "상태 + 무엇" 문구로 바꾼다 */
 const NOTICES: Record<string, [NoticeTag | null, string]> = {
-  refreshing: [null, 'refreshing'],
+  refreshing: ['refresh', 'investigating'],
+  refreshCancelled: [null, 'refreshCancelled'],
+  refreshCancelledManual: [null, 'refreshCancelledManual'],
+  'autoRefresh.pausedToday': [null, 'pausedToday'],
   refreshSuccess: ['done', 'refresh'],
   'autoRefresh.banner.error': ['failed', 'refresh'],
   'courses.adding': [null, 'courseAdding'],
@@ -37,6 +40,8 @@ const NOTICES: Record<string, [NoticeTag | null, string]> = {
 };
 
 export function toNoticeText({ messageKey, messageParams }: Notification): NoticeText {
+  // 어느 과목을 읽는지 알기 전
+  if (messageKey === 'refreshing' && !messageParams) return { tag: null, key: 'notice.refreshing' };
   const [tag, name] = NOTICES[messageKey];
   // "일정 5개 중 1개" 의 전체 수는 더한 값이다
   const params =

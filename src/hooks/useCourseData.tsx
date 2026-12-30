@@ -10,10 +10,20 @@ import { mergeVodWithAttendance, mergeDueDateItems, withCourse } from '@/lib/tra
 import { deduplicateInto } from '@/lib/deduplicateInto';
 import { loadMockData } from '@/mocks/loadMockData';
 import { logger } from '@/lib/logger';
-import { abortOnLeave } from '@/lib/abortOnLeave';
+import { abortOnLeave, CANCELLED } from '@/lib/abortOnLeave';
 import { startRefreshRecord } from '@/lib/refreshRecorder';
 import { isSameData } from '@/lib/isSameData';
-import { loadAutoRefresh, saveAutoRefresh, REFRESH_REQUEST_KEY } from '@/lib/autoRefreshSetting';
+import {
+  AUTO_REFRESH_KEY,
+  loadAutoRefresh,
+  loadCancelledAt,
+  loadPausedUntil,
+  PAUSED_UNTIL_KEY,
+  REFRESH_REQUEST_KEY,
+  saveAutoRefreshMode,
+  saveCancelledAt,
+  type AutoRefreshMode,
+} from '@/lib/autoRefreshSetting';
 import {
   REFRESH_INTERVAL_MS,
   CACHE_TTL_MINUTES,
@@ -33,6 +43,19 @@ const replaceIfChanged =
   <T,>(next: T[]) =>
   (prev: T[]) =>
     isSameData(prev, next) ? prev : next;
+
+/**
+ * 한 번에 읽는 과목 수. 한꺼번에 시작하면 브라우저가 LMS 에 동시에 여는 연결 6개를 나눠 쓰느라
+ * 모든 과목이 끝에 가서 같이 끝나고, 진행 상황이 내내 0 에 머문다. 4개면 연결이 놀지 않아 걸리는 시간은 같다
+ */
+const COURSES_AT_ONCE = 4;
+
+export interface RefreshProgress {
+  done: number;
+  total: number;
+  /** 아직 읽고 있는 과목 가운데 하나 */
+  course: string;
+}
 
 export function useCourseData(courses: CourseBase[]) {
   const [vods, setVods] = useState<Vod[]>([]);
@@ -54,13 +77,37 @@ export function useCourseData(courses: CourseBase[]) {
   const [isError, setIsError] = useState(false);
   const [pendingCourseIds, setPendingCourseIds] = useState<Set<string>>(new Set());
   const [autoRefresh, setAutoRefreshState] = useState(true);
+  const [pausedUntil, setPausedUntil] = useState(0);
+  // 다른 탭이나 사이드 패널에서 바꾼 설정도 따라간다
   useEffect(() => {
-    loadAutoRefresh().then(setAutoRefreshState);
+    const read = () => {
+      loadAutoRefresh().then(setAutoRefreshState);
+      loadPausedUntil().then(setPausedUntil);
+    };
+    const listener = (changes: { [key: string]: chrome.storage.StorageChange }) => {
+      if (changes[AUTO_REFRESH_KEY] || changes[PAUSED_UNTIL_KEY]) read();
+    };
+    read();
+    chrome.storage.onChanged.addListener(listener);
+    return () => chrome.storage.onChanged.removeListener(listener);
   }, []);
-  const setAutoRefresh = useCallback((enabled: boolean) => {
-    setAutoRefreshState(enabled);
-    saveAutoRefresh(enabled);
+  // 오늘만 멈춘 자동 새로고침은 자정이 지나면 이어 간다
+  useEffect(() => {
+    if (!pausedUntil) return;
+    const timer = setTimeout(() => {
+      setPausedUntil(0);
+      setAutoRefreshState(true);
+    }, pausedUntil - Date.now());
+    return () => clearTimeout(timer);
+  }, [pausedUntil]);
+  const setAutoRefreshMode = useCallback((mode: AutoRefreshMode) => {
+    setAutoRefreshState(mode === 'on');
+    setPausedUntil(saveAutoRefreshMode(mode));
   }, []);
+  const [progress, setProgress] = useState<RefreshProgress | null>(null);
+  const [cancelledAt, setCancelledAt] = useState(0);
+  const cancelRef = useRef<(() => void) | null>(null);
+  const cancelRefresh = useCallback(() => cancelRef.current?.(), []);
   // 초기 로드(또는 그에 준하는 첫 과목 추가)가 끝났는지
   const initialLoadDone = useRef(false);
   // 새로고침 중복 실행을 막고, 진행 중에는 저장소 변경을 화면에 반영하지 않는다
@@ -150,11 +197,21 @@ export function useCourseData(courses: CourseBase[]) {
       if (targetCourses.length === 0 || refreshingRef.current) return;
       refreshingRef.current = true;
 
-      const { signal, dispose } = abortOnLeave();
+      const { signal, cancel, dispose } = abortOnLeave();
+      cancelRef.current = cancel;
       const record = startRefreshRecord('dashboard');
+      // 과목을 동시에 읽으므로 끝난 과목을 빼고 남은 첫 과목의 이름을 보인다
+      const reading = [...targetCourses];
+      const showProgress = () =>
+        setProgress({
+          done: targetCourses.length - reading.length,
+          total: targetCourses.length,
+          course: (reading[0] ?? targetCourses.at(-1)!).courseTitle,
+        });
       try {
         setIsError(false);
         setIsPending(true);
+        showProgress();
         const fetchedAt = Date.now();
 
         const vods: Vod[] = [];
@@ -182,35 +239,40 @@ export function useCourseData(courses: CourseBase[]) {
           cachedQuizMap.set(q.courseId, arr);
         }
 
-        await Promise.all(
-          targetCourses.map(async (course) => {
-            const scraped = await scrapeCourseData(
-              course.courseId,
-              cachedQuizMap.get(course.courseId),
-              course.isCommunity,
-              signal
-            );
-            record.add(course, scraped);
-            for (const kind of Object.keys(readIds) as ScrapeKind[]) {
-              if (!scraped.failed.includes(kind)) readIds[kind].add(course.courseId);
-            }
+        const readCourse = async (course: CourseBase) => {
+          const scraped = await scrapeCourseData(
+            course.courseId,
+            cachedQuizMap.get(course.courseId),
+            course.isCommunity,
+            signal
+          );
+          reading.splice(reading.indexOf(course), 1);
+          showProgress();
+          record.add(course, scraped);
+          for (const kind of Object.keys(readIds) as ScrapeKind[]) {
+            if (!scraped.failed.includes(kind)) readIds[kind].add(course.courseId);
+          }
 
-            announcements.push(...withCourse(course, scraped.announcementArray));
-            absenceReads.push({ ...scraped, courseId: course.courseId });
-            deduplicateInto(
-              vods,
-              mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray),
-              seenVods,
-              (v) => makeVodKey(v.courseId, v.url)
-            );
-            deduplicateInto(assigns, mergeDueDateItems(course, scraped.assignDataArray), seenAssigns, (a) =>
-              makeItemKey(a.courseId, a.title, a.dueDate ?? '')
-            );
-            deduplicateInto(quizzes, mergeDueDateItems(course, scraped.quizDataArray), seenQuizzes, (q) =>
-              makeItemKey(q.courseId, q.title, q.dueDate ?? '')
-            );
-          })
-        );
+          announcements.push(...withCourse(course, scraped.announcementArray));
+          absenceReads.push({ ...scraped, courseId: course.courseId });
+          deduplicateInto(
+            vods,
+            mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray),
+            seenVods,
+            (v) => makeVodKey(v.courseId, v.url)
+          );
+          deduplicateInto(assigns, mergeDueDateItems(course, scraped.assignDataArray), seenAssigns, (a) =>
+            makeItemKey(a.courseId, a.title, a.dueDate ?? '')
+          );
+          deduplicateInto(quizzes, mergeDueDateItems(course, scraped.quizDataArray), seenQuizzes, (q) =>
+            makeItemKey(q.courseId, q.title, q.dueDate ?? '')
+          );
+        };
+        const waiting = [...targetCourses];
+        const readWaiting = async () => {
+          for (let course = waiting.shift(); course; course = waiting.shift()) await readCourse(course);
+        };
+        await Promise.all(Array.from({ length: COURSES_AT_ONCE }, readWaiting));
 
         // Storage: 전체 데이터 저장 (강의 페이지 등에서 사용). 읽은 과목만 교체해 그사이 저장된 다른 과목은 지우지 않고,
         // 쓰는 시점에 추적하지 않는 과목(새로고침 도중 끈 과목·지난 학기)은 남기지 않는다
@@ -248,9 +310,14 @@ export function useCourseData(courses: CourseBase[]) {
         setLastRequestTime(fetchedAt);
         record.finish();
       } catch (error) {
-        // 페이지 이동으로 중단: 아무것도 쓰지 않았으니 저장된 데이터로 되돌리고, 마지막 새로고침 시각도 그대로 둔다
+        // 취소나 페이지 이동으로 중단: 아무것도 쓰지 않았으니 저장된 데이터로 되돌리고, 마지막 새로고침 시각도 그대로 둔다
         if (signal.aborted) {
           record.abort();
+          if (signal.reason === CANCELLED) {
+            const now = Date.now();
+            setCancelledAt(now);
+            saveCancelledAt(now);
+          }
           showStoredData(targetCourses);
           return;
         }
@@ -262,7 +329,11 @@ export function useCourseData(courses: CourseBase[]) {
         showStoredData(coursesRef.current);
       } finally {
         refreshingRef.current = false;
+        // 한 과목이 실패해 끝났으면 남은 요청도 멈춘다
+        cancel();
+        cancelRef.current = null;
         dispose();
+        setProgress(null);
         setIsPending(false);
       }
     },
@@ -397,40 +468,44 @@ export function useCourseData(courses: CourseBase[]) {
     // 캐시가 만료됐으면 바로 갱신을 시작하고, 아니면 한 주기 뒤에 경과 시간을 1 올린다.
     // effect 안에서 직접 상태를 바꾸지 않도록 두 경우 모두 타이머 콜백에서 처리한다.
     // 자동 새로고침을 끄면 경과 시간만 센다
-    const expired = autoRefresh && remainingTime >= CACHE_TTL_MINUTES;
-    let cancelled = false;
+    const expired = autoRefresh && remainingTime >= CACHE_TTL_MINUTES && Date.now() - cancelledAt >= CACHE_TTL_MS;
+    let isStale = false;
     const refreshUnlessFresh = async () => {
       const lastRequest = await getLastRequestTime();
-      if (cancelled || refreshingRef.current) return;
+      if (isStale || refreshingRef.current) return;
       const elapsed = lastRequest ? Date.now() - lastRequest : null;
       if (lastRequest && elapsed !== null && elapsed < CACHE_TTL_MS) {
         // 다른 컨텍스트가 TTL 안에 새로고침했으면 조회하지 않고 저장 데이터를 보여 준다
         setRefreshTime(lastRequest);
         setRemainingTime(elapsed / REFRESH_INTERVAL_MS);
         showStoredData(coursesRef.current);
-      } else {
-        refreshCourseData();
+        return;
       }
+      // 다른 컨텍스트에서 취소했어도 한 시간은 쉰다
+      const cancelled = await loadCancelledAt();
+      if (isStale || refreshingRef.current) return;
+      if (Date.now() - cancelled < CACHE_TTL_MS) setCancelledAt(cancelled);
+      else refreshCourseData();
     };
     const timer = setTimeout(
       () => (expired ? refreshUnlessFresh() : setRemainingTime((prev) => prev + 1)),
       expired ? 0 : REFRESH_INTERVAL_MS
     );
     return () => {
-      cancelled = true;
+      isStale = true;
       clearTimeout(timer);
     };
-  }, [remainingTime, refreshCourseData, autoRefresh, showStoredData]);
+  }, [remainingTime, refreshCourseData, autoRefresh, showStoredData, cancelledAt]);
 
   // 탭이 다시 보일 때 캐시 만료 확인 후 즉시 갱신
   useEffect(() => {
     let cancelled = false;
     const handleVisibility = async () => {
       if (document.visibilityState !== 'visible') return;
-      const lastRequest = await getLastRequestTime();
+      const [lastRequest, lastCancel] = await Promise.all([getLastRequestTime(), loadCancelledAt()]);
       if (cancelled || refreshingRef.current || !lastRequest) return;
       const elapsed = Date.now() - lastRequest;
-      if (autoRefresh && elapsed >= CACHE_TTL_MS) {
+      if (autoRefresh && Math.min(elapsed, Date.now() - lastCancel) >= CACHE_TTL_MS) {
         refreshCourseData();
       } else {
         setRefreshTime(lastRequest);
@@ -458,14 +533,14 @@ export function useCourseData(courses: CourseBase[]) {
       const requested = sessionStorage.getItem(REFRESH_REQUEST_KEY) !== null;
       sessionStorage.removeItem(REFRESH_REQUEST_KEY);
 
-      const lastRequest = await getLastRequestTime();
+      const [lastRequest, lastCancel] = await Promise.all([getLastRequestTime(), loadCancelledAt()]);
       const now = Date.now();
 
       if (lastRequest) {
         setRefreshTime(lastRequest);
       }
 
-      if (requested || (enabled && (!lastRequest || now - lastRequest >= CACHE_TTL_MS))) {
+      if (requested || (enabled && now - Math.max(lastRequest ?? 0, lastCancel) >= CACHE_TTL_MS)) {
         setIsPending(true);
         // 추적 과목 state 가 아직 커밋되지 않았을 수 있어, 새로고침 결과를 거르는 기준을 먼저 맞춘다
         coursesRef.current = initialCourses;
@@ -494,6 +569,10 @@ export function useCourseData(courses: CourseBase[]) {
     removeCourseData,
     pendingCourseIds,
     autoRefresh,
-    setAutoRefresh,
+    autoRefreshMode: (autoRefresh ? 'on' : pausedUntil ? 'today' : 'off') as AutoRefreshMode,
+    setAutoRefreshMode,
+    progress,
+    cancelledAt,
+    cancelRefresh,
   };
 }

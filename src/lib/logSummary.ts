@@ -22,6 +22,7 @@ export const summaryKeys = () => [
   DESIGN_KEY,
   DASHBOARD_PLACE_KEY,
   'autoRefresh',
+  'autoRefreshPausedUntil',
   SHOW_UNDATED_KEY,
   SHOW_ANNOUNCEMENTS_KEY,
   HIDE_POPUPS_KEY,
@@ -41,7 +42,7 @@ function settings(data: StoredData): string[] {
   return [
     `디자인: ${toDesign(data[DESIGN_KEY]) === 'new' ? '새 디자인' : '이전 디자인'}`,
     `대시보드 위치: ${toPlace(data[DASHBOARD_PLACE_KEY]) === 'side' ? '사이드 패널' : 'LMS 화면'}`,
-    `자동 새로고침: ${onOff(data.autoRefresh !== false)}`,
+    `자동 새로고침: ${onOff(data.autoRefresh !== false)}${Number(data.autoRefreshPausedUntil) > Date.now() ? ' (오늘은 멈춤)' : ''}`,
     `기한 없는 영상: ${onOff(data[SHOW_UNDATED_KEY] === true)}`,
     `공지: ${onOff(data[SHOW_ANNOUNCEMENTS_KEY] !== false)}`,
     `팝업 숨기기: ${onOff(toHidePopups(data[HIDE_POPUPS_KEY]))}`,

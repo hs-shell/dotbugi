@@ -14,7 +14,7 @@ vi.mock('@/lib/fetchCourseData', () => ({ scrapeCourseData: vi.fn() }));
 vi.mock('@/lib/autoRefreshSetting', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/autoRefreshSetting')>()),
   loadAutoRefresh: vi.fn(),
-  saveAutoRefresh: vi.fn(),
+  saveAutoRefreshMode: vi.fn(() => 0),
 }));
 
 const stored: Record<string, unknown> = {};
@@ -125,6 +125,77 @@ describe('useCourseData — 페이지 이동 시 중단', () => {
     expect(result.isPending).toBe(false);
     expect(result.isError).toBe(false);
     expect(await getLastRequestTime()).toBe(STALE_TIME);
+  });
+});
+
+describe('useCourseData: progress and cancel', () => {
+  const OTHER: CourseBase = { courseId: '2', courseTitle: '운영체제', prof: '교수' };
+  const finish: Record<string, () => void> = {};
+
+  beforeEach(() => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+    vi.mocked(scrapeCourseData).mockImplementation(
+      (id, _q, _c, signal) =>
+        new Promise((resolve, reject) => {
+          finish[id] = () => resolve(EMPTY_SCRAPE as never);
+          signal!.addEventListener('abort', () => reject(signal!.reason));
+        })
+    );
+  });
+
+  async function startTwo() {
+    root = createRoot(document.createElement('div'));
+    await act(async () => root.render(<Harness courses={[COURSE, OTHER]} />));
+    await act(async () => result.loadInitialData([COURSE, OTHER]));
+    await settle();
+  }
+
+  it('counts finished courses and names one still being read', async () => {
+    await startTwo();
+    expect(result.progress).toEqual({ done: 0, total: 2, course: '자료구조' });
+    await act(async () => finish['1']());
+    expect(result.progress).toEqual({ done: 1, total: 2, course: '운영체제' });
+    await act(async () => finish['2']());
+    await settle();
+    expect(result.progress).toBeNull();
+    expect(result.cancelledAt).toBe(0);
+  });
+
+  it('reads four courses at a time and stops the rest when one fails', async () => {
+    const courses = [1, 2, 3, 4, 5, 6].map((n) => ({ courseId: `${n}`, courseTitle: `과목 ${n}`, prof: '교수' }));
+    root = createRoot(document.createElement('div'));
+    await act(async () => root.render(<Harness courses={courses} />));
+    await act(async () => result.loadInitialData(courses));
+    await settle();
+    expect(scrapeCourseData).toHaveBeenCalledTimes(4);
+    vi.mocked(scrapeCourseData).mockRejectedValueOnce(new Error('HTTP 500'));
+    await act(async () => finish['1']());
+    await settle();
+    expect(result).toMatchObject({ isError: true, isPending: false, progress: null, cancelledAt: 0 });
+    expect(scrapeCourseData).toHaveBeenCalledTimes(5);
+    expect(vi.mocked(scrapeCourseData).mock.calls[1][3]!.aborted).toBe(true);
+  });
+
+  it('keeps the stored list when cancelled and does not start again by itself', async () => {
+    await startTwo();
+    await act(async () => result.cancelRefresh());
+    await settle();
+    expect(result).toMatchObject({ isPending: false, isError: false, progress: null, vods: [STORED_VOD] });
+    expect(result.cancelledAt).toBeGreaterThan(0);
+    expect(await getLastRequestTime()).toBe(STALE_TIME);
+    expect(vi.mocked(saveDataToStorage).mock.calls).toEqual([['refreshCancelledAt', result.cancelledAt]]);
+    expect(scrapeCourseData).toHaveBeenCalledTimes(2);
+
+    // 다시 열어도, 탭으로 돌아와도 한 시간은 쉰다
+    chromeStore.refreshCancelledAt = result.cancelledAt;
+    act(() => root.unmount());
+    await startTwo();
+    await act(async () => document.dispatchEvent(new Event('visibilitychange')));
+    await settle();
+    expect(scrapeCourseData).toHaveBeenCalledTimes(2);
+
+    await act(async () => void result.refreshCourseData());
+    expect(scrapeCourseData).toHaveBeenCalledTimes(4);
   });
 });
 
@@ -341,7 +412,8 @@ describe('useCourseData — refresh dedupe across contexts', () => {
     await settle();
     visibility.mockRestore();
 
-    expect(held).toHaveLength(1);
+    // 마지막 새로고침 시각과 취소 시각
+    expect(held).toHaveLength(2);
     expect(scrapeCourseData).not.toHaveBeenCalled();
   });
 });
@@ -466,10 +538,10 @@ describe('useCourseData — 과목 추가·제거', () => {
 
   it('자동 새로고침 설정을 바꾸면 저장한다', async () => {
     await mountOnly();
-    const { saveAutoRefresh } = await import('@/lib/autoRefreshSetting');
-    await act(async () => result.setAutoRefresh(true));
+    const { saveAutoRefreshMode } = await import('@/lib/autoRefreshSetting');
+    await act(async () => result.setAutoRefreshMode('on'));
     expect(result.autoRefresh).toBe(true);
-    expect(saveAutoRefresh).toHaveBeenCalledWith(true);
+    expect(saveAutoRefreshMode).toHaveBeenCalledWith('on');
   });
 });
 

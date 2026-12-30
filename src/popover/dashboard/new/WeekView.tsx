@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import { addDays } from 'date-fns';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Task } from '@/lib/dashboardTasks';
@@ -30,6 +30,10 @@ interface WeekViewProps {
   query: string;
   /** 보여 줄 것이 없는 채로 불러오는 중 */
   isLoading: boolean;
+  /** 불러오는 동안 스켈레톤 위에 둘 진행 상황 */
+  refreshLine?: ReactNode;
+  /** 아직 불러온 적이 없을 때 목록 대신 보일 것 */
+  notLoaded?: ReactNode;
   isError: boolean;
   row: TaskRowActions;
   inSidePanel?: boolean;
@@ -63,7 +67,14 @@ export default function WeekView(props: WeekViewProps) {
     onTableScroll,
     onListScroll,
   } = useWeekScroll(weeks);
-  if (isLoading) return <WeekSkeleton />;
+  if (isLoading)
+    return (
+      <>
+        {props.refreshLine}
+        <WeekSkeleton />
+      </>
+    );
+  if (props.notLoaded) return props.notLoaded;
   if (isError) return <LoadStatus isPending={false} />;
 
   const shown = searchTasks(filterTasks(tasks, filter), query);

@@ -17,6 +17,9 @@ export interface Notification {
   };
   /** 새 디자인에만 보이는 다시 시도 */
   retry?: () => void;
+  /** 새 디자인에만 보이는 진행 상황과 취소 */
+  progress?: { done: number; total: number };
+  cancel?: () => void;
 }
 
 interface NotificationBubbleProps {

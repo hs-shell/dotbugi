@@ -10,9 +10,12 @@ import ActiveFilters from './ActiveFilters';
 import DownloadToast from './DownloadToast';
 import FilterPanel from './FilterPanel';
 import type { FilterOption } from './filterOptions';
+import { isFirstLoad, isNotLoaded, noticesBesideList } from './firstLoad';
 import Header from './Header';
 import ListView from './ListView';
 import Notices from './Notices';
+import NotLoaded from './NotLoaded';
+import RefreshLine from './RefreshLine';
 import SettingsView from './SettingsView';
 import UndoToast from './UndoToast';
 import { useUndoableHide } from './useUndoableHide';
@@ -34,8 +37,8 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
   const now = new Date();
   const isNew = useNewMarks(data.seen, !data.isPending && !data.isError && view.screen !== 'settings');
   const downloading = inSidePanel && data.download.activeUrl !== null;
-  const notices = inSidePanel ? data.notifications : [];
   const inSettings = view.screen === 'settings';
+  const notices = !inSidePanel ? [] : inSettings ? data.notifications : noticesBesideList(data);
   // 저절로 사라지지 않는 것이 목록의 마지막 줄을 계속 가리지 않게 한다
   const coversList = downloading || notices.some((n) => n.type !== 'loading' && (!n.autoDismiss || n.retry));
   const undated = {
@@ -53,7 +56,9 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
     filter: view.filter,
     query: view.query,
     // 새로고침 중에는 보던 목록을 그대로 둔다
-    isLoading: data.isPending && tasks.length === 0,
+    isLoading: isFirstLoad(data),
+    refreshLine: data.progress && <RefreshLine progress={data.progress} onCancel={data.cancelRefresh} />,
+    notLoaded: isNotLoaded(data) && <NotLoaded onRefresh={data.handleRefresh} />,
     isError: data.isError,
     row: { download: data.download, onHide: hide, openId: view.openId, onToggle: view.toggleOpen, isNew },
   };

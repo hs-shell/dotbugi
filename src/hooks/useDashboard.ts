@@ -22,8 +22,8 @@ interface DashboardOptions {
 export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOptions = {}) {
   const notifications = useNotifications();
   const courseData = useTrackedCourseData(notifications, coursesDocument);
-  const { vods, assigns, quizzes, isPending, isError, remainingTime, refreshCourseData, autoRefresh, setAutoRefresh } =
-    courseData;
+  const { vods, assigns, quizzes, isPending, isError, remainingTime, refreshCourseData } = courseData;
+  const { autoRefresh, autoRefreshMode, setAutoRefreshMode, progress, cancelRefresh } = courseData;
   const { refreshTime, trackedCourses, pendingCourseIds } = courseData;
 
   // 새 항목 표시의 기준 (useNewMarks). 숨김·기한 설정으로 거르기 전 목록이다
@@ -91,7 +91,10 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
     refreshTime,
     handleRefresh,
     autoRefresh,
-    setAutoRefresh,
+    autoRefreshMode,
+    setAutoRefreshMode,
+    progress,
+    cancelRefresh,
     hideTask,
     hideTasks,
     unhideTask,

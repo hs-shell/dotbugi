@@ -74,7 +74,12 @@
       "refresh": "更新",
       "loading": "更新中",
       "error": "更新に失敗しました"
-    }
+    },
+    "hourly": "1時間ごと",
+    "pauseToday": "今日は停止",
+    "off": "オフ",
+    "pauseNote": "明日からまた1時間ごとに更新します",
+    "pausedToday": "今日の自動更新を停止しました"
   },
   "absences": {
     "show": "出席を表示",
@@ -215,7 +220,8 @@
     "tag": {
       "done": "完了",
       "failed": "失敗",
-      "expired": "期限切れ"
+      "expired": "期限切れ",
+      "refresh": "更新"
     },
     "retry": "再試行",
     "refreshing": "更新中",
@@ -240,6 +246,14 @@
     "eventsLeft": "予定{{total}}件中{{failed}}件が残っています",
     "downloads": "講義{{count}}件のダウンロード",
     "downloadsPartial": "講義{{total}}件中{{failed}}件のダウンロード",
-    "materialsPartial": "資料{{total}}件中{{failed}}件のダウンロード"
-  }
+    "materialsPartial": "資料{{total}}件中{{failed}}件のダウンロード",
+    "investigating": "{{name}} 調査中",
+    "coursesDone": "{{total}}科目中{{done}}科目完了",
+    "refreshCancelled": "中止しました。1時間後に再調査します",
+    "refreshCancelledManual": "更新を中止しました",
+    "pausedToday": "今日の自動更新を停止しました",
+    "notLoaded": "読み込んだ科目がまだありません"
+  },
+  "refreshCancelled": "更新を中止しました",
+  "refreshCancelledManual": "更新を中止しました"
 }
