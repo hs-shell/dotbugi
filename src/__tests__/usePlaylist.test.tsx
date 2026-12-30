@@ -75,28 +75,20 @@ describe('usePlaylist', () => {
     expect(result.current.playbackBaseTime).toBe(START);
   });
 
-  it('keeps the list position on reorder', async () => {
+  it('keeps the selected video on reorder', async () => {
     const result = await render();
     await run(() => result.current.selectVideo(1));
     await run(() => result.current.handleDragEnd(drag(LIST[2], LIST[0])));
     expect(titles(result.current.vods)).toEqual(['vod 3', 'vod 1', 'vod 2']);
-    expect(result.current.currentVideoIndex).toBe(1);
+    expect(result.current.currentVideoIndex).toBe(2);
   });
 
-  it('moves the base time on reorder only when the current video changes while playing', async () => {
+  it('does not move the base time on reorder', async () => {
     const result = await render();
-    await wait(1_000);
-    await run(() => result.current.handleDragEnd(drag(LIST[1], LIST[0])));
-    expect(result.current.playbackBaseTime).toBe(0);
-
     await run(() => result.current.togglePlaying());
     await wait(1_000);
-    // 지금 순번(0) 뒤에서만 바뀐다
     await run(() => result.current.handleDragEnd(drag(LIST[2], LIST[0])));
-    expect(result.current.playbackBaseTime).toBe(START + 1_000);
-
-    await wait(1_000);
-    await run(() => result.current.handleDragEnd(drag(LIST[2], LIST[1])));
-    expect(result.current.playbackBaseTime).toBe(START + 3_000);
+    expect(result.current.playbackBaseTime).toBe(START);
+    expect(result.current.currentVideoIndex).toBe(1);
   });
 });

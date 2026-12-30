@@ -31,7 +31,7 @@ async function mount(initial: Partial<Props> = {}) {
   const video = makeVideo();
   const iframe = makeIframe(video);
   const props = { isPlaying: true, volume: QUIET_VOLUME, ...initial };
-  const hook = await renderHook((p: Props) => useVideoControl(p.isPlaying, onNext, p.volume), props);
+  const hook = await renderHook((p: Props) => useVideoControl(p.isPlaying, onNext, p.volume, 'src'), props);
   await run(() => hook.result.current.setIframeRef(iframe));
   return { ...hook, onNext, video, iframe };
 }
@@ -144,13 +144,15 @@ describe('useVideoControl background fallback', () => {
     expect(onNext).not.toHaveBeenCalled();
   });
 
-  it('moves on near the end', async () => {
+  it('moves on when stuck at the end', async () => {
     const { video, iframe, onNext } = await mount();
     await loadFrame(iframe);
     video.currentTime = 99.4;
     await wait(3_000);
     expect(onNext).not.toHaveBeenCalled();
     video.currentTime = 99.5;
+    await wait(3_000);
+    expect(onNext).not.toHaveBeenCalled();
     await wait(3_000);
     expect(onNext).toHaveBeenCalledTimes(1);
   });

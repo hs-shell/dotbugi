@@ -1,7 +1,7 @@
 import { Vod } from '@/types';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Dispatch, SetStateAction, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { vodSortId } from '../hooks/usePlaylist';
 
@@ -9,7 +9,7 @@ interface SortableItemProps {
   vod: Vod;
   idx: number;
   currentVideoIndex: number;
-  setCurrentVideoIndex: Dispatch<SetStateAction<number>>;
+  setCurrentVideoIndex: (index: number) => void;
 }
 export default function SortableItem({ vod, idx, currentVideoIndex, setCurrentVideoIndex }: SortableItemProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
