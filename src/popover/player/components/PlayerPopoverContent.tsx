@@ -35,6 +35,7 @@ const WIDTH = 'clamp(400px, 85vw, 900px)';
 const HEIGHT = 'clamp(400px, 80vh, 700px)';
 // 85vw 는 왼쪽 메뉴 폭을 모르므로 오른쪽에 남은 폭을 넘지 않게 한다. 360px 아래로는 조작부가 들어가지 않는다
 const FITTED_WIDTH = `min(${WIDTH}, max(360px, var(--radix-popover-content-available-width)))`;
+const EMPTY_WIDTH = 'min(440px, max(360px, var(--radix-popover-content-available-width)))';
 
 export default function PlayerPopoverContent({
   isPopoverOpen,
@@ -98,7 +99,11 @@ export default function PlayerPopoverContent({
           ? 'opacity-100 visible pointer-events-auto -z-50'
           : 'opacity-0 invisible pointer-events-none z-[1001]'
       }`}
-      style={isNew ? { width: FITTED_WIDTH, maxHeight: HEIGHT } : { width: WIDTH, height: HEIGHT }}
+      style={
+        isNew
+          ? { width: vods.length === 0 ? EMPTY_WIDTH : FITTED_WIDTH, maxHeight: HEIGHT }
+          : { width: WIDTH, height: HEIGHT }
+      }
     >
       {/* 설정을 읽기 전에는 어느 디자인도 그리지 않는다 */}
       {design && (

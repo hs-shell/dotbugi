@@ -45,8 +45,12 @@ describe('player menu button', () => {
     expect(await fill(3, 100)).toContain(' 100%');
   });
 
-  it('drops the plaid when there is nothing to watch, and shortens the label when collapsed', async () => {
-    expect((await render(false, 0)).className).not.toContain('dotbugi-plaid-row');
+  it('turns green when there is nothing to watch', async () => {
+    expect((await render(false, 0)).style.getPropertyValue('--plaid-fill')).toContain('31,92,54');
+    expect((await render(false, 3)).style.getPropertyValue('--plaid-fill')).toBe('');
+  });
+
+  it('shortens the label when collapsed', async () => {
     expect((await render(false, 3, 0, true)).textContent).toBe('button.shortIdlebutton.count:3');
   });
 });
