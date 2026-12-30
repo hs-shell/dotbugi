@@ -39,7 +39,6 @@
     "@radix-ui/react-select": "^2.5.3",
     "@radix-ui/react-slot": "^1.5.6",
     "@radix-ui/react-tooltip": "^1.5.3",
-    "@types/gapi.client.calendar-v3": "^0.0.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
@@ -50,7 +49,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^16.5.8",
-    "react-router-dom": "^7.18.8",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7"
   },
@@ -60,7 +58,6 @@
     "@crxjs/vite-plugin": "^3.0.0",
     "@eslint/js": "^9.17.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@testing-library/jest-dom": "^6.9.1",
     "@types/chrome": "^0.3.10",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
