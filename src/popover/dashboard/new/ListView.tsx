@@ -34,10 +34,12 @@ interface ListViewProps {
   courseIds: string[];
   /** 기한 없는 강의 줄 (설정과 상관없이 센다) */
   undated: { tasks: Task[]; show: boolean; toggle: () => void };
+  inSidePanel: boolean;
 }
 
 export default function ListView(props: ListViewProps) {
-  const { tasks, now, filter, query, kind, onKindChange, isLoading, isError, row, courseIds, undated } = props;
+  const { tasks, now, filter, query, kind, onKindChange, isLoading, isError, row, courseIds, undated, inSidePanel } =
+    props;
   const { t, i18n } = useTranslation('dashboard');
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -82,7 +84,7 @@ export default function ListView(props: ListViewProps) {
             );
           })}
           {noMatch && <p className="m-0 px-[16px] py-[32px] text-[#625a52]">{t('list.noMatch')}</p>}
-          {allDone && <AllDone />}
+          {allDone && <AllDone inSidePanel={inSidePanel} />}
           {doneOnly && (
             <div className="py-[8px]">
               {done.map((task) => (
