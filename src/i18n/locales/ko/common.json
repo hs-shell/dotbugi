@@ -95,6 +95,12 @@
     "saved": "자료 {{count}}개 저장됨",
     "partial": "자료 {{total}}개 중 {{failed}}개 다운로드 실패"
   },
+  "weekDownload": {
+    "download": "전체 {{count}}개 다운로드",
+    "progress": "전체 {{index}}/{{total}}",
+    "saved": "{{count}}개 저장됨",
+    "partial": "{{total}}개 중 {{failed}}개 다운로드 실패"
+  },
   "vodDownload": {
     "button": "강의 다운로드",
     "started": "다운로드 중…",
@@ -249,6 +255,7 @@
     "downloads": "강의 {{count}}개 다운로드",
     "downloadsPartial": "강의 {{total}}개 중 {{failed}}개 다운로드",
     "materialsPartial": "자료 {{total}}개 중 {{failed}}개 다운로드",
+    "weekDownloadPartial": "{{total}}개 중 {{failed}}개 다운로드",
     "investigating": "{{name}} 조사 중",
     "coursesDone": "{{total}}과목 중 {{done}}과목 완료",
     "refreshCancelled": "취소했습니다. 1시간 뒤에 다시 읽습니다",

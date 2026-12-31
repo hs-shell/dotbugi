@@ -7,7 +7,12 @@ import { fetchMaterial } from './fetchMaterial';
 import type { Material } from './findMaterials';
 import { toMaterialFileName } from './materialFileName';
 
-async function saveMaterial(material: Material, dir: FileSystemDirectoryHandle, signal: AbortSignal): Promise<void> {
+/** 고른 폴더에 자료 하나를 저장한다 */
+export async function saveMaterial(
+  material: Material,
+  dir: FileSystemDirectoryHandle,
+  signal: AbortSignal
+): Promise<void> {
   // 파일을 만들기 전에 응답부터 받아, 실패해도 폴더에 아무것도 남지 않게 한다
   const response = await fetchMaterial(material.url, signal);
   if (!response.body) throw new Error('빈 응답');
