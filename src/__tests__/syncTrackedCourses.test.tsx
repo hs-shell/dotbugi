@@ -1,13 +1,13 @@
 import { act } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
+import { parseCoursesFromDOM } from '@dotboogi/parser';
 
 import { useGetCourses } from '@/hooks/useGetCourses';
 import { injectCourseToggles } from '@/lib/injectCourseToggles';
 import type { CourseBase } from '@/types';
 import { renderHook } from './renderHook';
 
-vi.mock('@dotbugi/lms-parser', () => ({ parseCoursesFromDOM: vi.fn() }));
+vi.mock('@dotboogi/parser', () => ({ parseCoursesFromDOM: vi.fn() }));
 
 const LATENCY = 10;
 const NEW_SEMESTER: CourseBase[] = ['1', '2'].map((id) => ({ courseId: id, courseTitle: id, prof: 'P' }));

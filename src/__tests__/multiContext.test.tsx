@@ -1,13 +1,13 @@
 import { act } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
+import { parseCoursesFromDOM } from '@dotboogi/parser';
 
 import { useTrackedCourseData } from '@/hooks/useTrackedCourseData';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
 import type { CourseBase } from '@/types';
 import { renderHook, stubChromeStorage } from './renderHook';
 
-vi.mock('@dotbugi/lms-parser', () => ({ parseCoursesFromDOM: vi.fn() }));
+vi.mock('@dotboogi/parser', () => ({ parseCoursesFromDOM: vi.fn() }));
 vi.mock('@/lib/fetchCourseData', () => ({ scrapeCourseData: vi.fn() }));
 
 const COURSE: CourseBase = { courseId: '1', courseTitle: 'A', prof: '' };

@@ -1,4 +1,4 @@
-import { BASE_LINK } from '@dotbugi/lms-parser';
+import { BASE_LINK } from '@dotboogi/parser';
 
 import { Vod, Assign, Quiz } from '@/types';
 import { isAttended } from '@/lib/attendance';

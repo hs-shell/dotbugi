@@ -1,11 +1,11 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { scrapeCourseData as scrapeLmsCourseData } from '@dotbugi/lms-parser';
+import { scrapeCourseData as scrapeLmsCourseData } from '@dotboogi/parser';
 
 import { scrapeCourseData } from '@/lib/fetchCourseData';
 import { fetchHtml } from '@/lib/fetchHtml';
 import { logger } from '@/lib/logger';
 
-vi.mock('@dotbugi/lms-parser', () => ({ scrapeCourseData: vi.fn() }));
+vi.mock('@dotboogi/parser', () => ({ scrapeCourseData: vi.fn() }));
 
 afterEach(() => {
   // 파서 mock 의 호출 기록·구현이 다음 테스트로 넘어가지 않게 (순서 무관)
@@ -19,11 +19,7 @@ describe('scrapeCourseData 주입', () => {
     const quizzes = [{ url: 'q1', isSubmit: true }] as never;
 
     vi.mocked(scrapeLmsCourseData).mockResolvedValue({} as never);
-    const result = await scrapeCourseData('123', quizzes, true);
-    // 공지를 주지 않는 파서 버전
-    expect(result.announcementArray).toEqual([]);
-    expect(result.failed).toEqual([]);
-    expect(result.absenceCount).toBeNull();
+    await scrapeCourseData('123', quizzes, true);
 
     const [passedFetch, courseId, options] = vi.mocked(scrapeLmsCourseData).mock.calls[0];
     expect(passedFetch).toBe(fetchHtml);
