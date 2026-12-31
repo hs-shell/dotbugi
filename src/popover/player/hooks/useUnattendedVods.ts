@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { Vod } from '@/types';
+import { makeVodKey } from '@/lib/generateKey';
 import { isLmsUrl, urlOriginForLog } from '@/lib/lmsUrl';
 import { logger } from '@/lib/logger';
 import { loadDataFromStorage } from '@/lib/storage';
@@ -57,12 +58,25 @@ async function readUnattendedVods(onLoad: (vods: Vod[]) => void): Promise<void> 
   });
 }
 
+/** 새로 읽은 목록에 추가된 영상이 없으면 사용자가 바꾼 순서를 유지한다 */
+function keepOrder(prev: Vod[], loaded: Vod[]): Vod[] {
+  const order = new Map(prev.map((vod, i) => [makeVodKey(vod.courseId, vod.url), i]));
+  const indexOf = (vod: Vod) => order.get(makeVodKey(vod.courseId, vod.url)) ?? -1;
+  return loaded.some((vod) => indexOf(vod) < 0) ? loaded : [...loaded].sort((a, b) => indexOf(a) - indexOf(b));
+}
+
 /** 플레이어에 띄울 미시청 영상 목록. 로드는 마운트, 팝오버 열기(호출 측), 스토리지 변경 이벤트에서 일어난다. */
 export function useUnattendedVods(isPlaying: boolean) {
   const [vods, setVods] = useState<Vod[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const loadUnattendedVods = useCallback(() => readUnattendedVods(setVods), []);
+  // 재생 중에는 목록을 바꾸지 않으므로, 그동안 저장된 변경이 있었는지 기억한다
+  const missedChangeRef = useRef(false);
+
+  const loadUnattendedVods = useCallback(
+    () => readUnattendedVods((loaded) => setVods((prev) => keepOrder(prev, loaded))),
+    []
+  );
 
   // 첫 열기 때 "영상 없음" 이 먼저 보이지 않도록 마운트 시 미리 불러 둔다
   useEffect(() => {
@@ -75,10 +89,14 @@ export function useUnattendedVods(isPlaying: boolean) {
   // Dashboard에서 새로고침 시 storage 변경을 감지해서 player 목록 갱신
   useEffect(() => {
     const listener = (changes: { [key: string]: chrome.storage.StorageChange }) => {
-      if ((changes.vod || changes.hiddenTaskUrls || changes[SHOW_UNDATED_KEY]) && !isPlaying) {
-        loadUnattendedVods();
-      }
+      if (!changes.vod && !changes.hiddenTaskUrls && !changes[SHOW_UNDATED_KEY]) return;
+      if (isPlaying) missedChangeRef.current = true;
+      else loadUnattendedVods();
     };
+    if (!isPlaying && missedChangeRef.current) {
+      missedChangeRef.current = false;
+      loadUnattendedVods();
+    }
     chrome.storage.onChanged.addListener(listener);
     return () => chrome.storage.onChanged.removeListener(listener);
   }, [loadUnattendedVods, isPlaying]);

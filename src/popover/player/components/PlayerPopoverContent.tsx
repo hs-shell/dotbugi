@@ -6,6 +6,7 @@ import { useDesignSetting } from '@/hooks/useDesignSetting';
 import { isLmsUrl } from '@/lib/lmsUrl';
 import { playerSizeStyle } from '@/lib/playerSize';
 import { playbackTimes } from '@/lib/playTime';
+import { refreshAttendanceLater } from '@/lib/refreshAttendance';
 import type { Vod } from '@/types';
 
 import { useFullscreen } from '../hooks/useFullscreen';
@@ -66,7 +67,11 @@ export default function PlayerPopoverContent({
   // 목록 단계에서도 거르지만 iframe 은 페이지 안에 다른 출처를 띄우므로 src 를 넣기 직전에 한 번 더 막는다
   const currentSrc = vods[currentVideoIndex]?.url.replace('view', 'viewer');
   const videoSrc = isLmsUrl(currentSrc) ? currentSrc : '';
-  const { setIframeRef, time } = useVideoControl(isPlaying, playlist.onNextVideo, sound.videoVolume, videoSrc);
+  const handleVideoEnd = () => {
+    refreshAttendanceLater(vods[currentVideoIndex]);
+    playlist.onNextVideo();
+  };
+  const { setIframeRef, time } = useVideoControl(isPlaying, handleVideoEnd, sound.videoVolume, videoSrc);
 
   const hasVideoInfo = isPlaying && time.duration > 0;
   const position = hasVideoInfo ? time.current : 0;
