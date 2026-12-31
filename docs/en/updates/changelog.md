@@ -9,6 +9,7 @@
 - New tasks are marked NEW, and the toolbar icon shows how many tasks are left
 - Right-click a weekly lecture to download all of its videos
 - Download all materials of a course from the course page
+- Download all lectures and materials of a week from the course page
 - Added a setting to show lectures with no due date
 - Added course notices from the last 7 days above the list
 - Added a setting to hide the notice popups on the LMS main page

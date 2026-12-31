@@ -67,6 +67,7 @@ Save lectures as MP4 files. Encrypted videos cannot be saved.
 - **Right-click** a weekly lecture on the dashboard and select Download all. Choose a folder once and the videos are saved one after another.
 - To save a single video, open the weekly lecture and right-click the video.
 - On a course page, click the download tag next to the status tag.
+- On a course page, the Download all button at the right end of a week title saves the lectures and materials of that week in one folder. It appears only for weeks with two or more lectures and materials in total.
 - Keep the LMS page open until the download finishes.
 
 <DashboardDrawing view="download" label="The Download all menu opened by right-clicking a weekly lecture" />
