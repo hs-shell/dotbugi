@@ -74,6 +74,11 @@ function parseSectionDateRange(text: string, year: number): { start: Date; end: 
   if (!start || !end) return null;
 
   end.setHours(23, 59, 59);
+  // 제목에 연도가 없어 해를 넘기는 주차는 끝이 시작보다 앞선다. 끝나기 전이면 작년에 시작한 주차로 본다
+  if (end < start) {
+    if (new Date() <= end) start.setFullYear(year - 1);
+    else end.setFullYear(year + 1);
+  }
   return { start, end };
 }
 
