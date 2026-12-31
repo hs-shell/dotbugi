@@ -49,14 +49,21 @@ describe('registerSidePanel', () => {
   it('opens the panel of the sender window synchronously', () => {
     const { chromeStub, messages } = stubChrome({});
     registerSidePanel();
-    messages[0]({ action: 'toggleSidePanel' }, tab, () => {});
+    messages[0]({ action: 'openSidePanel' }, tab, () => {});
     expect(chromeStub.sidePanel!.open).toHaveBeenCalledWith({ windowId: 7 });
+  });
+
+  it('does not open the panel again when it is asked to close', () => {
+    const { chromeStub, messages } = stubChrome({});
+    registerSidePanel();
+    messages[0]({ action: 'closeSidePanel' }, tab, () => {});
+    expect(chromeStub.sidePanel!.open).not.toHaveBeenCalled();
   });
 
   it('ignores messages from other extensions', () => {
     const { chromeStub, messages } = stubChrome({});
     registerSidePanel();
-    messages[0]({ action: 'toggleSidePanel' }, { id: 'other', tab: { windowId: 7 } }, () => {});
+    messages[0]({ action: 'openSidePanel' }, { id: 'other', tab: { windowId: 7 } }, () => {});
     expect(chromeStub.sidePanel!.open).not.toHaveBeenCalled();
   });
 

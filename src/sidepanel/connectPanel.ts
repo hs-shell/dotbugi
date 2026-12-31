@@ -1,4 +1,4 @@
-import { SIDE_PANEL_PORT_PREFIX, TOGGLE_SIDE_PANEL } from '@/lib/sidePanel/messages';
+import { CLOSE_SIDE_PANEL, SIDE_PANEL_PORT_PREFIX } from '@/lib/sidePanel/messages';
 
 /** 패널이 열려 있음을 background 에 알리고, 이 창의 손잡이를 다시 누르면 닫는다 */
 export function connectPanel() {
@@ -6,9 +6,8 @@ export function connectPanel() {
   if (!chrome.sidePanel?.open) return;
 
   let windowId: number | undefined;
-  // 이 패널을 연 클릭의 메시지는 리스너를 달기 전에 지나가므로 스스로 닫히지 않는다
   chrome.runtime.onMessage.addListener((message, sender) => {
-    if (sender.id !== chrome.runtime.id || message.action !== TOGGLE_SIDE_PANEL) return;
+    if (sender.id !== chrome.runtime.id || message.action !== CLOSE_SIDE_PANEL) return;
     if (windowId !== undefined && sender.tab?.windowId === windowId) window.close();
   });
 
