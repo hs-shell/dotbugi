@@ -105,6 +105,7 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
           )}
           {view.screen === 'list' ? (
             <ListView
+              inSidePanel={inSidePanel}
               {...common}
               kind={view.kind}
               onKindChange={view.setKind}
