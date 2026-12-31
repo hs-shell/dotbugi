@@ -26,6 +26,7 @@ import { highlightCurrentWeek } from './currentWeek';
 import { showStatusBar, hideStatusBar } from './statusBar';
 import { injectDownloadButtons } from './injectDownloadButtons';
 import { injectMaterialButton } from './materialButton';
+import { injectWeekButtons } from './weekButton';
 
 // Course info from DOM
 
@@ -136,7 +137,9 @@ export async function injectCourseStatus() {
   const courseId = match[1];
 
   highlightCurrentWeek();
-  injectDownloadButtons(parseCourseInfoFromDOM(courseId).courseTitle);
+  const { courseTitle } = parseCourseInfoFromDOM(courseId);
+  injectDownloadButtons(courseTitle);
+  injectWeekButtons(courseTitle);
   injectMaterialButton();
 
   const [trackedIds, communityIds, autoRefresh] = await Promise.all([

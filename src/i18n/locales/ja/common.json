@@ -95,6 +95,12 @@
     "saved": "資料{{count}}件を保存しました",
     "partial": "資料{{total}}件中{{failed}}件のダウンロードに失敗しました"
   },
+  "weekDownload": {
+    "download": "{{count}}件すべてダウンロード",
+    "progress": "全体 {{index}}/{{total}}",
+    "saved": "{{count}}件を保存しました",
+    "partial": "{{total}}件中{{failed}}件のダウンロードに失敗しました"
+  },
   "vodDownload": {
     "button": "講義をダウンロード",
     "started": "ダウンロード中…",
@@ -249,6 +255,7 @@
     "downloads": "講義{{count}}件のダウンロード",
     "downloadsPartial": "講義{{total}}件中{{failed}}件のダウンロード",
     "materialsPartial": "資料{{total}}件中{{failed}}件のダウンロード",
+    "weekDownloadPartial": "{{total}}件中{{failed}}件のダウンロード",
     "investigating": "{{name}} 調査中",
     "coursesDone": "{{total}}科目中{{done}}科目完了",
     "refreshCancelled": "中止しました。1時間後に再調査します",

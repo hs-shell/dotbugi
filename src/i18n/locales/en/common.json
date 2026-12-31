@@ -96,6 +96,12 @@
     "saved": "Materials saved: {{count}}",
     "partial": "Material downloads failed: {{failed}} of {{total}}"
   },
+  "weekDownload": {
+    "download": "Download all ({{count}})",
+    "progress": "All {{index}}/{{total}}",
+    "saved": "Saved: {{count}}",
+    "partial": "Downloads failed: {{failed}} of {{total}}"
+  },
   "vodDownload": {
     "button": "Download lecture",
     "started": "Downloading…",
@@ -250,6 +256,7 @@
     "downloads": "Lecture downloads: {{count}}",
     "downloadsPartial": "Lecture downloads: {{failed}} of {{total}}",
     "materialsPartial": "Material downloads: {{failed}} of {{total}}",
+    "weekDownloadPartial": "Downloads: {{failed}} of {{total}}",
     "investigating": "Investigating {{name}}",
     "coursesDone": "{{done}} of {{total}} courses done",
     "refreshCancelled": "Cancelled. Next check in 1 hour",

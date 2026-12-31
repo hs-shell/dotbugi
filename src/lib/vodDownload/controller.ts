@@ -141,11 +141,35 @@ export async function runVodDownload(
   );
 }
 
+export interface VodFile {
+  vodUrl: string;
+  fileName: string;
+}
+
+/** 고른 폴더에 VOD 하나를 저장한다. holdActive 안에서 부른다 */
+export async function saveVodToFolder(
+  dir: FileSystemDirectoryHandle,
+  { vodUrl, fileName }: VodFile,
+  signal: AbortSignal,
+  batch: ActiveVodDownload['batch']
+): Promise<SaveResult> {
+  const report = (ratio: number) => setSnapshot({ vodUrl, percent: Math.floor(ratio * 100), batch });
+  report(0);
+  let handle: FileSystemFileHandle;
+  try {
+    handle = await createFreeFile(dir, fileName);
+  } catch (error) {
+    logFailure(error);
+    return 'failed';
+  }
+  return saveVod(vodUrl, handle, signal, report);
+}
+
 /**
  * 폴더를 한 번 고르게 한 뒤 VOD 를 차례로 받는다. 반드시 클릭 핸들러 안에서 불러야 한다(사용자 제스처).
  * 하나가 실패해도 나머지는 계속 받고, 취소하면 전부 멈춘다.
  */
-export async function runVodDownloads(files: { vodUrl: string; fileName: string }[]): Promise<VodBatchResult> {
+export async function runVodDownloads(files: VodFile[]): Promise<VodBatchResult> {
   if (active) return 'busy';
   if (!window.showDirectoryPicker) return 'unsupported';
 
@@ -162,22 +186,10 @@ export async function runVodDownloads(files: { vodUrl: string; fileName: string 
     let failed = 0;
     for (const [index, { vodUrl, fileName }] of files.entries()) {
       if (signal.aborted) return 'cancelled';
-      const report = (ratio: number) =>
-        setSnapshot({
-          vodUrl,
-          percent: Math.floor(ratio * 100),
-          batch: { index: index + 1, total: files.length },
-        });
-      report(0);
-      let handle: FileSystemFileHandle;
-      try {
-        handle = await createFreeFile(dir, fileName);
-      } catch (error) {
-        logFailure(error);
-        failed++;
-        continue;
-      }
-      const result = await saveVod(vodUrl, handle, signal, report);
+      const result = await saveVodToFolder(dir, { vodUrl, fileName }, signal, {
+        index: index + 1,
+        total: files.length,
+      });
       if (result === 'cancelled') return 'cancelled';
       if (result === 'done') done++;
       else failed++;
