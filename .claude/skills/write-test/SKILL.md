@@ -18,7 +18,7 @@ Write **vitest** tests following this repository's patterns. A PR that changes `
 - `src/__tests__/setup.ts` makes i18n return keys as they are — assert on translation keys for wording.
 - Write new descriptions in English so that the behavior is clear. Leave existing Korean ones as they are.
 - **Pure functions** (`src/lib`): call them directly with boundary and abnormal inputs and assert the results (`dateUtils.test.ts`, `stringUtils.test.ts`).
-- **LMS HTML parsing**: without a fixture directory, put inline HTML into `document.body.innerHTML` or create it with `new DOMParser().parseFromString(html, 'text/html')` (`injectBadges.test.ts`, `vodDownload.test.ts`). The LMS parser itself is tested in the `@dotbugi/lms-parser` repository.
+- **LMS HTML parsing**: without a fixture directory, put inline HTML into `document.body.innerHTML` or create it with `new DOMParser().parseFromString(html, 'text/html')` (`injectBadges.test.ts`, `vodDownload.test.ts`). The LMS parser itself is tested in the `@dotboogi/parser` repository.
 - **chrome.\* API**: fake only the needed methods with `vi.stubGlobal('chrome', …)` and the like (see `storage.test.ts`, `backgroundAuthRouting.test.ts`). Block `fetch` for the network.
 - **Hooks and components**: there is no `@testing-library/react`. Render a small harness component with `createRoot` from `react-dom/client` + `act` to check (see `useCourseDataRefresh.test.tsx`). Do not add new dependencies. Do not test UI with no behavior, such as shadcn wrappers (`components/ui`).
 - Time: `vi.useFakeTimers()` / `vi.setSystemTime()`.

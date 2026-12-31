@@ -1,7 +1,7 @@
 import { CourseBase } from '@/types';
 import { saveDataToStorage } from '@/lib/storage';
 import { syncTrackedCourses } from '@/lib/syncTrackedCourses';
-import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
+import { parseCoursesFromDOM } from '@dotboogi/parser';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 
 function getMockCourses(): CourseBase[] | null {
