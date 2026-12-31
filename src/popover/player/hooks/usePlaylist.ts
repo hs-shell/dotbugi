@@ -110,7 +110,8 @@ export function usePlaylist({ vods, setVods, isPlaying, setIsPlaying }: Playlist
   return {
     currentVideoIndex,
     playbackBaseTime,
-    isDone,
+    // 다 본 영상이 목록에서 빠지면 남은 영상을 다 본 것으로 보이지 않게 한다
+    isDone: isDone && currentKey === selectedKey,
     onNextVideo,
     selectVideo,
     togglePlaying,

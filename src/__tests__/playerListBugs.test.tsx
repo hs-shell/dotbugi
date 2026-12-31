@@ -108,6 +108,16 @@ describe('done state', () => {
   });
 });
 
+describe('watched lecture leaves the list', () => {
+  it('does not call the remaining lectures finished', async () => {
+    const { result } = await endLastVideo();
+    await wait(60_000);
+    expect(result.current.isDone).toBe(true);
+    await run(() => result.current.setVods(LIST.slice(0, 2)));
+    expect(result.current.isDone).toBe(false);
+  });
+});
+
 describe('one ending', () => {
   it('moves on once when the fallback and the ended event both see it', async () => {
     const video = makeVideo();
