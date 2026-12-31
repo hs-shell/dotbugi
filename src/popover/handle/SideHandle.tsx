@@ -5,7 +5,7 @@ import { useDashboardPlace } from '@/hooks/useDashboardPlace';
 import { useDesignSetting } from '@/hooks/useDesignSetting';
 import { useStoredBadge } from '@/hooks/useStoredBadge';
 import { useStoredLanguage } from '@/hooks/useStoredLanguage';
-import { TOGGLE_SIDE_PANEL } from '@/lib/sidePanel/messages';
+import { CLOSE_SIDE_PANEL, OPEN_SIDE_PANEL } from '@/lib/sidePanel/messages';
 
 const BADGE_COLORS = {
   soon: 'bg-[#7b2f31] text-white',
@@ -48,7 +48,7 @@ function Handle({ open }: { open: boolean }) {
       aria-expanded={open}
       onClick={() => {
         // 확장이 업데이트되면 남은 content script 의 호출은 던진다. 새로 고치면 복구되므로 무시한다
-        chrome.runtime.sendMessage({ action: TOGGLE_SIDE_PANEL })?.catch(() => {});
+        chrome.runtime.sendMessage({ action: open ? CLOSE_SIDE_PANEL : OPEN_SIDE_PANEL })?.catch(() => {});
       }}
       style={{ '--plaid-line': '3.6px', '--plaid-step': '18px' } as CSSProperties}
       className="dotbugi-plaid-button fixed right-0 top-1/2 z-[99999] flex h-[96px] w-[36px] -translate-y-1/2 cursor-pointer items-center justify-center border-0 p-0 shadow-[-2px_2px_10px_rgba(38,33,28,0.28)] outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#7b2f31]"

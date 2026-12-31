@@ -62,14 +62,25 @@ describe('SideHandle', () => {
     expect(button()).toBeNull();
   });
 
-  it('shows a closed button with the count and toggles with one message', async () => {
+  it('shows a closed button with the count and asks to open with one message', async () => {
     await render(SIDE);
     expect(button()!.getAttribute('aria-expanded')).toBe('false');
     expect(button()!.getAttribute('aria-label')).toBe('trigger.openWithCount:1');
     expect(button()!.textContent).toBe('handle.opentrigger.count:1');
     sendMessage.mockClear();
     await act(async () => button()!.click());
-    expect(sendMessage.mock.calls).toEqual([[{ action: 'toggleSidePanel' }]]);
+    expect(sendMessage.mock.calls).toEqual([[{ action: 'openSidePanel' }]]);
+  });
+
+  it('asks to close, not to open, while the panel is open', async () => {
+    sendMessage
+      .mockResolvedValueOnce({ supported: true, open: true })
+      .mockResolvedValueOnce({ supported: true, open: true });
+    await render(SIDE);
+    expect(button()!.getAttribute('aria-expanded')).toBe('true');
+    sendMessage.mockClear();
+    await act(async () => button()!.click());
+    expect(sendMessage.mock.calls).toEqual([[{ action: 'closeSidePanel' }]]);
   });
 
   it('is removed while the page is fullscreen', async () => {

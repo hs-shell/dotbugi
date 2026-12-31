@@ -2,7 +2,7 @@ import { DASHBOARD_PLACE_KEY, toPlace } from '@/lib/dashboardPlace';
 import { DESIGN_KEY, toDesign } from '@/lib/designSetting';
 import { logger } from '@/lib/logger';
 
-import { GET_SIDE_PANEL_STATE, SIDE_PANEL_PORT_PREFIX, SIDE_PANEL_STATE, TOGGLE_SIDE_PANEL } from './messages';
+import { GET_SIDE_PANEL_STATE, OPEN_SIDE_PANEL, SIDE_PANEL_PORT_PREFIX, SIDE_PANEL_STATE } from './messages';
 
 /** 새 디자인에서 사이드 패널을 고른 경우에만 패널을 켜고, 툴바 아이콘이 패널을 여닫게 한다 */
 function syncPanelSettings() {
@@ -37,7 +37,7 @@ export function registerSidePanel(): void {
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (sender.id !== chrome.runtime.id) return;
     const windowId = sender.tab?.windowId;
-    if (message.action === TOGGLE_SIDE_PANEL && windowId !== undefined) {
+    if (message.action === OPEN_SIDE_PANEL && windowId !== undefined) {
       // 사용자 제스처가 살아 있도록 첫 비동기 호출이어야 한다 (앞에서 await 하면 열리지 않는다)
       chrome.sidePanel.open({ windowId }).catch((e: unknown) => logger.general.warn('사이드 패널 열기 실패:', e));
     } else if (message.action === GET_SIDE_PANEL_STATE) {
