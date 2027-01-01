@@ -43,6 +43,16 @@ afterEach(async () => {
 });
 
 describe('SidePanelApp', () => {
+  it('shows the header and the tabs while the LMS page loads, but they cannot be used yet', async () => {
+    load.mockReturnValue(new Promise(() => {}));
+    await act(async () => root.render(<SidePanelApp />));
+    for (const text of ['view.list', 'view.week', 'tabs.all', 'tabs.vod'])
+      expect(container.textContent).toContain(text);
+    expect(container.querySelector('header')!.closest('[inert]')).not.toBeNull();
+    expect(container.querySelector('nav')!.closest('[inert]')).not.toBeNull();
+    expect(container.querySelector('[role="status"]')).not.toBeNull();
+  });
+
   it('shows the login screen and loads once the LMS tab has finished loading', async () => {
     load.mockResolvedValueOnce({ status: 'loggedOut' }).mockResolvedValue(ready);
     await act(async () => root.render(<SidePanelApp />));
