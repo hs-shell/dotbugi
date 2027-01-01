@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useCalendarConnection } from '@/hooks/useCalendarConnection';
 import { useDesignSetting } from '@/hooks/useDesignSetting';
@@ -73,6 +73,7 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
   useRefreshNotice(courseData, notifications, pageBanner && isClassic);
 
   // 캘린더에 넣을 날짜가 없어 동기화에서 빠지는 할 일. 화면에 보이는 것만 센다
+  const [skippedViews, setSkippedViews] = useState(0);
   const undatedCount = useMemo(
     () =>
       toTasks(showUndated && !isClassic ? undatedVods : [], visibleAssigns, visibleQuizzes).filter(
@@ -80,7 +81,10 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
       ).length,
     [showUndated, isClassic, undatedVods, visibleAssigns, visibleQuizzes]
   );
-  const calendar = useCalendarConnection(notifications, visibleVods, visibleAssigns, visibleQuizzes, undatedCount);
+  const calendar = useCalendarConnection(notifications, visibleVods, visibleAssigns, visibleQuizzes, {
+    count: undatedCount,
+    onView: isClassic ? undefined : () => setSkippedViews((n) => n + 1),
+  });
 
   const taskCount = useMemo(
     () => countTasks(visibleVods, visibleAssigns, visibleQuizzes),
@@ -121,6 +125,8 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
     },
     download,
     calendar,
+    /** 동기화에서 빠진 할 일을 보려고 누른 횟수. 늘어나면 새 디자인이 그 목록을 연다 (useViewState) */
+    skippedViews,
     notifications: notifications.notifications,
     dismissNotification: notifications.dismissNotification,
   };

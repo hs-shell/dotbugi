@@ -140,6 +140,7 @@
     "loginFailed": "日历登录失败",
     "syncing": "同步中...",
     "syncSuccess": "已添加{{count}}个日程",
+    "viewSkipped": "查看",
     "undatedSkipped": "{{count}}个任务没有期限，未添加",
     "syncNoNew": "已是最新状态",
     "syncFailed": "{{failed}}个日程添加失败",

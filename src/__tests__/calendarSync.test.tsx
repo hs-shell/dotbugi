@@ -84,10 +84,13 @@ function stubCalendar({
   return { posted, patched, fetchMock };
 }
 
-async function sync(visible: Assign[] = assigns, vods: Vod[] = none, undatedCount = 0) {
+async function sync(visible: Assign[] = assigns, vods: Vod[] = none, undatedCount = 0, onView?: () => void) {
   const hook = await renderHook(() => {
     const notifications = useNotifications();
-    return { notifications, calendar: useCalendarConnection(notifications, vods, visible, none, undatedCount) };
+    return {
+      notifications,
+      calendar: useCalendarConnection(notifications, vods, visible, none, { count: undatedCount, onView }),
+    };
   }, undefined);
   // 이미 연결된 사용자의 흐름
   await act(async () => {
@@ -335,5 +338,15 @@ describe('lectures at their closing time', () => {
       { messageKey: 'calendar.syncNoNew', messageParams: undefined },
       { messageKey: 'calendar.undatedSkipped', messageParams: { count: 2 } },
     ]);
+  });
+
+  it('opens the left out tasks from the notice and takes the notice away', async () => {
+    const onView = vi.fn();
+    stubCalendar();
+    const result = await sync(none, none, 2, onView);
+    const skipped = result.current.notifications.notifications.find((n) => n.messageKey === 'calendar.undatedSkipped');
+    await act(async () => skipped?.action?.onClick());
+    expect(onView).toHaveBeenCalledOnce();
+    expect(notices(result).map((n) => n.messageKey)).toEqual(['calendar.syncNoNew']);
   });
 });

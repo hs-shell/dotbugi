@@ -140,6 +140,7 @@
     "loginFailed": "캘린더에 로그인하지 못했어요",
     "syncing": "동기화 중...",
     "syncSuccess": "{{count}}개 일정이 추가되었어요",
+    "viewSkipped": "보기",
     "undatedSkipped": "기한이 없어 {{count}}개는 추가하지 않았어요",
     "syncNoNew": "이미 최신 상태예요",
     "syncFailed": "{{failed}}개 일정 추가에 실패했어요",

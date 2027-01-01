@@ -54,7 +54,7 @@ export default function Dashboard() {
   });
   useEffect(() => () => publishPageRefresh(null), []);
 
-  const handleToggleOpen = (e: React.MouseEvent) => {
+  const toggleOpen = () => {
     setIsOpen((prev) => {
       if (!prev) {
         setBubbleHiddenByOpen(true);
@@ -79,8 +79,18 @@ export default function Dashboard() {
       }
       return !prev;
     });
+  };
+  const handleToggleOpen = (e: React.MouseEvent) => {
+    toggleOpen();
     e.preventDefault();
   };
+
+  // 대시보드를 닫은 뒤 알림의 '보기'를 눌러도 목록이 보이게 한다
+  const { skippedViews } = data;
+  useEffect(() => {
+    if (skippedViews > 0 && !isOpen) toggleOpen();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skippedViews]);
 
   useEffect(() => {
     return () => {

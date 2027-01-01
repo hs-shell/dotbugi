@@ -111,6 +111,7 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
               {...common}
               kind={view.kind}
               onKindChange={view.setKind}
+              highlightUndated={view.highlightUndated}
               courseIds={data.seen.trackedIds}
               undated={undated}
             />

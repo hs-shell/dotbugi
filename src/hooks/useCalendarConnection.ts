@@ -20,13 +20,19 @@ const OPEN_CALENDAR = {
   onClick: () => void window.open(CALENDAR_LINK, '_blank', 'noopener'),
 };
 
+/** 기한이 없어 동기화에서 빠지는 할 일. onView 는 새 디자인에만 있다 */
+interface SkippedTasks {
+  count: number;
+  onView?: () => void;
+}
+
 /** Google Calendar 로그인·로그아웃·동기화 */
 export function useCalendarConnection(
   notifications: Notifications,
   visibleVods: Vod[],
   visibleAssigns: Assign[],
   visibleQuizzes: Quiz[],
-  undatedCount = 0
+  skipped: SkippedTasks = { count: 0 }
 ) {
   const { pushNotification, dismissNotification, updateNotification } = notifications;
   const [calendarToken, setCalendarToken] = useState<string | null>(null);
@@ -165,11 +171,19 @@ export function useCalendarConnection(
       return;
     }
 
-    if (undatedCount > 0) {
-      pushNotification({
+    if (skipped.count > 0) {
+      const { onView } = skipped;
+      const skippedId = pushNotification({
         type: 'warning',
         messageKey: 'calendar.undatedSkipped',
-        messageParams: { count: undatedCount },
+        messageParams: { count: skipped.count },
+        action: onView && {
+          labelKey: 'calendar.viewSkipped',
+          onClick: () => {
+            dismissNotification(skippedId);
+            onView();
+          },
+        },
         autoDismiss: true,
       });
     }

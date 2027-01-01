@@ -141,6 +141,7 @@
     "loginFailed": "Could not log in to Google Calendar",
     "syncing": "Syncing...",
     "syncSuccess": "{{count}} events added",
+    "viewSkipped": "View",
     "undatedSkipped": "No due date, not added: {{count}}",
     "syncNoNew": "Already up to date",
     "syncFailed": "Failed to add {{failed}} events",
