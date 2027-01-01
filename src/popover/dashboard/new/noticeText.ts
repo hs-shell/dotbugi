@@ -24,6 +24,7 @@ const NOTICES: Record<string, [NoticeTag | null, string]> = {
   'calendar.syncing': [null, 'syncing'],
   'calendar.syncSuccess': ['done', 'eventsAdded'],
   'calendar.syncNoNew': [null, 'noNewEvents'],
+  'calendar.undatedSkipped': [null, 'undatedSkipped'],
   'calendar.syncPartial': ['failed', 'eventsPartial'],
   'calendar.syncFailed': ['failed', 'eventsFailed'],
   'calendar.deleting': [null, 'deleting'],

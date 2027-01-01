@@ -25,7 +25,8 @@ export function useCalendarConnection(
   notifications: Notifications,
   visibleVods: Vod[],
   visibleAssigns: Assign[],
-  visibleQuizzes: Quiz[]
+  visibleQuizzes: Quiz[],
+  undatedCount = 0
 ) {
   const { pushNotification, dismissNotification, updateNotification } = notifications;
   const [calendarToken, setCalendarToken] = useState<string | null>(null);
@@ -162,6 +163,15 @@ export function useCalendarConnection(
       dismissNotification(syncId);
       await handleTokenExpired();
       return;
+    }
+
+    if (undatedCount > 0) {
+      pushNotification({
+        type: 'warning',
+        messageKey: 'calendar.undatedSkipped',
+        messageParams: { count: undatedCount },
+        autoDismiss: true,
+      });
     }
 
     if (result.failed === 0 && result.added === 0) {

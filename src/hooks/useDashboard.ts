@@ -8,6 +8,7 @@ import { useRefreshNotice } from '@/hooks/useRefreshNotice';
 import { useTrackedCourseData } from '@/hooks/useTrackedCourseData';
 import { useUndatedSetting } from '@/hooks/useUndatedSetting';
 import { useVodDownload } from '@/hooks/useVodDownload';
+import { toTasks } from '@/lib/dashboardTasks';
 import { countTasks } from '@/lib/countTasks';
 import { saveShowUndated } from '@/lib/undatedSetting';
 
@@ -71,7 +72,15 @@ export function useDashboard({ coursesDocument, pageBanner = true }: DashboardOp
   // 새 디자인은 대시보드 버튼 위에 알린다 (AutoRefreshOff)
   useRefreshNotice(courseData, notifications, pageBanner && isClassic);
 
-  const calendar = useCalendarConnection(notifications, visibleVods, visibleAssigns, visibleQuizzes);
+  // 캘린더에 넣을 날짜가 없어 동기화에서 빠지는 할 일. 화면에 보이는 것만 센다
+  const undatedCount = useMemo(
+    () =>
+      toTasks(showUndated && !isClassic ? undatedVods : [], visibleAssigns, visibleQuizzes).filter(
+        (task) => !task.done && !task.due
+      ).length,
+    [showUndated, isClassic, undatedVods, visibleAssigns, visibleQuizzes]
+  );
+  const calendar = useCalendarConnection(notifications, visibleVods, visibleAssigns, visibleQuizzes, undatedCount);
 
   const taskCount = useMemo(
     () => countTasks(visibleVods, visibleAssigns, visibleQuizzes),

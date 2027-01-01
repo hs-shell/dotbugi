@@ -84,10 +84,10 @@ function stubCalendar({
   return { posted, patched, fetchMock };
 }
 
-async function sync(visible: Assign[] = assigns, vods: Vod[] = none) {
+async function sync(visible: Assign[] = assigns, vods: Vod[] = none, undatedCount = 0) {
   const hook = await renderHook(() => {
     const notifications = useNotifications();
-    return { notifications, calendar: useCalendarConnection(notifications, vods, visible, none) };
+    return { notifications, calendar: useCalendarConnection(notifications, vods, visible, none, undatedCount) };
   }, undefined);
   // 이미 연결된 사용자의 흐름
   await act(async () => {
@@ -327,5 +327,13 @@ describe('lectures at their closing time', () => {
     expect(notice?.action?.labelKey).toBe('calendar.open');
     notice?.action?.onClick();
     expect(openTab).toHaveBeenCalledWith('https://calendar.google.com/calendar', '_blank', 'noopener');
+  });
+
+  it('tells how many tasks were left out for having no due date', async () => {
+    stubCalendar();
+    expect(notices(await sync(none, none, 2))).toEqual([
+      { messageKey: 'calendar.syncNoNew', messageParams: undefined },
+      { messageKey: 'calendar.undatedSkipped', messageParams: { count: 2 } },
+    ]);
   });
 });
