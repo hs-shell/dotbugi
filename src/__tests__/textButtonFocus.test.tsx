@@ -1,7 +1,14 @@
-import type { ReactNode } from 'react';
+import { act, type ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import '@/i18n';
 import KindTabs from '@/popover/dashboard/new/KindTabs';
 import LoadStatus from '@/popover/dashboard/new/LoadStatus';
@@ -38,5 +45,42 @@ describe('focus mark of text-only buttons', () => {
     const buttons = textButtons(node);
     expect(buttons).toHaveLength(count);
     for (const button of buttons) expect(button.classList.contains('dotbugi-text-button')).toBe(true);
+  });
+});
+
+describe('focus after picking a menu item', () => {
+  it.each([
+    ['mouse', false],
+    ['keyboard', true],
+  ])('by %s: back on the menu button is %s', async (by, returned) => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const container = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(container);
+    await act(async () =>
+      root.render(
+        <DropdownMenu>
+          <DropdownMenuTrigger>menu</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>item</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )
+    );
+    const trigger = container.querySelector('button')!;
+    const press = (target: Element, key: string) =>
+      act(async () => void target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })));
+    await press(trigger, 'Enter');
+    const item = document.querySelector<HTMLElement>('[role=menuitem]')!;
+    if (by === 'keyboard') await press(item, 'Enter');
+    else
+      await act(async () => {
+        item.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        item.click();
+      });
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(document.querySelector('[role=menuitem]')).toBeNull();
+    expect(document.activeElement === trigger).toBe(returned);
+    await act(async () => root.unmount());
+    container.remove();
   });
 });
