@@ -20,6 +20,8 @@ export default function PanelLoading() {
           stale={false}
           refreshing={false}
           onRefresh={noop}
+          isCalendarConnected={false}
+          onLogin={noop}
           onSync={noop}
           onOpenSettings={noop}
         />

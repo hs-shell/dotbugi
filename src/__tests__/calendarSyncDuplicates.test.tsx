@@ -45,9 +45,15 @@ afterEach(() => vi.unstubAllGlobals());
 
 const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 
+async function signedIn() {
+  const hook = await renderHook(useSync, assigns);
+  await act(async () => hook.result.current.handleCalendarLogin());
+  return hook;
+}
+
 describe('calendar sync', () => {
   it('adds nothing new when everything is already there', async () => {
-    const { result } = await renderHook(useSync, assigns);
+    const { result } = await signedIn();
     await act(async () => result.current.handleCalendarSync());
     await act(async () => result.current.handleCalendarSync());
     expect(calendar).toHaveLength(1);
@@ -58,7 +64,7 @@ describe('calendar sync', () => {
     ['500', async () => reply(500, { error: {} })],
     ['a network error', async () => Promise.reject(new TypeError('network'))],
   ])('adds nothing and reports a failure when reading the calendar ends in %s', async (_name, failure) => {
-    const { result } = await renderHook(useSync, assigns);
+    const { result } = await signedIn();
     await act(async () => result.current.handleCalendarSync());
     listReplies = [failure];
     await act(async () => result.current.handleCalendarSync());
@@ -73,13 +79,13 @@ describe('calendar sync', () => {
 
   it('adds nothing when only a later page fails', async () => {
     listReplies = [async () => reply(200, { items: [], nextPageToken: 'p2' }), async () => reply(500, { error: {} })];
-    const { result } = await renderHook(useSync, assigns);
+    const { result } = await signedIn();
     await act(async () => result.current.handleCalendarSync());
     expect(calendar).toHaveLength(0);
   });
 
   it('runs once on a double press and can run again afterwards', async () => {
-    const { result } = await renderHook(useSync, assigns);
+    const { result } = await signedIn();
     await act(async () => {
       await Promise.all([result.current.handleCalendarSync(), result.current.handleCalendarSync()]);
     });

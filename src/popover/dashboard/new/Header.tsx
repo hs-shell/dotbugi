@@ -15,6 +15,8 @@ interface HeaderProps {
   stale: boolean;
   refreshing: boolean;
   onRefresh: () => void;
+  isCalendarConnected: boolean;
+  onLogin: () => void;
   onSync: () => void;
   onOpenSettings: () => void;
 }
@@ -74,7 +76,12 @@ export default function Header(props: HeaderProps) {
             <span data-stale className="absolute right-[8px] top-[10px] h-[8px] w-[8px] rounded-full bg-red-500" />
           )}
         </button>
-        <MoreMenu onSync={props.onSync} onOpenSettings={props.onOpenSettings} />
+        <MoreMenu
+          isCalendarConnected={props.isCalendarConnected}
+          onLogin={props.onLogin}
+          onSync={props.onSync}
+          onOpenSettings={props.onOpenSettings}
+        />
       </div>
     </header>
   );

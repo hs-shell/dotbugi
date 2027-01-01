@@ -103,7 +103,10 @@ async function sync(visible: Assign[] = assigns, vods: Vod[] = none) {
 }
 
 const notices = (result: Awaited<ReturnType<typeof sync>>) =>
-  result.current.notifications.notifications.map(({ messageKey, messageParams }) => ({ messageKey, messageParams }));
+  result.current.notifications.notifications
+    // the sync() helper signs in first
+    .filter(({ messageKey }) => messageKey !== 'calendar.loginSuccess')
+    .map(({ messageKey, messageParams }) => ({ messageKey, messageParams }));
 
 describe('calendar sync (current behaviour)', () => {
   it('posts every task with the same request body (only the id and the Dotbugi marker are added)', async () => {
@@ -310,5 +313,16 @@ describe('lectures at their closing time', () => {
     const { posted, patched } = stubCalendar();
     await syncVods([{ ...storedVod, range: null }]);
     expect([posted, patched]).toEqual([[], []]);
+  });
+
+  it('offers to open the calendar once events were added', async () => {
+    const openTab = vi.fn();
+    vi.stubGlobal('open', openTab);
+    stubCalendar();
+    const result = await sync();
+    const added = result.current.notifications.notifications.find((n) => n.messageKey === 'calendar.syncSuccess');
+    expect(added?.action?.labelKey).toBe('calendar.open');
+    added?.action?.onClick();
+    expect(openTab).toHaveBeenCalledWith('https://calendar.google.com/calendar', '_blank', 'noopener');
   });
 });
