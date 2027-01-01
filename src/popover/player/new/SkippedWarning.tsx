@@ -17,7 +17,7 @@ export default function SkippedWarning({ count, onPlay, onDismiss }: SkippedWarn
         <button
           type="button"
           onClick={onPlay}
-          className="dotbugi-ring mt-[4px] cursor-pointer border-0 bg-transparent p-0 py-[4px] text-left font-bold text-white underline underline-offset-[3px]"
+          className="dotbugi-text-button mt-[4px] cursor-pointer border-0 bg-transparent p-0 py-[4px] text-left font-bold text-white underline underline-offset-[3px]"
         >
           {t('skipped.playNext')}
         </button>

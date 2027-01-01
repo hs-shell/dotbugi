@@ -24,7 +24,7 @@ const KAKAO_LINK = 'https://open.kakao.com/o/sZBnxllh';
 const CALENDAR_LINK = 'https://calendar.google.com/calendar';
 
 const CONTACT_LINK =
-  'dotbugi-ring flex min-h-[36px] items-center justify-between gap-[8px] text-[13px] hover:underline';
+  'dotbugi-text-button flex min-h-[36px] items-center justify-between gap-[8px] text-[13px] hover:underline';
 
 export default function SettingsView({ data, onBack }: { data: DashboardData; onBack: () => void }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
@@ -95,14 +95,14 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
             href={CALENDAR_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="dotbugi-ring py-[6px] hover:underline"
+            className="dotbugi-text-button hover:underline"
           >
             {t('settings.calendar')}
           </a>
           <button
             type="button"
             onClick={calendar.isCalendarConnected ? calendar.handleCalendarLogout : calendar.handleCalendarLogin}
-            className="dotbugi-ring h-[44px] shrink-0 cursor-pointer text-[#625a52]"
+            className="dotbugi-text-button h-[44px] shrink-0 cursor-pointer text-[#625a52]"
           >
             {t(calendar.isCalendarConnected ? 'common:calendar.logout' : 'common:calendar.login')}
           </button>
@@ -119,7 +119,7 @@ export default function SettingsView({ data, onBack }: { data: DashboardData; on
                 <button
                   type="button"
                   onClick={() => unhideTask(task.url)}
-                  className="dotbugi-ring h-[36px] shrink-0 cursor-pointer text-[13px] text-[#7b2f31] underline underline-offset-[3px]"
+                  className="dotbugi-text-button h-[36px] shrink-0 cursor-pointer text-[13px] text-[#7b2f31] underline underline-offset-[3px]"
                 >
                   {t('settings.show')}
                 </button>

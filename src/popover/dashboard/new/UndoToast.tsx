@@ -11,7 +11,7 @@ export default function UndoToast({ onUndo }: { onUndo: () => void }) {
       <button
         type="button"
         onClick={onUndo}
-        className="h-[44px] cursor-pointer px-[8px] font-bold text-white underline underline-offset-[3px]"
+        className="dotbugi-text-button h-[44px] cursor-pointer px-[8px] font-bold text-white underline underline-offset-[3px]"
       >
         {t('hide.undo')}
       </button>
