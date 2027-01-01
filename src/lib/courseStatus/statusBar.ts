@@ -55,7 +55,7 @@ export function showStatusBar(state: StatusBarState, onRetry?: () => void, notic
       position:fixed;top:0;left:0;right:0;z-index:99999;
       height:0;opacity:0;overflow:hidden;
       display:flex;align-items:center;justify-content:center;
-      gap:8px;font-size:13px;font-weight:500;
+      gap:8px;font-family:var(--dotbugi-font,inherit);font-size:13px;font-weight:500;
       transition:height 0.3s ease,opacity 0.3s ease;
     `;
     document.body.appendChild(bar);

@@ -71,7 +71,7 @@ export function createManifest(mode?: string): ManifestV3Export {
     ],
     web_accessible_resources: [
       {
-        resources: ['assets/*', 'assets/*.css', '*.webp', '*.png', '*.jpg', '*.jpeg', '*.gif'],
+        resources: ['assets/*', 'assets/*.css', '*.webp', '*.png', '*.jpg', '*.jpeg', '*.gif', '*.woff2'],
         matches: ['*://*/*'],
       },
     ],
