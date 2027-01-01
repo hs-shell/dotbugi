@@ -18,6 +18,23 @@
   --site-heading-weight: 400;
 }
 
+/* 앱과 같은 글꼴. 한글은 뒤의 Pretendard JP 로 나온다 */
+:root:lang(ja) {
+  --vp-font-family-base: 'IBM Plex Sans JP', 'Pretendard JP', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* 중국어 글꼴의 가운뎃점은 한자 한 칸 너비라 구분점으로 쓰면 벌어진다 */
+@font-face {
+  font-family: 'Site Middle Dot';
+  src: local('Helvetica Neue'), local('Arial');
+  unicode-range: U+B7;
+}
+
+:root:lang(zh) {
+  --vp-font-family-base:
+    'Site Middle Dot', 'Noto Sans SC', 'Pretendard JP', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
 .site {
   background: var(--site-paper);
   color: var(--site-ink);

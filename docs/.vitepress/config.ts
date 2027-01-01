@@ -36,11 +36,30 @@ export default defineConfig({
       label: '日本語',
       lang: 'ja-JP',
       title: 'Dotboogi',
+      head: [
+        [
+          'link',
+          {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap',
+          },
+        ],
+      ],
     },
     zh: {
       label: '中文',
       lang: 'zh-CN',
       title: 'Dotboogi',
+      // Pretendard JP 에는 간체자가 많이 빠져 있어 다른 글꼴과 섞인다
+      head: [
+        [
+          'link',
+          {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..900&display=swap',
+          },
+        ],
+      ],
     },
   },
 });
