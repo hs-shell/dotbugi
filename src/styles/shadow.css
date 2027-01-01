@@ -346,6 +346,14 @@
 .dotbugi-found {
   animation: dotbugi-found 2.5s ease-out;
 }
+@keyframes dotbugi-notice-in {
+  from {
+    opacity: 0;
+  }
+}
+.dotbugi-notice-in {
+  animation: dotbugi-notice-in 0.25s ease-out;
+}
 @keyframes dotbugi-run {
   from {
     left: -30%;
