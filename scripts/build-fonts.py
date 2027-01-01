@@ -12,19 +12,22 @@ from fontTools.varLib import instancer
 ASCII = ''.join(map(chr, range(0x20, 0x7F)))
 # 강의 제목에 자주 오는 기호
 MARKS = '·…–—‘’“”•→×'
-# 1수준(자주 쓰는 한자)과 기호·가나가 있는 줄 번호
-RANGES = {'ja': ('euc_jp', [*range(1, 9), *range(16, 48)]), 'zh': ('gb2312', [*range(1, 10), *range(16, 56)])}
+KANA = ''.join(map(chr, range(0x3040, 0x3100)))
+# 전각 문장 부호: 、。「」【】 등과 ！？：（） 등
+PUNCTUATION = ''.join(map(chr, [*range(0x3000, 0x3020), *range(0xFF01, 0xFF5F)]))
 
 
-def common_characters(lang):
-    codec, rows = RANGES[lang]
-    return b''.join(bytes([row + 0xA0, cell + 0xA0]) for row in rows for cell in range(1, 95)).decode(codec, 'ignore')
+# 번역 파일에 없는 글자: 브라우저가 만드는 날짜(Intl)와 언어 이름
+OUTSIDE_LOCALES = {
+    'ja': '年月日火水木金土曜時分秒午前後昨今明一二三四五六七八九十週間中文',
+    'zh': '年月日星期周一二三四五六七八九十上下午时分秒昨今明前后天个小钟本',
+}
 
 
 def ui_characters(lang):
     return ''.join(
         json.dumps(json.load(open(path, encoding='utf-8')), ensure_ascii=False)
-        for path in glob.glob(f'src/i18n/locales/{lang}/*.json')
+        for path in sorted(glob.glob(f'src/i18n/locales/{lang}/*.json'))
     )
 
 
@@ -39,7 +42,9 @@ def build(source, lang, family, output):
     options.flavor = 'woff2'
     options.name_IDs = ['*']
     subsetter = subset.Subsetter(options)
-    text = ASCII + MARKS + common_characters(lang) + ui_characters(lang)
+    text = ASCII + MARKS + PUNCTUATION + OUTSIDE_LOCALES[lang] + ui_characters(lang)
+    if lang == 'ja':
+        text += KANA
     # 중국어 글꼴의 가운뎃점은 한자 한 칸 너비라 구분점으로 쓰면 벌어진다. 시스템 글꼴 것을 쓴다
     subsetter.populate(text=text.replace('·', '') if lang == 'zh' else text)
     subsetter.subset(font)
@@ -49,10 +54,18 @@ def build(source, lang, family, output):
             record.string = family.replace(' ', '') if record.nameID in (6, 25) else family
     font.flavor = 'woff2'
     font.save(output)
+    return ''.join(map(chr, sorted(font.getBestCmap())))
 
 
 if __name__ == '__main__':
     sources = sys.argv[1]
+    characters = {}
     for weight, name in ((400, 'Regular'), (500, 'Medium'), (700, 'Bold')):
-        build(f'{sources}/IBMPlexSansJP-{name}.ttf', 'ja', 'Dotboogi JP', f'public/fonts/ja-{weight}.woff2')
-    build(f'{sources}/NotoSansSC[wght].ttf', 'zh', 'Dotboogi SC', 'public/fonts/zh.woff2')
+        characters['ja'] = build(
+            f'{sources}/IBMPlexSansJP-{name}.ttf', 'ja', 'Dotboogi JP', f'public/fonts/ja-{weight}.woff2'
+        )
+    characters['zh'] = build(f'{sources}/NotoSansSC[wght].ttf', 'zh', 'Dotboogi SC', 'public/fonts/zh.woff2')
+    # 테스트가 앱 문구에 빠진 글자가 없는지 볼 때 쓴다
+    with open('scripts/font-characters.json', 'w', encoding='utf-8') as file:
+        json.dump(characters, file, ensure_ascii=False, indent=2)
+        file.write('\n')

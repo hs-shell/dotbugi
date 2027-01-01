@@ -3,10 +3,10 @@ import i18n from '@/i18n';
 const STYLE_ID = 'dotbugi-fonts';
 export const FONT_VARIABLE = '--dotbugi-font';
 
-// 글꼴에 없는 글자(한글, 드문 한자)는 뒤의 시스템 글꼴로 나온다
+// 넣은 글꼴에는 앱 문구의 글자만 있다. 강의 제목의 다른 한자는 뒤의 컴퓨터 글꼴 가운데 가장 비슷한 것으로 나온다
 const FAMILIES: Record<string, string> = {
-  ja: `'Dotboogi JP',-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Yu Gothic UI','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif`,
-  zh: `'Dotboogi SC',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif`,
+  ja: `'Dotboogi JP',-apple-system,BlinkMacSystemFont,'Segoe UI','IBM Plex Sans JP','Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif`,
+  zh: `'Dotboogi SC',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif`,
 };
 
 const face = (family: string, file: string, weight: string) =>
