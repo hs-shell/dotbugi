@@ -22,7 +22,7 @@ export default function RefreshLine({ progress, onCancel }: RefreshLineProps) {
         <button
           type="button"
           onClick={onCancel}
-          className="h-[36px] shrink-0 cursor-pointer text-[13px] font-bold underline underline-offset-[3px]"
+          className="dotbugi-ring h-[36px] shrink-0 cursor-pointer text-[13px] font-bold underline underline-offset-[3px]"
         >
           {t('cancel')}
         </button>
