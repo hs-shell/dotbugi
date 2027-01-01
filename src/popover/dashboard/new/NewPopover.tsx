@@ -8,7 +8,7 @@ import { useViewState } from './useViewState';
 
 /** 새 대시보드를 LMS 화면 위 팝오버에 담는다 */
 export default function NewPopover({ data, bubbles }: { data: DashboardData; bubbles: ReactNode }) {
-  const view = useViewState();
+  const view = useViewState(data.skippedViews);
   return (
     <PopoverContent
       // 낮은 창에서는 줄여서 위에 알림 두 줄이 잘리지 않을 자리를 남긴다

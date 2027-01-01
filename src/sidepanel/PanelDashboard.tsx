@@ -12,7 +12,7 @@ interface PanelDashboardProps {
 
 export default function PanelDashboard({ coursesDocument, onError }: PanelDashboardProps) {
   const data = useDashboard({ coursesDocument, pageBanner: false });
-  const view = useViewState();
+  const view = useViewState(data.skippedViews);
 
   useEffect(() => {
     if (data.isError) onError();

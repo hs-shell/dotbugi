@@ -82,6 +82,8 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
             stale={isStaleData(data.remainingTime)}
             refreshing={data.isPending}
             onRefresh={data.handleRefresh}
+            isCalendarConnected={data.calendar.isCalendarConnected}
+            onLogin={data.calendar.handleCalendarLogin}
             onSync={data.calendar.handleCalendarSync}
             onOpenSettings={() => view.setScreen('settings')}
           />
@@ -109,6 +111,7 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
               {...common}
               kind={view.kind}
               onKindChange={view.setKind}
+              highlightUndated={view.highlightUndated}
               courseIds={data.seen.trackedIds}
               undated={undated}
             />

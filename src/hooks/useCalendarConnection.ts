@@ -4,6 +4,7 @@ import { useCalendarDelete } from '@/hooks/useCalendarDelete';
 import type { Notifications } from '@/hooks/useNotifications';
 import {
   addCalendarEventsBatch,
+  CALENDAR_LINK,
   convertCalendarEventsToGoogleEvents,
   getCalendarEvents,
   getOAuthToken,
@@ -14,19 +15,57 @@ import { planCalendarSync } from '@/lib/planCalendarSync';
 import { dueDateItemToEvent, vodGroupsToEvents } from '@/lib/transformCalendarEvents';
 import type { Assign, Quiz, Vod } from '@/types';
 
+const OPEN_CALENDAR = {
+  labelKey: 'calendar.open',
+  onClick: () => void window.open(CALENDAR_LINK, '_blank', 'noopener'),
+};
+
+/** 기한이 없어 동기화에서 빠지는 할 일. onView 는 새 디자인에만 있다 */
+interface SkippedTasks {
+  count: number;
+  onView?: () => void;
+}
+
 /** Google Calendar 로그인·로그아웃·동기화 */
 export function useCalendarConnection(
   notifications: Notifications,
   visibleVods: Vod[],
   visibleAssigns: Assign[],
-  visibleQuizzes: Quiz[]
+  visibleQuizzes: Quiz[],
+  skipped: SkippedTasks = { count: 0 }
 ) {
   const { pushNotification, dismissNotification, updateNotification } = notifications;
   const [calendarToken, setCalendarToken] = useState<string | null>(null);
   const tokenExpiredNotifRef = useRef<string | null>(null);
   const syncingRef = useRef(false);
+  const loginAttemptRef = useRef(0);
+  const loginFailedNotifRef = useRef<string | null>(null);
 
   const isCalendarConnected = calendarToken !== null;
+
+  const login = useCallback(
+    async function login() {
+      const attempt = ++loginAttemptRef.current;
+      if (loginFailedNotifRef.current) dismissNotification(loginFailedNotifRef.current);
+      loginFailedNotifRef.current = null;
+
+      const token = await getOAuthToken(true);
+      if (token) {
+        setCalendarToken(token);
+        chrome.storage.local.set({ calendarLoggedIn: true });
+        pushNotification({ type: 'success', messageKey: 'calendar.loginSuccess', autoDismiss: true });
+      } else if (attempt === loginAttemptRef.current) {
+        // 다시 눌러 새 로그인 창이 떠 있으면 앞 창의 실패는 알리지 않는다
+        loginFailedNotifRef.current = pushNotification({
+          type: 'error',
+          messageKey: 'calendar.loginFailed',
+          autoDismiss: true,
+          retry: () => void login(),
+        });
+      }
+    },
+    [pushNotification, dismissNotification]
+  );
 
   const showTokenExpiredNotif = useCallback(() => {
     if (tokenExpiredNotifRef.current) return;
@@ -35,14 +74,11 @@ export function useCalendarConnection(
       messageKey: 'calendar.tokenExpired',
       action: {
         labelKey: 'calendar.tokenExpiredAction',
-        onClick: async () => {
-          const token = await getOAuthToken(true);
-          if (token) setCalendarToken(token);
-        },
+        onClick: () => void login(),
       },
     });
     tokenExpiredNotifRef.current = id;
-  }, [pushNotification]);
+  }, [pushNotification, login]);
 
   const clearTokenExpiredNotif = useCallback(() => {
     if (tokenExpiredNotifRef.current) {
@@ -83,14 +119,7 @@ export function useCalendarConnection(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleCalendarLogin = async () => {
-    const token = await getOAuthToken(true);
-    if (token) {
-      setCalendarToken(token);
-      chrome.storage.local.set({ calendarLoggedIn: true });
-    }
-    return token;
-  };
+  const handleCalendarLogin = () => login();
 
   const handleCalendarLogout = async () => {
     if (calendarToken) {
@@ -104,11 +133,7 @@ export function useCalendarConnection(
     chrome.storage.local.remove('calendarLoggedIn');
   };
 
-  const syncEvents = async () => {
-    // 로그인 전에 동기화를 누르면(새 디자인) 로그인 상태까지 남긴다
-    const token = calendarToken ?? (await handleCalendarLogin());
-    if (!token) return;
-
+  const syncEvents = async (token: string) => {
     const syncId = pushNotification({ type: 'loading', messageKey: 'calendar.syncing' });
 
     const calendarEvents = [
@@ -146,13 +171,36 @@ export function useCalendarConnection(
       return;
     }
 
+    if (skipped.count > 0) {
+      const { onView } = skipped;
+      const skippedId = pushNotification({
+        type: 'warning',
+        messageKey: 'calendar.undatedSkipped',
+        messageParams: { count: skipped.count },
+        action: onView && {
+          labelKey: 'calendar.viewSkipped',
+          onClick: () => {
+            dismissNotification(skippedId);
+            onView();
+          },
+        },
+        autoDismiss: true,
+      });
+    }
+
     if (result.failed === 0 && result.added === 0) {
-      updateNotification(syncId, { type: 'success', messageKey: 'calendar.syncNoNew', autoDismiss: true });
+      updateNotification(syncId, {
+        type: 'success',
+        messageKey: 'calendar.syncNoNew',
+        action: OPEN_CALENDAR,
+        autoDismiss: true,
+      });
     } else if (result.failed === 0) {
       updateNotification(syncId, {
         type: 'success',
         messageKey: 'calendar.syncSuccess',
         messageParams: { count: result.added },
+        action: OPEN_CALENDAR,
         autoDismiss: true,
       });
     } else if (result.added === 0) {
@@ -167,6 +215,7 @@ export function useCalendarConnection(
         type: 'warning',
         messageKey: 'calendar.syncPartial',
         messageParams: { added: result.added, failed: result.failed },
+        action: OPEN_CALENDAR,
         autoDismiss: true,
       });
     }
@@ -174,10 +223,10 @@ export function useCalendarConnection(
 
   // 겹쳐 실행되면 서로가 추가한 일정을 모른 채 같은 일정을 두 번 추가한다
   const handleCalendarSync = async () => {
-    if (syncingRef.current) return;
+    if (!calendarToken || syncingRef.current) return;
     syncingRef.current = true;
     try {
-      await syncEvents();
+      await syncEvents(calendarToken);
     } finally {
       syncingRef.current = false;
     }

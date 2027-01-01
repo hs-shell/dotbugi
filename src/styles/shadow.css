@@ -323,6 +323,16 @@
 }
 
 /* 알림의 진행 막대 */
+/* 동기화에서 빠진 할 일을 찾을 수 있게 잠깐 칠한다 */
+@keyframes dotbugi-found {
+  from,
+  60% {
+    background-color: #efe9e0;
+  }
+}
+.dotbugi-found {
+  animation: dotbugi-found 2.5s ease-out;
+}
 @keyframes dotbugi-run {
   from {
     left: -30%;

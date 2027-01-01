@@ -7,6 +7,7 @@ import type { DashboardData } from '@/hooks/useDashboard';
 import { useStorageFlag } from '@/hooks/useStorageFlag';
 import { changeLanguage, SUPPORTED_LANGUAGES } from '@/i18n';
 import { saveShowAnnouncements, SHOW_ANNOUNCEMENTS_KEY } from '@/lib/announcements';
+import { CALENDAR_LINK } from '@/lib/calendarUtils';
 import { HIDE_POPUPS_KEY, saveHidePopups } from '@/lib/hidePopupsSetting';
 import { downloadLogs } from '@/lib/logger';
 
@@ -21,7 +22,6 @@ import SwitchRow from './SwitchRow';
 
 const CONTACT_EMAIL = 'hsu.dotbugi@gmail.com';
 const KAKAO_LINK = 'https://open.kakao.com/o/sZBnxllh';
-const CALENDAR_LINK = 'https://calendar.google.com/calendar';
 
 const CONTACT_LINK = 'flex min-h-[36px] items-center justify-between gap-[8px] text-[13px] hover:underline';
 

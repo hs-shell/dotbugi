@@ -15,6 +15,8 @@ const TAG_COLORS: Record<NoticeTag, string> = {
   failed: 'bg-[#7b2f31] text-white',
   expired: 'bg-[#7b2f31] text-white',
   refresh: 'bg-[#efe9e0] text-[#26211c]',
+  latest: 'bg-[#d8d5d1] text-[#26211c]',
+  skipped: 'bg-[#d8d5d1] text-[#26211c]',
 };
 
 interface NoticesProps {
@@ -24,10 +26,10 @@ interface NoticesProps {
   fullWidth?: boolean;
 }
 
-/** 새 디자인의 알림. 돋부기 버튼 위에 오른쪽으로 맞춰 쌓는다 */
+/** 새 디자인의 알림. 돋부기 버튼 위에 오른쪽으로 맞춰 쌓고, 여러 개면 가장 긴 것에 폭을 맞춘다 */
 export default function Notices({ notifications, onDismiss, fullWidth = false }: NoticesProps) {
   return (
-    <div className={fullWidth ? 'grid gap-[6px]' : 'flex w-max flex-col items-end gap-[6px]'}>
+    <div className={`grid grid-cols-1 gap-[6px] ${fullWidth ? '' : 'w-max max-w-[340px]'}`}>
       {notifications.map((n) => (
         <NoticeItem key={n.id} notification={n} onDismiss={onDismiss} fullWidth={fullWidth} />
       ))}
@@ -71,14 +73,14 @@ function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
   return (
     <div
       role="status"
-      className={`relative ${fullWidth ? 'flex h-[44px]' : 'inline-flex h-[40px] max-w-[340px]'} items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
+      className={`relative flex ${fullWidth ? 'h-[44px]' : 'h-[40px]'} items-center overflow-hidden border border-solid border-[#26211c] bg-[#26211c] text-[13px] font-medium leading-none text-white tabular-nums ${i18n.language === 'ko' ? '[word-break:keep-all]' : ''}`}
     >
       {tag && (
         <span className={`flex shrink-0 items-center self-stretch px-[11px] font-bold ${TAG_COLORS[tag]}`}>
           {t(`notice.tag.${tag}`)}
         </span>
       )}
-      <span className={`flex min-w-0 px-[14px] py-[2px] ${fullWidth ? 'flex-1' : ''}`}>
+      <span className="flex min-w-0 flex-1 px-[14px] py-[2px]">
         <span className="truncate">{t(key, params)}</span>
         {running && <span className="shrink-0 whitespace-pre">{` ${running.done}/${running.total}`}</span>}
       </span>

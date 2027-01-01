@@ -35,6 +35,8 @@ interface ListViewProps {
   /** 기한 없는 강의 줄 (설정과 상관없이 센다) */
   undated: { tasks: Task[]; show: boolean; toggle: () => void };
   inSidePanel: boolean;
+  /** 기한 없는 할 일을 잠깐 칠한다 */
+  highlightUndated?: boolean;
 }
 
 export default function ListView(props: ListViewProps) {
@@ -77,9 +79,11 @@ export default function ListView(props: ListViewProps) {
                   <span>{heading.title}</span>
                   <span className="text-[12px] font-normal text-[#625a52]">{heading.date}</span>
                 </h2>
-                {group.tasks.map((task) => (
-                  <TaskRow key={task.id} task={task} now={now} {...row} />
-                ))}
+                <div className={props.highlightUndated && group.key === 'undated' ? 'dotbugi-found' : ''}>
+                  {group.tasks.map((task) => (
+                    <TaskRow key={task.id} task={task} now={now} {...row} />
+                  ))}
+                </div>
               </section>
             );
           })}
