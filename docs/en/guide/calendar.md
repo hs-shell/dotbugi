@@ -25,6 +25,8 @@ title: Google Calendar
 
 Click **Sync calendar** in the ⋯ menu to add your tasks to Google Calendar.
 
+Tasks without a due date are not added.
+
 <MenuDrawing target="sync" />
 
 </div>
