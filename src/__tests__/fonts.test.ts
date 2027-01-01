@@ -52,22 +52,20 @@ describe('startFonts', () => {
   });
 });
 
-// Same ranges as scripts/build-fonts.py. EXTRA lists the UI characters outside them that were in the last build
+// scripts/build-fonts.py writes the characters of the built fonts. When this fails, build the fonts again
 describe('font characters', () => {
-  const EXTRA = { ja: '', zh: '浏' };
-  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const characters: Record<string, string> = JSON.parse(readFileSync('scripts/font-characters.json', 'utf8'));
 
-  it.each([
-    ['ja', 'euc-jp', [...range(1, 8), ...range(16, 47)]],
-    ['zh', 'gb2312', [...range(1, 9), ...range(16, 55)]],
-  ] as const)('covers every UI text in %s', (language, encoding, rows) => {
-    const bytes = rows.flatMap((row) => range(1, 94).flatMap((cell) => [row + 0xa0, cell + 0xa0]));
-    const covered = new Set(new TextDecoder(encoding).decode(new Uint8Array(bytes)) + EXTRA[language]);
+  it.each(['ja', 'zh'])('covers every UI text in %s', (language) => {
+    const covered = new Set(characters[language]);
     const folder = `src/i18n/locales/${language}`;
-    const text = readdirSync(folder)
+    let text = readdirSync(folder)
       .map((file) => readFileSync(`${folder}/${file}`, 'utf8'))
       .join('');
-    const ideographs = text.match(/[\u3040-\u30ff\u4e00-\u9fff]/g) ?? [];
-    expect([...new Set(ideographs)].filter((character) => !covered.has(character))).toEqual([]);
+    const dates = new Intl.DateTimeFormat(language, { dateStyle: 'full' });
+    const relative = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
+    for (let day = 1; day <= 7; day++) text += dates.format(new Date(2026, 9, day)) + relative.format(1 - day, 'day');
+    const needed = text.match(/[\u3040-\u30ff\u4e00-\u9fff]/g) ?? [];
+    expect([...new Set(needed)].filter((character) => !covered.has(character))).toEqual([]);
   });
 });
