@@ -233,7 +233,9 @@
       "done": "完成",
       "failed": "失败",
       "expired": "已过期",
-      "refresh": "刷新"
+      "refresh": "刷新",
+      "latest": "最新",
+      "skipped": "未添加"
     },
     "retry": "重试",
     "refreshing": "正在刷新",
@@ -243,7 +245,7 @@
     "courseRemove": "移除{{name}}",
     "syncing": "正在添加到日历",
     "eventsAdded": "添加{{count}}个日程",
-    "undatedSkipped": "{{count}}个任务没有期限，未添加",
+    "undatedSkipped": "无期限任务{{count}}个",
     "noNewEvents": "没有要添加的新日程",
     "eventsPartial": "{{total}}个日程中{{failed}}个",
     "eventsFailed": "添加{{failed}}个日程",

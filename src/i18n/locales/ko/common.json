@@ -233,7 +233,9 @@
       "done": "완료",
       "failed": "실패",
       "expired": "만료",
-      "refresh": "새로고침"
+      "refresh": "새로고침",
+      "latest": "최신",
+      "skipped": "제외"
     },
     "retry": "다시 시도",
     "refreshing": "새로고침 중",
@@ -243,7 +245,7 @@
     "courseRemove": "{{name}} 제거",
     "syncing": "캘린더에 추가하는 중",
     "eventsAdded": "일정 {{count}}개 추가",
-    "undatedSkipped": "기한이 없어 {{count}}개는 추가하지 않았습니다",
+    "undatedSkipped": "기한 없는 할 일 {{count}}개",
     "noNewEvents": "새로 추가할 일정이 없습니다",
     "eventsPartial": "일정 {{total}}개 중 {{failed}}개",
     "eventsFailed": "일정 {{failed}}개 추가",

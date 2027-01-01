@@ -233,7 +233,9 @@
       "done": "完了",
       "failed": "失敗",
       "expired": "期限切れ",
-      "refresh": "更新"
+      "refresh": "更新",
+      "latest": "最新",
+      "skipped": "対象外"
     },
     "retry": "再試行",
     "refreshing": "更新中",
@@ -243,7 +245,7 @@
     "courseRemove": "{{name}}の削除",
     "syncing": "カレンダーに追加中",
     "eventsAdded": "予定{{count}}件を追加",
-    "undatedSkipped": "期限がないため{{count}}件は追加していません",
+    "undatedSkipped": "期限なしのタスク{{count}}件",
     "noNewEvents": "追加する新しい予定はありません",
     "eventsPartial": "予定{{total}}件中{{failed}}件",
     "eventsFailed": "予定{{failed}}件の追加",

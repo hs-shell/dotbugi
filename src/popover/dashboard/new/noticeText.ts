@@ -1,6 +1,6 @@
 import type { Notification } from '@/popover/dashboard/components/NotificationBubble';
 
-export type NoticeTag = 'done' | 'failed' | 'expired' | 'refresh';
+export type NoticeTag = 'done' | 'failed' | 'expired' | 'refresh' | 'latest' | 'skipped';
 
 interface NoticeText {
   tag: NoticeTag | null;
@@ -23,8 +23,8 @@ const NOTICES: Record<string, [NoticeTag | null, string]> = {
   'calendar.loginFailed': ['failed', 'calendarLogin'],
   'calendar.syncing': [null, 'syncing'],
   'calendar.syncSuccess': ['done', 'eventsAdded'],
-  'calendar.syncNoNew': [null, 'noNewEvents'],
-  'calendar.undatedSkipped': [null, 'undatedSkipped'],
+  'calendar.syncNoNew': ['latest', 'noNewEvents'],
+  'calendar.undatedSkipped': ['skipped', 'undatedSkipped'],
   'calendar.syncPartial': ['failed', 'eventsPartial'],
   'calendar.syncFailed': ['failed', 'eventsFailed'],
   'calendar.deleting': [null, 'deleting'],

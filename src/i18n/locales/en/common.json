@@ -234,7 +234,9 @@
       "done": "Done",
       "failed": "Failed",
       "expired": "Expired",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "latest": "Up to date",
+      "skipped": "Skipped"
     },
     "retry": "Try again",
     "refreshing": "Refreshing",
@@ -244,7 +246,7 @@
     "courseRemove": "Remove {{name}}",
     "syncing": "Adding to calendar",
     "eventsAdded": "Events added: {{count}}",
-    "undatedSkipped": "No due date, not added: {{count}}",
+    "undatedSkipped": "Tasks with no due date: {{count}}",
     "noNewEvents": "No new events to add",
     "eventsPartial": "Events: {{failed}} of {{total}}",
     "eventsFailed": "Adding events: {{failed}}",

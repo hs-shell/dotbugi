@@ -15,6 +15,8 @@ const TAG_COLORS: Record<NoticeTag, string> = {
   failed: 'bg-[#7b2f31] text-white',
   expired: 'bg-[#7b2f31] text-white',
   refresh: 'bg-[#efe9e0] text-[#26211c]',
+  latest: 'bg-[#d8d5d1] text-[#26211c]',
+  skipped: 'bg-[#d8d5d1] text-[#26211c]',
 };
 
 interface NoticesProps {
