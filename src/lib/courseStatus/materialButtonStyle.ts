@@ -1,7 +1,7 @@
 // 이전 디자인: 영상 다운로드 버튼(downloadButton.ts)과 같은 색·높이에 글자를 넣는다
 export const MATERIAL_STYLE = `
 :host{all:initial;display:inline-flex;align-items:center;gap:6px;margin-left:10px;vertical-align:middle;
-  font:600 11px/1.4 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+  font:600 11px/1.4 var(--dotbugi-font,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
 button,.saved{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   height:24px;padding:0 8px;border-radius:6px;border:1px solid #e4e4e7;white-space:nowrap;color:#71717a}
 button{cursor:pointer;transition:background-color .15s,color .15s}
@@ -19,7 +19,7 @@ svg{display:none;width:14px;height:14px}
 
 export const NEW_MATERIAL_STYLE = `
 :host{all:initial;display:inline-flex;align-items:center;margin-left:10px;vertical-align:middle;
-  font:500 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif;
+  font:500 12px/1 var(--dotbugi-font,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif);
   font-variant-numeric:tabular-nums}
 button,.saved{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   height:21px;padding:1px 7px 0;border:1px solid #26211c;background-color:#ffffff;color:#26211c;white-space:nowrap}

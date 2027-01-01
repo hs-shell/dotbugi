@@ -43,7 +43,7 @@ function shiftPage(offset: number) {
 const BANNER_STYLE = `
   position:fixed;top:0;left:0;right:0;z-index:99999;height:${BANNER_HEIGHT}px;
   display:flex;align-items:center;justify-content:center;gap:8px;
-  font-size:13px;font-weight:500;background:${BANNER_BG};color:${BANNER_TEXT};
+  font-family:var(--dotbugi-font,inherit);font-size:13px;font-weight:500;background:${BANNER_BG};color:${BANNER_TEXT};
 `;
 
 const LINK_STYLE = `color:${BANNER_TEXT};text-decoration:underline;font-weight:700;cursor:pointer;`;

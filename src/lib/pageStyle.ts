@@ -2,7 +2,7 @@ const STYLE_ID = 'dotbugi-page-style';
 
 /** LMS 페이지 CSS 가 새 디자인 요소에 번지지 않도록 모든 속성을 되돌리고 시작한다 */
 export const PAGE_RESET = `all:initial;box-sizing:border-box;text-shadow:none;
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif;`;
+  font-family:var(--dotbugi-font,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif);`;
 
 export const RUN_CLASS = 'dotbugi-page-run';
 
