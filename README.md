@@ -1,6 +1,6 @@
 # <img src=".github/icon.png" width="44" align="absmiddle" alt=""> 돋부기
 
-한성대학교 LMS 강의, 과제, 퀴즈 관리 확장 프로그램입니다. 한성대학교의 공식 프로그램이 아닙니다.
+한성대학교 LMS 강의, 과제, 퀴즈 관리 확장 프로그램입니다.
 
 [![Chrome 웹 스토어](https://img.shields.io/badge/Chrome_Web_Store-v5.4.2-%234285F4)](https://chromewebstore.google.com/detail/fbhdnbombekihdhjcfiimiibfmikghch) <!-- x-release-please-version -->
 
