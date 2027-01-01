@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.2](https://github.com/hs-shell/dotboogi/compare/v6.0.1...v6.0.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* make the bundled Japanese and Chinese fonts smaller ([#404](https://github.com/hs-shell/dotboogi/issues/404)) ([5a5bb36](https://github.com/hs-shell/dotboogi/commit/5a5bb363d118d1f2345aa11a8e7931bfb325f9c8))
+
 ## [6.0.1](https://github.com/hs-shell/dotboogi/compare/v6.0.0...v6.0.1) (2027-01-01)
 
 

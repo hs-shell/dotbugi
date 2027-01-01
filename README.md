@@ -2,7 +2,7 @@
 
 한성대학교 LMS 강의, 과제, 퀴즈 관리 확장 프로그램입니다.
 
-[![Chrome 웹 스토어](https://img.shields.io/badge/Chrome_Web_Store-v6.0.1-%234285F4)](https://chromewebstore.google.com/detail/fbhdnbombekihdhjcfiimiibfmikghch) <!-- x-release-please-version -->
+[![Chrome 웹 스토어](https://img.shields.io/badge/Chrome_Web_Store-v6.0.2-%234285F4)](https://chromewebstore.google.com/detail/fbhdnbombekihdhjcfiimiibfmikghch) <!-- x-release-please-version -->
 
 한국어 | [English](README.en.md)
 
