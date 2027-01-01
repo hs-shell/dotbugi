@@ -19,6 +19,8 @@ const NOTICES: Record<string, [NoticeTag | null, string]> = {
   'courses.adding': [null, 'courseAdding'],
   'courses.added': ['done', 'courseAdd'],
   'courses.removed': ['done', 'courseRemove'],
+  'calendar.loginNeeded': [null, 'calendarLoginNeeded'],
+  'calendar.loginFailed': ['failed', 'calendarLogin'],
   'calendar.syncing': [null, 'syncing'],
   'calendar.syncSuccess': ['done', 'eventsAdded'],
   'calendar.syncNoNew': [null, 'noNewEvents'],

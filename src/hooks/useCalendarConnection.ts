@@ -25,6 +25,8 @@ export function useCalendarConnection(
   const [calendarToken, setCalendarToken] = useState<string | null>(null);
   const tokenExpiredNotifRef = useRef<string | null>(null);
   const syncingRef = useRef(false);
+  const loginAttemptRef = useRef(0);
+  const loginFailedNotifRef = useRef<string | null>(null);
 
   const isCalendarConnected = calendarToken !== null;
 
@@ -83,14 +85,28 @@ export function useCalendarConnection(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleCalendarLogin = async () => {
+  const login = async (retry: () => void) => {
+    const attempt = ++loginAttemptRef.current;
+    if (loginFailedNotifRef.current) dismissNotification(loginFailedNotifRef.current);
+    loginFailedNotifRef.current = null;
+
     const token = await getOAuthToken(true);
     if (token) {
       setCalendarToken(token);
       chrome.storage.local.set({ calendarLoggedIn: true });
+    } else if (attempt === loginAttemptRef.current) {
+      // 다시 눌러 새 로그인 창이 떠 있으면 앞 창의 실패는 알리지 않는다
+      loginFailedNotifRef.current = pushNotification({
+        type: 'error',
+        messageKey: 'calendar.loginFailed',
+        autoDismiss: true,
+        retry,
+      });
     }
     return token;
   };
+
+  const handleCalendarLogin = () => login(handleCalendarLogin);
 
   const handleCalendarLogout = async () => {
     if (calendarToken) {
@@ -104,11 +120,7 @@ export function useCalendarConnection(
     chrome.storage.local.remove('calendarLoggedIn');
   };
 
-  const syncEvents = async () => {
-    // 로그인 전에 동기화를 누르면(새 디자인) 로그인 상태까지 남긴다
-    const token = calendarToken ?? (await handleCalendarLogin());
-    if (!token) return;
-
+  const syncEvents = async (token: string) => {
     const syncId = pushNotification({ type: 'loading', messageKey: 'calendar.syncing' });
 
     const calendarEvents = [
@@ -173,14 +185,24 @@ export function useCalendarConnection(
   };
 
   // 겹쳐 실행되면 서로가 추가한 일정을 모른 채 같은 일정을 두 번 추가한다
-  const handleCalendarSync = async () => {
+  const syncOnce = async (token: string) => {
     if (syncingRef.current) return;
     syncingRef.current = true;
     try {
-      await syncEvents();
+      await syncEvents(token);
     } finally {
       syncingRef.current = false;
     }
+  };
+
+  const handleCalendarSync = async () => {
+    if (calendarToken) return syncOnce(calendarToken);
+
+    // 로그인 탭을 그냥 닫으면 Chrome 이 답을 주지 않는다. 기다리는 동안 동기화를 잠그지 않아 다시 누를 수 있게 한다
+    const noticeId = pushNotification({ type: 'warning', messageKey: 'calendar.loginNeeded', autoDismiss: true });
+    const token = await login(handleCalendarSync);
+    dismissNotification(noticeId);
+    if (token) await syncOnce(token);
   };
 
   const cleanup = useCalendarDelete(notifications, calendarToken, handleTokenExpired);

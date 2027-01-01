@@ -28,6 +28,7 @@ vi.stubGlobal('chrome', {
   },
   action: { onClicked: { addListener: (l: typeof onClicked) => (onClicked = l) } },
   tabs: { create: tabsCreate },
+  windows: { onCreated: { addListener: () => {}, removeListener: () => {} } },
   identity: {
     getAuthToken,
     removeCachedAuthToken,
