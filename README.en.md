@@ -1,4 +1,4 @@
-# <img src=".github/icon.png" width="44" alt=""> Dotboogi
+# <img src=".github/icon.png" width="44" align="absmiddle" alt=""> Dotboogi
 
 A Chrome extension for managing lectures, assignments and quizzes on the Hansung University LMS. It is not an official Hansung University product.
 
