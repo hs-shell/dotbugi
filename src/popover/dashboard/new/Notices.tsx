@@ -88,7 +88,7 @@ function NoticeItem({ notification, onDismiss, fullWidth }: NoticeItemProps) {
         <button
           type="button"
           onClick={button.onClick}
-          className="h-[38px] shrink-0 cursor-pointer border-0 bg-transparent pl-0 pr-[14px] font-bold text-white underline underline-offset-[3px] outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
+          className="dotbugi-text-button h-[38px] shrink-0 cursor-pointer border-0 bg-transparent pl-0 pr-[14px] font-bold text-white underline underline-offset-[3px]"
         >
           {button.label}
         </button>

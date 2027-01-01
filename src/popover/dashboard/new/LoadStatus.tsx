@@ -14,7 +14,7 @@ export default function LoadStatus({ isPending }: { isPending: boolean }) {
       <button
         type="button"
         onClick={() => location.reload()}
-        className="h-[36px] cursor-pointer text-[13px] text-[#625a52] underline underline-offset-[3px]"
+        className="dotbugi-text-button h-[36px] cursor-pointer text-[13px] text-[#625a52] underline underline-offset-[3px]"
       >
         {t('error.refreshPage')}
       </button>

@@ -34,7 +34,7 @@ export default function Header(props: HeaderProps) {
             type="button"
             aria-pressed={props.screen === screen}
             onClick={() => props.onScreenChange(screen)}
-            className={`h-[44px] cursor-pointer whitespace-nowrap text-[19px] font-bold ${props.screen === screen ? 'text-[#26211c]' : 'text-[#756c63]'}`}
+            className={`dotbugi-text-button h-[44px] cursor-pointer whitespace-nowrap text-[19px] font-bold ${props.screen === screen ? 'text-[#26211c]' : 'text-[#756c63]'}`}
           >
             {t(`view.${screen}`)}
           </button>

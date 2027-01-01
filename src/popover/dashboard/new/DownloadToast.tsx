@@ -19,7 +19,7 @@ export default function DownloadToast({ percent, batch, cancel }: VodDownloadSta
         type="button"
         aria-label={t('common:vodDownload.cancel')}
         onClick={cancel}
-        className="h-[44px] cursor-pointer border-0 bg-transparent px-[8px] font-bold text-white underline underline-offset-[3px]"
+        className="dotbugi-text-button h-[44px] cursor-pointer border-0 bg-transparent px-[8px] font-bold text-white underline underline-offset-[3px]"
       >
         {t('download.cancel')}
       </button>
