@@ -1,3 +1,5 @@
+<img src="public/images/icon/icon-128.png" width="80" alt="">
+
 # Dotboogi
 
 A Chrome extension for managing lectures, assignments and quizzes on the Hansung University LMS. It is not an official Hansung University product.
@@ -5,8 +7,6 @@ A Chrome extension for managing lectures, assignments and quizzes on the Hansung
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v5.4.2-%234285F4)](https://chromewebstore.google.com/detail/fbhdnbombekihdhjcfiimiibfmikghch) <!-- x-release-please-version -->
 
 [한국어](README.md) | English
-
-![A to-do list with the nearest deadline first](.github/images/dashboard-en.png)
 
 ## Features
 
