@@ -120,12 +120,12 @@ export default function NewDashboard({ data, view, inSidePanel = false }: NewDas
           )}
         </>
       )}
-      {(notices.length > 0 || (!inSettings && (canUndo || downloading))) && (
+      {(inSidePanel || (!inSettings && canUndo)) && (
         // 설정에는 아래쪽 줄이 없다
         <div
           className={`absolute left-[12px] right-[12px] z-[3] grid gap-[6px] ${inSettings ? 'bottom-[12px]' : 'bottom-[58px]'}`}
         >
-          {notices.length > 0 && <Notices notifications={notices} onDismiss={data.dismissNotification} fullWidth />}
+          <Notices notifications={notices} onDismiss={data.dismissNotification} fullWidth />
           {!inSettings && canUndo && <UndoToast onUndo={undo} />}
           {!inSettings && downloading && <DownloadToast {...data.download} />}
         </div>

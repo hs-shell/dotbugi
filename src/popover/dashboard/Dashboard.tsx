@@ -110,7 +110,8 @@ export default function Dashboard() {
   // 설정을 읽기 전에는 어느 쪽 알림도 그리지 않는다
   const NoticeList = design === 'new' ? Notices : design === 'classic' ? NotificationBubble : null;
   const shownNotices = design === 'new' && isOpen ? noticesBesideList(newData) : notifications;
-  const notices = NoticeList && shownNotices.length > 0 && (
+  // 새 디자인은 비어도 그려 둔다 (Notices)
+  const notices = NoticeList && (design === 'new' || shownNotices.length > 0) && (
     <NoticeList notifications={shownNotices} onDismiss={dismissNotification} />
   );
   // 새 디자인의 다운로드 막대는 목록을 가리지 않도록 알림과 같은 자리에 띄운다
@@ -180,7 +181,7 @@ export default function Dashboard() {
               <AutoRefreshOff data={newData} />
             </div>
           )}
-          {place === 'side' && notifications.length > 0 && (
+          {place === 'side' && (
             // 패널이 열려 있으면 패널에 뜬다. 닫을 때 지난 알림이 나오지 않게, 지우지 않고 숨겨 사라지는 시간을 흘려보낸다
             <div className={`absolute bottom-0 right-0 w-max ${panelOpen ? 'hidden' : ''}`}>
               <Notices notifications={notifications} onDismiss={dismissNotification} />
