@@ -112,6 +112,7 @@ async function collect(vods: unknown[]) {
   const player = await renderHook(useUnattendedVods, false);
   await settle();
   posted.length = 0;
+  await act(async () => dashboard.result.current.calendar.handleCalendarLogin());
   await act(async () => dashboard.result.current.calendar.handleCalendarSync());
   const data = dashboard.result.current;
   const shown = withUndated(data);
