@@ -315,14 +315,17 @@ describe('lectures at their closing time', () => {
     expect([posted, patched]).toEqual([[], []]);
   });
 
-  it('offers to open the calendar once events were added', async () => {
+  it.each([
+    ['events were added', assigns, 'calendar.syncSuccess'],
+    ['there was nothing new', none, 'calendar.syncNoNew'],
+  ])('offers to open the calendar when %s', async (_name, visible, messageKey) => {
     const openTab = vi.fn();
     vi.stubGlobal('open', openTab);
     stubCalendar();
-    const result = await sync();
-    const added = result.current.notifications.notifications.find((n) => n.messageKey === 'calendar.syncSuccess');
-    expect(added?.action?.labelKey).toBe('calendar.open');
-    added?.action?.onClick();
+    const result = await sync(visible);
+    const notice = result.current.notifications.notifications.find((n) => n.messageKey === messageKey);
+    expect(notice?.action?.labelKey).toBe('calendar.open');
+    notice?.action?.onClick();
     expect(openTab).toHaveBeenCalledWith('https://calendar.google.com/calendar', '_blank', 'noopener');
   });
 });

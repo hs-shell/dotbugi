@@ -165,7 +165,12 @@ export function useCalendarConnection(
     }
 
     if (result.failed === 0 && result.added === 0) {
-      updateNotification(syncId, { type: 'success', messageKey: 'calendar.syncNoNew', autoDismiss: true });
+      updateNotification(syncId, {
+        type: 'success',
+        messageKey: 'calendar.syncNoNew',
+        action: OPEN_CALENDAR,
+        autoDismiss: true,
+      });
     } else if (result.failed === 0) {
       updateNotification(syncId, {
         type: 'success',
