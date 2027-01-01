@@ -2,7 +2,7 @@
 
 A Chrome extension for managing lectures, assignments and quizzes on the Hansung University LMS.
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v6.0.0-%234285F4)](https://chromewebstore.google.com/detail/fbhdnbombekihdhjcfiimiibfmikghch) <!-- x-release-please-version -->
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v6.0.1-%234285F4)](https://chromewebstore.google.com/detail/fbhdnbombekihdhjcfiimiibfmikghch) <!-- x-release-please-version -->
 
 [한국어](README.md) | English
 

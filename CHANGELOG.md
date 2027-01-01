@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.1](https://github.com/hs-shell/dotboogi/compare/v6.0.0...v6.0.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* show the kind tag in the week view list ([#399](https://github.com/hs-shell/dotboogi/issues/399)) ([fc57b2f](https://github.com/hs-shell/dotboogi/commit/fc57b2fbcbf8f3d27fb2eaed1cda7540a62befb5))
+* use one font for Japanese and for Chinese ([#397](https://github.com/hs-shell/dotboogi/issues/397)) ([995bb31](https://github.com/hs-shell/dotboogi/commit/995bb3102d72b72c86bef880bab5026aca67dce8))
+
 ## [6.0.0](https://github.com/hs-shell/dotboogi/compare/v5.4.2...v6.0.0) (2027-01-01)
 
 
