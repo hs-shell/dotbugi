@@ -137,14 +137,14 @@ describe('new marks', () => {
     expect(tag.nextElementSibling!.textContent).toBe('과제');
   });
 
-  it('puts the tag first in the course line of the week view', async () => {
+  it('puts the tag first in the tag row of the week view', async () => {
     store[KEY] = seenOld();
     await show({ assigns: [old, fresh] });
     await go('week');
     expect(marked()).toEqual(['fresh']);
     const tag = [...container.querySelectorAll('span')].find((s) => s.textContent === 'NEW')!;
     expect(tag.parentElement!.firstElementChild).toBe(tag);
-    expect(tag.parentElement!.textContent).toBe('NEWDatabase · 과제');
+    expect(tag.nextElementSibling!.textContent).toBe('과제');
   });
 
   it('does not mark finished tasks', async () => {
