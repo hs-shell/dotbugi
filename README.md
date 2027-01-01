@@ -1,6 +1,4 @@
-<img src="public/images/icon/icon-128.png" width="80" alt="">
-
-# 돋부기
+# <img src="public/images/icon/icon-128.png" width="48" align="center" alt=""> 돋부기
 
 한성대학교 LMS 강의, 과제, 퀴즈 관리 확장 프로그램입니다. 한성대학교의 공식 프로그램이 아닙니다.
 
