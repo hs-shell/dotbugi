@@ -79,10 +79,8 @@
 }
 
 .site-plaid {
-  background-color: #8a7558;
+  background-color: #bcae98;
   background-image:
-    repeating-linear-gradient(0deg, rgba(38, 33, 28, 0.55) 0 14px, transparent 14px 72px),
-    repeating-linear-gradient(90deg, rgba(38, 33, 28, 0.55) 0 14px, transparent 14px 72px),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 72px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 72px);
+    repeating-linear-gradient(0deg, rgba(84, 60, 36, 0.42) 0 14px, transparent 14px 72px),
+    repeating-linear-gradient(90deg, rgba(84, 60, 36, 0.42) 0 14px, transparent 14px 72px);
 }

@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useData } from 'vitepress';
+import { useData, withBase } from 'vitepress';
 
 import LanguageMenu from './LanguageMenu.vue';
 import { GITHUB_URL } from './links';
-import MascotIcon from './MascotIcon.vue';
 import { guidePath, stripLocale, UPDATES_PATH } from './paths';
 import { siteMessages } from './siteMessages';
 import { useSiteLang } from './useSiteLang';
@@ -21,7 +20,7 @@ const section = computed(() => stripLocale(page.value.relativePath).split('/')[0
     <nav class="site-inner" :aria-label="msg.mainNav">
       <div class="group start">
         <a class="brand" :href="pageLink('/')">
-          <MascotIcon :size="26" />
+          <img :src="withBase('/favicon.png')" width="26" height="26" alt="" />
           <span>{{ msg.brand }}</span>
         </a>
         <VersionMenu />
