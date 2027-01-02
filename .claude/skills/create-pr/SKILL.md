@@ -2,7 +2,7 @@
 description: Use when the user asks to "make a PR" / "PR 만들어", "create a PR" / "PR 생성", "push and create PR", etc., or when a PR must be created after implementation is done
 ---
 
-Create a Pull Request from the current branch. (Repository: `hs-shell/dotbugi`) Write the commit messages, PR title and body in English.
+Create a Pull Request from the current branch. (Repository: `hs-shell/dotboogi`) Write the commit messages, PR title and body in English.
 
 ## Step 0: Refactoring
 
@@ -50,7 +50,7 @@ Only squash merge is used, so the **PR title = main commit title**, and release-
 
 ```
 git push -u origin HEAD
-gh pr create --repo hs-shell/dotbugi --base main --title "<title>" --body-file <body file> --assignee @me --label "<inherited labels>"
+gh pr create --repo hs-shell/dotboogi --base main --title "<title>" --body-file <body file> --assignee @me --label "<inherited labels>"
 ```
 
 ## Step 6: Result

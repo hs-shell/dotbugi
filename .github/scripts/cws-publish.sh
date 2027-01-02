@@ -5,6 +5,7 @@
 #
 # 사용법: cws-publish.sh <zip 경로>
 # 필요 env: ACCESS_TOKEN, CWS_PUBLISHER_ID, CWS_EXTENSION_ID
+# 선택 env: CWS_STAGED_PUBLISH=true 면 심사를 통과해도 자동 게시하지 않는다 (대시보드에서 직접 게시)
 set -euo pipefail
 
 ZIP="$1"
@@ -54,6 +55,9 @@ if [ "$state" != 'SUCCEEDED' ]; then
   exit 1
 fi
 
-echo '게시(심사 제출)'
-cws -X POST -H 'Content-Type: application/json' -d '{}' "${API}/v2/${ITEM}:publish"
+PUBLISH_TYPE=DEFAULT_PUBLISH
+if [ "${CWS_STAGED_PUBLISH:-}" = 'true' ]; then PUBLISH_TYPE=STAGED_PUBLISH; fi
+
+echo "게시(심사 제출, ${PUBLISH_TYPE})"
+cws -X POST -H 'Content-Type: application/json' -d "{\"publishType\":\"${PUBLISH_TYPE}\"}" "${API}/v2/${ITEM}:publish"
 echo

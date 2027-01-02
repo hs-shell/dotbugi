@@ -1,0 +1,171 @@
+{
+  "view": {
+    "label": "表示方法",
+    "list": "リスト",
+    "week": "週間"
+  },
+  "header": {
+    "search": "検索",
+    "searchPlaceholder": "科目やタイトル",
+    "filter": "フィルター",
+    "refresh": "更新",
+    "more": "その他",
+    "sync": "カレンダー同期",
+    "settings": "設定"
+  },
+  "filter": {
+    "applied": "適用中のフィルター",
+    "remove": "{{name}}を解除",
+    "course": "科目",
+    "due": "締切",
+    "status": "状態",
+    "dated": "期限あり",
+    "undated": "期限なし",
+    "todo": "未完了",
+    "done": "完了"
+  },
+  "announcements": {
+    "count": "お知らせ {{count}}",
+    "period": "直近7日"
+  },
+  "undated": {
+    "count": "期限なしの講義{{count}}件",
+    "show": "表示",
+    "hide": "非表示",
+    "group": "表示"
+  },
+  "tabs": {
+    "label": "種類",
+    "all": "すべて",
+    "vod": "講義",
+    "assign": "課題",
+    "quiz": "クイズ"
+  },
+  "kind": {
+    "vod": "講義",
+    "assign": "課題",
+    "quiz": "クイズ"
+  },
+  "mark": {
+    "vod": "講",
+    "assign": "課",
+    "quiz": "ク"
+  },
+  "group": {
+    "today": "今日",
+    "tomorrow": "明日",
+    "dayAfter": "明後日",
+    "inDays": "{{count}}日後",
+    "later": "7日以降",
+    "undated": "期限なし",
+    "expired": "締切済み"
+  },
+  "row": {
+    "daysLeft": "残り{{count}}日",
+    "noTime": "なし",
+    "submitted": "提出済み",
+    "attended": "出席",
+    "unwatched": "未視聴",
+    "undated": "期限なし",
+    "expired": "締切"
+  },
+  "list": {
+    "noMatch": "該当するタスクはありません",
+    "allDone": "すべて完了しました！",
+    "allDoneDesc": "残りの講義・課題・クイズはありません",
+    "mascot": "虫眼鏡の顔をしたキャラクター、Dotboogi"
+  },
+  "done": {
+    "title": "完了",
+    "count": "{{count}}件",
+    "expand": "開く",
+    "collapse": "閉じる",
+    "close": "完了リストを閉じる"
+  },
+  "week": {
+    "thisWeek": "今週",
+    "nextWeek": "来週",
+    "weeksLater": "{{count}}週間後",
+    "later": "それ以降",
+    "goPrev": "前の週へ",
+    "goNext": "次の週へ",
+    "nothingDue": "締切はありません",
+    "noItems": "なし"
+  },
+  "download": {
+    "running": "ダウンロード中",
+    "cancel": "キャンセル"
+  },
+  "hide": {
+    "hidden": "非表示にしました",
+    "undo": "元に戻す"
+  },
+  "designChoice": {
+    "label": "Dotboogiのデザイン選択",
+    "title": "Dotboogiのデザインを選んでください",
+    "description": "設定でいつでも変更できます。",
+    "classicPreview": "以前のデザインのプレビュー",
+    "newPreview": "新しいデザインのプレビュー",
+    "changes": "何が変わりましたか？",
+    "popupsTitle": "ポップアップも非表示にしますか？",
+    "popupsDescription": "トップページのお知らせポップアップを非表示にします。",
+    "popupsNote": "重要なお知らせを見逃す可能性があります。設定でいつでも変更できます。",
+    "popupsKeep": "そのまま",
+    "popupsHide": "非表示にする"
+  },
+  "settings": {
+    "title": "設定",
+    "back": "タスクに戻る",
+    "design": "画面デザイン",
+    "newDesign": "新しいデザイン",
+    "classicDesign": "以前のデザイン",
+    "designNote": "ダッシュボードと講義プレーヤーに適用されます",
+    "place": "ダッシュボードの位置",
+    "placePage": "LMS画面の上",
+    "placeSide": "サイドパネル",
+    "placeNote": "サイドパネルはページを移動しても開いたままです",
+    "useNew": "新しいデザインを使う",
+    "showAnnouncements": "お知らせを表示",
+    "hidePopups": "LMSのポップアップを非表示",
+    "hidePopupsNote": "重要なお知らせを見逃す可能性があります",
+    "calendar": "Google Calendar連携",
+    "show": "再表示",
+    "kakao": "KakaoTalkオープンチャット",
+    "newTab": "新しいタブ",
+    "email": "メール",
+    "zip": "ZIPファイル",
+    "saved": "保存しました",
+    "starTitle": "調査費は\nスターひとつで十分です",
+    "starAction": "GitHubでスターを付ける"
+  },
+  "trigger": {
+    "open": "Dotboogiを開く",
+    "openWithCount": "Dotboogiを開く、残り{{count}}件",
+    "close": "Dotboogiを閉じる",
+    "count": "{{count}}件",
+    "done": "完了"
+  },
+  "courseToggle": {
+    "show": "表示",
+    "aria": "{{course}}を表示"
+  },
+  "calendarDelete": {
+    "title": "追加した予定をすべて削除",
+    "failed": "確認に失敗 · 再試行",
+    "marked": "Dotboogiが追加した予定{{count}}件",
+    "markedDesc": "Googleカレンダーから削除します",
+    "older": "確認が必要な予定{{count}}件",
+    "olderDesc": "タイトル、時間、色がタスクと同じです。自分で作った予定は選択しないでください。",
+    "note": "残りのタスクはカレンダー同期でもう一度追加できます。",
+    "confirm": "{{count}}件を削除"
+  },
+  "handle": {
+    "open": "開く",
+    "close": "閉じる"
+  },
+  "panel": {
+    "loginTitle": "ログインが必要です",
+    "loginDesc": "完了するとタスクが自動で表示されます",
+    "openLms": "LMSを開く"
+  }
+}

@@ -1,12 +1,12 @@
 import { act } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
+import { parseCoursesFromDOM } from '@dotboogi/parser';
 
 import { useGetCourses } from '@/hooks/useGetCourses';
 import type { CourseBase } from '@/types';
 import { renderHook, stubChromeStorage } from './renderHook';
 
-vi.mock('@dotbugi/lms-parser', () => ({ parseCoursesFromDOM: vi.fn() }));
+vi.mock('@dotboogi/parser', () => ({ parseCoursesFromDOM: vi.fn() }));
 
 const store: Record<string, unknown> = {};
 let emitChange: ReturnType<typeof stubChromeStorage>['emitChange'];
@@ -78,5 +78,11 @@ describe('useGetCourses', () => {
 
     await emitChange({ trackedCourseIds: { newValue: undefined } });
     expect(ids(result.current.trackedCourses)).toEqual(['1', '9']);
+  });
+
+  it('parses the course list from a passed document', async () => {
+    const page = document.implementation.createHTMLDocument('');
+    await renderHook(() => useGetCourses(undefined, page), undefined);
+    expect(parseCoursesFromDOM).toHaveBeenCalledWith(page);
   });
 });

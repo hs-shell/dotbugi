@@ -58,6 +58,7 @@ const DropdownMenuContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
 >(({ className, sideOffset = 4, ...props }, ref) => {
   const shadowRoot = useShadowRoot();
+  const pickedByPointerRef = React.useRef(false);
   return (
     <DropdownMenuPrimitive.Portal container={shadowRoot ?? document.body}>
       <DropdownMenuPrimitive.Content
@@ -69,6 +70,10 @@ const DropdownMenuContent = React.forwardRef<
           className
         )}
         {...props}
+        onPointerUpCapture={() => (pickedByPointerRef.current = true)}
+        onKeyDownCapture={() => (pickedByPointerRef.current = false)}
+        // 마우스로 고르면 메뉴 버튼으로 포커스를 돌려주지 않는다. 돌려주면 키보드를 쓴 것처럼 포커스 선이 남는다
+        onCloseAutoFocus={(event) => pickedByPointerRef.current && event.preventDefault()}
       />
     </DropdownMenuPrimitive.Portal>
   );

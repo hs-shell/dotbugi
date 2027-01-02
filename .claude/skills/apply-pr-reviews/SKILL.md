@@ -2,7 +2,7 @@
 description: Use when the user asks to "apply PR reviews" / "PR 리뷰 반영", "wait for review" / "리뷰 대기", "apply the reviews when they come in" / "리뷰 올라오면 반영해줘", "handle review comments" / "리뷰 코멘트 처리", etc., or when reviews (human/bot comments) on an opened PR must be verified and applied to the code
 ---
 
-A skill that **verifies the reviews on an opened PR and applies the valid ones to the code**. (Repository: `hs-shell/dotbugi`)
+A skill that **verifies the reviews on an opened PR and applies the valid ones to the code**. (Repository: `hs-shell/dotboogi`)
 
 Targets: reviewer review bodies, inline comments (reviewThreads), general PR comments, CodeRabbit comments — but **only those written by the repository OWNER, MEMBER, COLLABORATOR or `coderabbitai[bot]`** (author filter in step 2).
 
@@ -23,9 +23,9 @@ gh pr view <number or omit> --json number,url,headRefName,reviewDecision,state
 ```
 # Common REST filter (the bot login is `coderabbitai[bot]`)
 OK='select(.author_association == "OWNER" or .author_association == "MEMBER" or .author_association == "COLLABORATOR" or .user.login == "coderabbitai[bot]")'
-gh api repos/hs-shell/dotbugi/pulls/<number>/comments --paginate --jq ".[] | $OK | {id, path, line, user: .user.login, body}"   # inline comments
-gh api repos/hs-shell/dotbugi/issues/<number>/comments --paginate --jq ".[] | $OK | {id, user: .user.login, body}"            # general PR comments
-gh api repos/hs-shell/dotbugi/pulls/<number>/reviews --paginate --jq ".[] | $OK | {id, state, user: .user.login, body}"       # review body
+gh api repos/hs-shell/dotboogi/pulls/<number>/comments --paginate --jq ".[] | $OK | {id, path, line, user: .user.login, body}"   # inline comments
+gh api repos/hs-shell/dotboogi/issues/<number>/comments --paginate --jq ".[] | $OK | {id, user: .user.login, body}"            # general PR comments
+gh api repos/hs-shell/dotboogi/pulls/<number>/reviews --paginate --jq ".[] | $OK | {id, state, user: .user.login, body}"       # review body
 
 # Whether threads are resolved (GraphQL: authorAssociation and author.login; the bot is `coderabbitai` without [bot])
 gh api graphql -F n=<number> -f query='query($n:Int!){repository(owner:"hs-shell",name:"dotbugi"){pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved comments(first:50){nodes{databaseId authorAssociation author{login} body}}}}}}}' \
