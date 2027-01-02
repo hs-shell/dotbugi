@@ -2,6 +2,11 @@ import { isLmsUrl, LMS_ORIGIN, urlOriginForLog } from '@/lib/lmsUrl';
 
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 1000;
+/** 로그인 폼의 비밀번호 입력란. 폼으로 한정해 과제 본문의 입력란은 로그인 화면으로 보지 않는다 */
+const LOGIN_FORM_SELECTOR =
+  'form#login input[type="password"], form[action*="/login/index.php"] input[type="password"]';
+/** 로그인이 필요할 때의 오류 접두어. 'HTTP ' 로 시작해 재시도하지 않는다 */
+export const LOGIN_REQUIRED_PREFIX = 'HTTP 3xx';
 
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -29,7 +34,7 @@ export async function fetchHtml(link: string, signal?: AbortSignal): Promise<Doc
 
       // manual 리다이렉트는 opaqueredirect(status 0)로 온다. 'HTTP ' 로 시작해 재시도하지 않는다
       if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {
-        throw new Error(`HTTP 3xx: 리다이렉트는 따라가지 않음: ${link}`);
+        throw new Error(`${LOGIN_REQUIRED_PREFIX}: 리다이렉트는 따라가지 않음: ${link}`);
       }
 
       if (!response.ok) {
@@ -37,7 +42,12 @@ export async function fetchHtml(link: string, signal?: AbortSignal): Promise<Doc
       }
 
       const html = await response.text();
-      return new DOMParser().parseFromString(html, 'text/html');
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      // 만료 세션에 로그인 화면을 200 으로 줄 때가 있다. 빈 결과로 읽으면 저장된 데이터가 지워진다
+      if (doc.querySelector(LOGIN_FORM_SELECTOR)) {
+        throw new Error(`${LOGIN_REQUIRED_PREFIX}: 로그인 화면: ${link}`);
+      }
+      return doc;
     } catch (error) {
       lastError = error;
 

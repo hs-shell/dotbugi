@@ -27,16 +27,23 @@ export async function renderHook<P, R>(hook: (props: P) => R, initialProps: NoIn
   return {
     result,
     rerender: (props: P) => act(async () => root.render(<Harness props={props} />)),
+    unmount: () => act(async () => root.unmount()),
   };
 }
 
 /** 콜백 기반 chrome.storage.local + onChanged 를 메모리 객체로 흉내 낸다 */
-export function stubChromeStorage(store: Record<string, unknown>) {
+export function stubChromeStorage(store: Record<string, unknown>, { emitOnSet = false } = {}) {
   const changeListeners = new Set<(changes: Record<string, chrome.storage.StorageChange>) => void>();
   const chromeStub = {
     storage: {
       local: {
-        set: (items: Record<string, unknown>) => Object.assign(store, items),
+        set: (items: Record<string, unknown>) => {
+          Object.assign(store, items);
+          if (!emitOnSet) return;
+          const changes = Object.fromEntries(Object.entries(items).map(([k, v]) => [k, { newValue: v }]));
+          changeListeners.forEach((fn) => fn(changes));
+        },
+        remove: (key: string) => void delete store[key],
         get: (keys: string[], cb: (r: Record<string, unknown>) => void) =>
           cb(Object.fromEntries(keys.filter((k) => k in store).map((k) => [k, store[k]]))),
       },

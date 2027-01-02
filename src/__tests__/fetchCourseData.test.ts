@@ -1,11 +1,11 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { scrapeCourseData as scrapeLmsCourseData } from '@dotbugi/lms-parser';
+import { scrapeCourseData as scrapeLmsCourseData } from '@dotboogi/parser';
 
 import { scrapeCourseData } from '@/lib/fetchCourseData';
 import { fetchHtml } from '@/lib/fetchHtml';
 import { logger } from '@/lib/logger';
 
-vi.mock('@dotbugi/lms-parser', () => ({ scrapeCourseData: vi.fn() }));
+vi.mock('@dotboogi/parser', () => ({ scrapeCourseData: vi.fn() }));
 
 afterEach(() => {
   // 파서 mock 의 호출 기록·구현이 다음 테스트로 넘어가지 않게 (순서 무관)
@@ -14,10 +14,11 @@ afterEach(() => {
 });
 
 describe('scrapeCourseData 주입', () => {
-  it('브라우저 fetchHtml·옵션을 넘기고, onError는 Error 메시지를 로깅', async () => {
+  it('브라우저 fetchHtml·옵션을 넘기고, onError는 강좌와 원인 객체를 로깅', async () => {
     const warn = vi.spyOn(logger.course, 'warn').mockImplementation(() => {});
     const quizzes = [{ url: 'q1', isSubmit: true }] as never;
 
+    vi.mocked(scrapeLmsCourseData).mockResolvedValue({} as never);
     await scrapeCourseData('123', quizzes, true);
 
     const [passedFetch, courseId, options] = vi.mocked(scrapeLmsCourseData).mock.calls[0];
@@ -25,10 +26,23 @@ describe('scrapeCourseData 주입', () => {
     expect(courseId).toBe('123');
     expect(options).toMatchObject({ cachedQuizzes: quizzes, isCommunity: true });
 
-    options!.onError!(new Error('boom'));
+    const error = new Error('boom');
+    options!.onError!(error);
     options!.onError!('raw');
-    expect(warn).toHaveBeenNthCalledWith(1, 'boom');
-    expect(warn).toHaveBeenNthCalledWith(2, 'raw');
+    expect(warn).toHaveBeenNthCalledWith(1, 'course:123', error);
+    expect(warn).toHaveBeenNthCalledWith(2, 'course:123', 'raw');
+  });
+});
+
+describe('scrapeCourseData failed kinds', () => {
+  it('passes failed through', async () => {
+    vi.mocked(scrapeLmsCourseData).mockResolvedValue({ failed: ['assign'] } as never);
+    expect((await scrapeCourseData('1')).failed).toEqual(['assign']);
+  });
+
+  it('passes the absence count through', async () => {
+    vi.mocked(scrapeLmsCourseData).mockResolvedValue({ absenceCount: 0 } as never);
+    expect((await scrapeCourseData('1')).absenceCount).toBe(0);
   });
 });
 
