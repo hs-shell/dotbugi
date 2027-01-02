@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.0](https://github.com/hs-shell/dotboogi/compare/v6.0.3...v6.1.0) (2027-01-02)
+
+
+### Features
+
+* fall back to English for unsupported browser languages ([#247](https://github.com/hs-shell/dotboogi/issues/247)) ([0aabff3](https://github.com/hs-shell/dotboogi/commit/0aabff3950791059bd20a34a9ac2c1bcf2b02e51))
+
 ## [6.0.3](https://github.com/hs-shell/dotboogi/compare/v6.0.2...v6.0.3) (2027-01-02)
 
 
