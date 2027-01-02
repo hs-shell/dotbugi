@@ -8,7 +8,7 @@
 
 ## View Hansung University LMS Lectures, Assignments, and Quizzes at a Glance
 
-This program aggregates lectures, assignments, and quizzes provided by the **Hansung University LMS** into a single view. Students can easily check attendance for each course and submission status for assignments/quizzes, and receive timely notifications as submission deadlines approach so that they don't miss them.
+This program aggregates lectures, assignments, quizzes, and course notices provided by the **Hansung University LMS** into a single view. Students can easily check attendance for each course and submission status for assignments/quizzes.
 
 ---
 
@@ -16,17 +16,13 @@ This program aggregates lectures, assignments, and quizzes provided by the **Han
 
 ### 1. Unified Information
 
-- **Lectures**: Course name, schedule, instructor info, etc.
-- **Assignments**: Title, due date, details, etc.
-- **Quizzes**: Title, schedule, questions and answers, etc.
+- **Lectures**: Course name, instructor name, video title, viewing period, etc.
+- **Assignments**: Title, due date
+- **Quizzes**: Title, due date
+- **Course Notices**: Title, date
 - **Attendance & Submission Status**: Attendance for each course and submission status for assignments/quizzes
 
-### 2. Deadline Notifications
-
-- **Real-time alerts**: Notifies users of approaching submission deadlines for assignments and quizzes
-- **Schedule management**: Helps users not to miss important schedules and deadlines
-
-### 3. Google Calendar Integration
+### 2. Google Calendar Integration
 
 - **Credential management**: Securely stores authentication tokens and credentials for Google Calendar integration
 - **Schedule sync**: Syncs lecture, assignment, and quiz schedules with Google Calendar for unified management
@@ -39,27 +35,28 @@ This program aggregates lectures, assignments, and quizzes provided by the **Han
 
 This extension collects the following information from Hansung University LMS web pages:
 
-- **Lectures**: Course name, schedule, instructor info, etc.
-- **Assignments**: Title, due date, details, etc.
-- **Quizzes**: Title, schedule, questions and answers, etc.
+- **Lectures**: Course name, instructor name, video title, viewing period, etc.
+- **Assignments**: Title, due date
+- **Quizzes**: Title, due date
+- **Course Notices**: Title, date
 - **Attendance & Submission Status**: Attendance for each course and submission status for assignments/quizzes
 
 ### Specific Data Items
 
 - **Lectures**
-  - Course name
-  - Schedule and timetable
-  - Instructor and course introduction
+  - Course name and instructor name
+  - Video title and week
+  - Viewing period and video length
 - **Assignments**
   - Title
   - Due date
-  - Details and requirements
 - **Quizzes**
   - Title
-  - Schedule and time limit
-  - Questions and answer details
+  - Due date
+- **Course Notices**
+  - Title, date, and link
 - **Attendance & Submission Status**
-  - Attendance for each course
+  - Attendance and watched time for each course
   - Submission status for assignments and quizzes
 
 ---
@@ -69,7 +66,7 @@ This extension collects the following information from Hansung University LMS we
 ### Local Storage
 
 - **Storage location**: All collected data is stored only in the user's browser or local storage.
-- **No external transmission**: Data is not transmitted to external servers or third parties (including Google Calendar integration credentials).
+- **No external transmission**: Data is not transmitted to the developer's servers or third parties. When you start a Google Calendar sync, only the events are added to your own Google Calendar.
 
 ### Privacy Protection and No Sensitive Data Collection
 
