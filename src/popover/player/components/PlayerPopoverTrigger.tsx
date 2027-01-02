@@ -4,12 +4,21 @@ import icon from '@/assets/icon.webp';
 import { BorderTrail } from '@/components/ui/border-trail';
 import { useTranslation } from 'react-i18next';
 
+import type { Design } from '@/lib/designSetting';
+
+import NewPlayerTrigger from '../new/NewPlayerTrigger';
+
 interface PlayerPopoverTriggerProps {
   onClick: () => void;
   isPlaying: boolean;
+  design: Design | null;
+  count: number;
+  index: number;
+  percent: number;
 }
 
-export default function PlayerPopoverTrigger({ onClick, isPlaying }: PlayerPopoverTriggerProps) {
+export default function PlayerPopoverTrigger(props: PlayerPopoverTriggerProps) {
+  const { onClick, isPlaying, design } = props;
   const { t } = useTranslation('player');
   const containerRef = useRef<HTMLLIElement>(null);
   const [parentWidth, setParentWidth] = useState<number>(0);
@@ -30,6 +39,26 @@ export default function PlayerPopoverTrigger({ onClick, isPlaying }: PlayerPopov
   }, []);
 
   const isCompact = parentWidth < 190;
+
+  // 설정을 읽기 전에는 자리만 둔다
+  if (design === null) return <li ref={containerRef} />;
+
+  if (design === 'new') {
+    return (
+      <li ref={containerRef} className="list-none">
+        <PopoverTrigger asChild>
+          <NewPlayerTrigger
+            onClick={onClick}
+            isPlaying={isPlaying}
+            count={props.count}
+            index={props.index}
+            percent={props.percent}
+            isCompact={isCompact}
+          />
+        </PopoverTrigger>
+      </li>
+    );
+  }
 
   return (
     <PopoverTrigger asChild>

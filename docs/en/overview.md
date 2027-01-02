@@ -3,7 +3,7 @@
 ## Privacy Policy
 
 ::: info
-[https://hs-shell.github.io/dotbugi/en/privacy](https://hs-shell.github.io/dotbugi/en/privacy)
+[https://hs-shell.github.io/dotboogi/en/privacy](https://hs-shell.github.io/dotboogi/en/privacy)
 :::
 
 ## View Hansung University LMS Lectures, Assignments, and Quizzes at a Glance

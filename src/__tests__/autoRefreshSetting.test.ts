@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadAutoRefresh, saveAutoRefresh } from '@/lib/autoRefreshSetting';
+import { loadAutoRefresh, loadPausedUntil, saveAutoRefreshMode } from '@/lib/autoRefreshSetting';
 
 const mockStorage: Record<string, unknown> = {};
 
@@ -18,15 +18,28 @@ beforeEach(() => {
   });
 });
 
+afterEach(() => vi.useRealTimers());
+
 describe('자동 새로고침 설정', () => {
+  it('pauses until midnight, then goes on by itself', async () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 30, 21, 0) });
+    saveAutoRefreshMode('today');
+    expect(await loadAutoRefresh()).toBe(false);
+    expect(await loadPausedUntil()).toBe(new Date(2026, 11, 31).getTime());
+
+    vi.setSystemTime(new Date(2026, 11, 31, 0, 0, 1));
+    expect(await loadAutoRefresh()).toBe(true);
+    expect(await loadPausedUntil()).toBe(0);
+  });
+
   it('저장값이 없으면 켜짐', async () => {
     expect(await loadAutoRefresh()).toBe(true);
   });
 
   it('끈 값(false)을 그대로 읽는다', async () => {
-    saveAutoRefresh(false);
+    saveAutoRefreshMode('off');
     expect(await loadAutoRefresh()).toBe(false);
-    saveAutoRefresh(true);
+    saveAutoRefreshMode('on');
     expect(await loadAutoRefresh()).toBe(true);
   });
 

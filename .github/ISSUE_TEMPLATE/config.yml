@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions & Discussions
-    url: https://github.com/hs-shell/dotbugi/discussions
+    url: https://github.com/hs-shell/dotboogi/discussions
     about: Use GitHub Discussions for questions and ideas.
   - name: dotbugi-mcp (Claude) issues
     url: https://github.com/hs-shell/dotbugi-mcp/issues/new/choose

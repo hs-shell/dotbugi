@@ -1,4 +1,4 @@
-import { scrapeCourseData as scrapeLmsCourseData } from '@dotbugi/lms-parser';
+import { scrapeCourseData as scrapeLmsCourseData } from '@dotboogi/parser';
 
 import { fetchHtml } from './fetchHtml';
 import { Quiz } from '@/types';
@@ -14,12 +14,17 @@ export async function scrapeCourseData(
   isCommunity?: boolean,
   signal?: AbortSignal
 ) {
+  // 실패한 요청의 원인. 새로고침 기록에도 남긴다
+  const errors: unknown[] = [];
   const result = await scrapeLmsCourseData(signal ? (link) => fetchHtml(link, signal) : fetchHtml, courseId, {
     cachedQuizzes,
     isCommunity,
     // 부분 실패는 빈 값으로 대체되므로 로그만 남긴다 (reason은 보통 Error)
-    onError: (reason) => logger.course.warn((reason as Error | undefined)?.message ?? reason),
+    onError: (reason) => {
+      errors.push(reason);
+      logger.course.warn(`course:${courseId}`, reason);
+    },
   });
   signal?.throwIfAborted();
-  return result;
+  return { ...result, errors };
 }

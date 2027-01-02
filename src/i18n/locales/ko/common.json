@@ -70,11 +70,36 @@
     "banner": {
       "off": "자동 새로고침 꺼짐",
       "last": "마지막 새로고침 {{time}}",
+      "lastShort": "마지막 {{time}}",
+      "notLoaded": "아직 불러오지 않았습니다",
       "never": "새로고침 기록 없음",
       "refresh": "새로고침",
       "loading": "새로고침 중",
       "error": "새로고침 실패"
-    }
+    },
+    "hourly": "1시간마다",
+    "pauseToday": "오늘은 멈춤",
+    "off": "끄기",
+    "pauseNote": "내일부터 다시 1시간마다 읽습니다",
+    "pausedToday": "오늘은 자동 새로고침을 멈췄습니다"
+  },
+  "absences": {
+    "show": "출석 보기",
+    "hide": "출석 가리기",
+    "count_other": "결석 {{count}}",
+    "none": "확인된 결석 없음"
+  },
+  "materials": {
+    "download": "자료 {{count}}개 다운로드",
+    "progress": "자료 {{index}}/{{total}}",
+    "saved": "자료 {{count}}개 저장됨",
+    "partial": "자료 {{total}}개 중 {{failed}}개 다운로드 실패"
+  },
+  "weekDownload": {
+    "download": "전체 {{count}}개 다운로드",
+    "progress": "전체 {{index}}/{{total}}",
+    "saved": "{{count}}개 저장됨",
+    "partial": "{{total}}개 중 {{failed}}개 다운로드 실패"
   },
   "vodDownload": {
     "button": "강의 다운로드",
@@ -86,7 +111,22 @@
     "failed": "다운로드에 실패했어요",
     "encrypted": "암호화된 영상이라 다운로드할 수 없어요",
     "unsupported": "이 브라우저는 파일 저장을 지원하지 않아요",
-    "busy": "이미 다운로드 중이에요"
+    "busy": "이미 다운로드 중이에요",
+    "allDone": "강의 {{count}}개 다운로드 완료",
+    "partial": "강의 {{total}}개 중 {{failed}}개 다운로드 실패",
+    "menu": {
+      "download": "다운로드",
+      "downloadAll": "전체 다운로드"
+    },
+    "tag": {
+      "started": "다운로드 중",
+      "done": "다운로드 완료",
+      "cancelled": "다운로드를 취소했습니다",
+      "busy": "다른 강의를 다운로드 중입니다",
+      "failed": "다운로드에 실패했습니다",
+      "encrypted": "암호화된 영상이라 다운로드할 수 없습니다",
+      "unsupported": "이 브라우저는 파일 저장을 지원하지 않습니다"
+    }
   },
   "calendar": {
     "bannerTitle": "Google Calendar 연동",
@@ -95,13 +135,21 @@
     "sync": "태스크 동기화",
     "syncShort": "동기화",
     "logout": "로그아웃",
+    "open": "캘린더 열기",
+    "loginSuccess": "캘린더에 로그인했어요",
+    "loginFailed": "캘린더에 로그인하지 못했어요",
     "syncing": "동기화 중...",
     "syncSuccess": "{{count}}개 일정이 추가되었어요",
+    "viewSkipped": "보기",
+    "undatedSkipped": "기한이 없어 {{count}}개는 추가하지 않았어요",
     "syncNoNew": "이미 최신 상태예요",
     "syncFailed": "{{failed}}개 일정 추가에 실패했어요",
     "syncPartial": "{{added}}개 추가, {{failed}}개 실패",
     "tokenExpired": "Google 로그인이 만료되었어요",
-    "tokenExpiredAction": "다시 로그인"
+    "tokenExpiredAction": "다시 로그인",
+    "deleting": "일정 삭제 중...",
+    "deleteSuccess": "{{count}}개 일정을 삭제했어요",
+    "deletePartial": "{{total}}개 중 {{failed}}개를 삭제하지 못했어요"
   },
   "refresh": "새로고침",
   "refreshing": "새로고침 중...",
@@ -154,6 +202,75 @@
       "loading": "정보 불러오는 중...",
       "success": "정보 불러오기 완료",
       "error": "정보를 불러오지 못했습니다"
+    },
+    "tag": {
+      "attended": "출석",
+      "absent": "결석",
+      "unwatched": "미시청",
+      "watching": "시청 중 {{percent}}%",
+      "assignDone": "제출 완료",
+      "assignTodo": "미제출",
+      "assignClosed": "미제출 · 마감",
+      "quizDone": "응시 완료",
+      "quizTodo": "미응시",
+      "quizClosed": "미응시 · 마감",
+      "hidden": "숨김",
+      "thisWeek": "이번 주",
+      "goToThisWeek": "이번 주로 이동",
+      "daysLeft": "{{days}}일 남음",
+      "hoursLeft": "{{hours}}시간 남음",
+      "minutesLeft": "{{minutes}}분 남음"
+    },
+    "banner": {
+      "loading": "강의 정보 불러오는 중",
+      "title": "강의 정보 불러오기",
+      "done": "완료",
+      "failed": "실패",
+      "retry": "다시 시도"
     }
-  }
+  },
+  "notice": {
+    "tag": {
+      "done": "완료",
+      "failed": "실패",
+      "expired": "만료",
+      "refresh": "새로고침",
+      "latest": "최신",
+      "skipped": "제외"
+    },
+    "retry": "다시 시도",
+    "refreshing": "새로고침 중",
+    "refresh": "새로고침",
+    "courseAdding": "{{name}} 추가 중",
+    "courseAdd": "{{name}} 추가",
+    "courseRemove": "{{name}} 제거",
+    "syncing": "캘린더에 추가하는 중",
+    "eventsAdded": "일정 {{count}}개 추가",
+    "undatedSkipped": "기한 없는 할 일 {{count}}개",
+    "noNewEvents": "새로 추가할 일정이 없습니다",
+    "eventsPartial": "일정 {{total}}개 중 {{failed}}개",
+    "eventsFailed": "일정 {{failed}}개 추가",
+    "calendarLogin": "캘린더 로그인",
+    "downloading": "강의 다운로드 중",
+    "download": "강의 다운로드",
+    "downloadCancelled": "다운로드를 취소했습니다",
+    "downloadBusy": "다른 강의를 다운로드 중입니다",
+    "encrypted": "암호화된 영상",
+    "unsupported": "지원하지 않는 브라우저",
+    "deleting": "캘린더에서 삭제하는 중",
+    "eventsDeleted": "일정 {{count}}개 삭제",
+    "eventsLeft": "일정 {{total}}개 중 {{failed}}개 남음",
+    "downloads": "강의 {{count}}개 다운로드",
+    "downloadsPartial": "강의 {{total}}개 중 {{failed}}개 다운로드",
+    "materialsPartial": "자료 {{total}}개 중 {{failed}}개 다운로드",
+    "weekDownloadPartial": "{{total}}개 중 {{failed}}개 다운로드",
+    "investigating": "{{name}} 조사 중",
+    "coursesDone": "{{total}}과목 중 {{done}}과목 완료",
+    "refreshCancelled": "취소했습니다. 1시간 뒤에 다시 읽습니다",
+    "refreshCancelledManual": "새로고침을 취소했습니다",
+    "pausedToday": "오늘은 자동 새로고침을 멈췄습니다",
+    "notLoaded": "아직 불러온 과목이 없습니다"
+  },
+  "refreshCancelled": "새로고침을 취소했습니다",
+  "refreshCancelledManual": "새로고침을 취소했습니다"
 }

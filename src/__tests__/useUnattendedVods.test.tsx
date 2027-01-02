@@ -64,6 +64,20 @@ describe('useUnattendedVods', () => {
     expect(titles(result.current.vods)).toEqual(['c']);
   });
 
+  it('재생 중에 바뀐 목록은 재생이 멈추면 반영하고, 사용자가 바꾼 순서는 유지한다', async () => {
+    store.vod = [vod('a'), vod('b'), vod('c')];
+    const { result, rerender } = await renderHook(useUnattendedVods, false);
+    await act(async () => result.current.setVods((prev) => [prev[2], prev[0], prev[1]]));
+
+    await rerender(true);
+    store.vod = [vod('a', { isAttendance: 'O' }), vod('b'), vod('c')];
+    await emitChange({ vod: { newValue: store.vod } });
+    expect(titles(result.current.vods)).toEqual(['c', 'a', 'b']);
+
+    await rerender(false);
+    expect(titles(result.current.vods)).toEqual(['c', 'b']);
+  });
+
   it('저장된 VOD 가 없으면 빈 목록', async () => {
     const { result } = await renderHook(useUnattendedVods, false);
     expect(result.current.vods).toEqual([]);

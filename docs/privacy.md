@@ -1,7 +1,7 @@
 # HSU 돋부기 개인정보 처리방침
 
 ::: info
-[**돋부기**](https://github.com/hs-shell/dotbugi) 개인정보처리방침
+[**돋부기**](https://github.com/hs-shell/dotboogi) 개인정보처리방침
 :::
 
 **시행일:** 2025/03/08
