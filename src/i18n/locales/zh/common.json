@@ -2,7 +2,6 @@
   "vod": "课程",
   "assign": "作业",
   "quiz": "测验",
-
   "setting": "设置",
   "dashboard": "仪表盘",
   "close": "关闭",
@@ -71,11 +70,36 @@
     "banner": {
       "off": "自动刷新已关闭",
       "last": "上次刷新 {{time}}",
+      "lastShort": "上次 {{time}}",
+      "notLoaded": "尚未加载",
       "never": "暂无刷新记录",
       "refresh": "刷新",
       "loading": "刷新中",
       "error": "刷新失败"
-    }
+    },
+    "hourly": "每小时",
+    "pauseToday": "今天暂停",
+    "off": "关闭",
+    "pauseNote": "明天起恢复每小时刷新",
+    "pausedToday": "今天已暂停自动刷新"
+  },
+  "absences": {
+    "show": "查看出勤",
+    "hide": "隐藏出勤",
+    "count_other": "缺勤 {{count}}",
+    "none": "未发现缺勤"
+  },
+  "materials": {
+    "download": "下载{{count}}个资料",
+    "progress": "资料 {{index}}/{{total}}",
+    "saved": "已保存{{count}}个资料",
+    "partial": "{{total}}个资料中{{failed}}个下载失败"
+  },
+  "weekDownload": {
+    "download": "下载全部{{count}}个",
+    "progress": "全部 {{index}}/{{total}}",
+    "saved": "已保存{{count}}个",
+    "partial": "{{total}}个中{{failed}}个下载失败"
   },
   "vodDownload": {
     "button": "下载课程",
@@ -87,22 +111,45 @@
     "failed": "下载失败",
     "encrypted": "视频已加密，无法下载",
     "unsupported": "此浏览器不支持保存文件",
-    "busy": "已有下载正在进行"
+    "busy": "已有下载正在进行",
+    "allDone": "{{count}}个课程下载完成",
+    "partial": "{{total}}个课程中{{failed}}个下载失败",
+    "menu": {
+      "download": "下载",
+      "downloadAll": "全部下载"
+    },
+    "tag": {
+      "started": "下载中",
+      "done": "下载完成",
+      "cancelled": "已取消下载",
+      "busy": "正在下载另一个课程",
+      "failed": "下载失败",
+      "encrypted": "视频已加密，无法下载",
+      "unsupported": "此浏览器不支持保存文件"
+    }
   },
   "calendar": {
     "bannerTitle": "Google Calendar 同步",
-    "bannerDesc": "通过Dotbugi在Google Calendar上管理课程、作业和测验日程",
+    "bannerDesc": "通过Dotboogi在Google Calendar上管理课程、作业和测验日程",
     "login": "登录",
     "sync": "同步任务",
     "syncShort": "同步",
     "logout": "退出登录",
+    "open": "打开日历",
+    "loginSuccess": "已登录日历",
+    "loginFailed": "日历登录失败",
     "syncing": "同步中...",
     "syncSuccess": "已添加{{count}}个日程",
+    "viewSkipped": "查看",
+    "undatedSkipped": "{{count}}个任务没有期限，未添加",
     "syncNoNew": "已是最新状态",
     "syncFailed": "{{failed}}个日程添加失败",
     "syncPartial": "已添加{{added}}个，{{failed}}个失败",
     "tokenExpired": "Google登录已过期",
-    "tokenExpiredAction": "重新登录"
+    "tokenExpiredAction": "重新登录",
+    "deleting": "正在删除日程...",
+    "deleteSuccess": "已删除{{count}}个日程",
+    "deletePartial": "{{total}}个日程中有{{failed}}个删除失败"
   },
   "refresh": "刷新",
   "refreshing": "刷新中...",
@@ -155,6 +202,75 @@
       "loading": "正在加载信息...",
       "success": "信息加载完成",
       "error": "信息加载失败"
+    },
+    "tag": {
+      "attended": "已出勤",
+      "absent": "缺勤",
+      "unwatched": "未观看",
+      "watching": "观看中 {{percent}}%",
+      "assignDone": "已提交",
+      "assignTodo": "未提交",
+      "assignClosed": "未提交 · 已截止",
+      "quizDone": "已作答",
+      "quizTodo": "未作答",
+      "quizClosed": "未作答 · 已截止",
+      "hidden": "已隐藏",
+      "thisWeek": "本周",
+      "goToThisWeek": "跳到本周",
+      "daysLeft": "剩{{days}}天",
+      "hoursLeft": "剩{{hours}}小时",
+      "minutesLeft": "剩{{minutes}}分钟"
+    },
+    "banner": {
+      "loading": "正在加载课程信息",
+      "title": "加载课程信息",
+      "done": "完成",
+      "failed": "失败",
+      "retry": "重试"
     }
-  }
+  },
+  "notice": {
+    "tag": {
+      "done": "完成",
+      "failed": "失败",
+      "expired": "已过期",
+      "refresh": "刷新",
+      "latest": "最新",
+      "skipped": "未添加"
+    },
+    "retry": "重试",
+    "refreshing": "正在刷新",
+    "refresh": "刷新",
+    "courseAdding": "正在添加{{name}}",
+    "courseAdd": "添加{{name}}",
+    "courseRemove": "移除{{name}}",
+    "syncing": "正在添加到日历",
+    "eventsAdded": "添加{{count}}个日程",
+    "undatedSkipped": "无期限任务{{count}}个",
+    "noNewEvents": "没有要添加的新日程",
+    "eventsPartial": "{{total}}个日程中{{failed}}个",
+    "eventsFailed": "添加{{failed}}个日程",
+    "calendarLogin": "日历登录",
+    "downloading": "正在下载课程",
+    "download": "课程下载",
+    "downloadCancelled": "已取消下载",
+    "downloadBusy": "正在下载另一个课程",
+    "encrypted": "加密视频",
+    "unsupported": "不支持的浏览器",
+    "deleting": "正在从日历中删除",
+    "eventsDeleted": "删除{{count}}个日程",
+    "eventsLeft": "{{total}}个日程中剩余{{failed}}个",
+    "downloads": "下载{{count}}个课程",
+    "downloadsPartial": "下载{{total}}个课程中{{failed}}个",
+    "materialsPartial": "下载{{total}}个资料中{{failed}}个",
+    "weekDownloadPartial": "下载{{total}}个中{{failed}}个",
+    "investigating": "正在调查 {{name}}",
+    "coursesDone": "已完成 {{done}}/{{total}} 门课程",
+    "refreshCancelled": "已取消，1小时后再次调查",
+    "refreshCancelledManual": "已取消刷新",
+    "pausedToday": "今天已暂停自动刷新",
+    "notLoaded": "还没有加载任何课程"
+  },
+  "refreshCancelled": "已取消刷新",
+  "refreshCancelledManual": "已取消刷新"
 }

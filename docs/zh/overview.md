@@ -3,7 +3,7 @@
 ## 隐私政策
 
 ::: info
-[https://hs-shell.github.io/dotbugi/zh/privacy](https://hs-shell.github.io/dotbugi/zh/privacy)
+[https://hs-shell.github.io/dotboogi/zh/privacy](https://hs-shell.github.io/dotboogi/zh/privacy)
 :::
 
 ## 一目了然查看汉城大学 LMS 课程、作业与测验

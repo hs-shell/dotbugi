@@ -1,0 +1,171 @@
+{
+  "view": {
+    "label": "보기 방식",
+    "list": "목록",
+    "week": "주간"
+  },
+  "header": {
+    "search": "검색",
+    "searchPlaceholder": "과목이나 제목",
+    "filter": "필터",
+    "refresh": "새로고침",
+    "more": "더보기",
+    "sync": "캘린더 동기화",
+    "settings": "설정"
+  },
+  "filter": {
+    "applied": "적용된 필터",
+    "remove": "{{name}} 필터 해제",
+    "course": "과목",
+    "due": "마감",
+    "status": "상태",
+    "dated": "기한 있음",
+    "undated": "기한 없음",
+    "todo": "미완료",
+    "done": "완료"
+  },
+  "announcements": {
+    "count": "공지 {{count}}",
+    "period": "최근 7일"
+  },
+  "undated": {
+    "count": "기한 없는 강의 {{count}}개",
+    "show": "보기",
+    "hide": "가리기",
+    "group": "표시"
+  },
+  "tabs": {
+    "label": "종류",
+    "all": "전체",
+    "vod": "강의",
+    "assign": "과제",
+    "quiz": "퀴즈"
+  },
+  "kind": {
+    "vod": "강의",
+    "assign": "과제",
+    "quiz": "퀴즈"
+  },
+  "mark": {
+    "vod": "강",
+    "assign": "과",
+    "quiz": "퀴"
+  },
+  "group": {
+    "today": "오늘",
+    "tomorrow": "내일",
+    "dayAfter": "모레",
+    "inDays": "{{count}}일 뒤",
+    "later": "7일 이후",
+    "undated": "기한 없음",
+    "expired": "지난 마감"
+  },
+  "row": {
+    "daysLeft": "{{count}}일 남음",
+    "noTime": "없음",
+    "submitted": "제출 완료",
+    "attended": "출석",
+    "unwatched": "미시청",
+    "undated": "기한 없음",
+    "expired": "마감"
+  },
+  "list": {
+    "noMatch": "해당하는 할 일이 없습니다",
+    "allDone": "모두 완료했어요!",
+    "allDoneDesc": "남은 강의, 과제, 퀴즈가 없습니다",
+    "mascot": "돋보기 얼굴을 한 돋부기 캐릭터"
+  },
+  "done": {
+    "title": "완료",
+    "count": "{{count}}개",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "close": "완료 목록 닫기"
+  },
+  "week": {
+    "thisWeek": "이번 주",
+    "nextWeek": "다음 주",
+    "weeksLater": "{{count}}주 뒤",
+    "later": "그 이후",
+    "goPrev": "이전 주로 이동",
+    "goNext": "다음 주로 이동",
+    "nothingDue": "마감이 없습니다",
+    "noItems": "없음"
+  },
+  "download": {
+    "running": "다운로드 중",
+    "cancel": "취소"
+  },
+  "hide": {
+    "hidden": "숨겼습니다",
+    "undo": "되돌리기"
+  },
+  "designChoice": {
+    "label": "돋부기 디자인 선택",
+    "title": "돋부기 디자인을 골라 주세요",
+    "description": "설정에서 언제든 바꿀 수 있습니다.",
+    "classicPreview": "이전 디자인 미리보기",
+    "newPreview": "새 디자인 미리보기",
+    "changes": "무엇이 바뀌었나요?",
+    "popupsTitle": "팝업도 숨길까요?",
+    "popupsDescription": "메인 화면에 뜨는 공지 팝업을 숨깁니다.",
+    "popupsNote": "중요한 공지를 놓칠 수 있습니다. 설정에서 언제든 바꿀 수 있습니다.",
+    "popupsKeep": "그대로 두기",
+    "popupsHide": "숨기기"
+  },
+  "settings": {
+    "title": "설정",
+    "back": "할 일로 돌아가기",
+    "design": "화면 디자인",
+    "newDesign": "새 디자인",
+    "classicDesign": "이전 디자인",
+    "designNote": "대시보드와 강의 플레이어에 함께 적용됩니다",
+    "place": "대시보드 위치",
+    "placePage": "LMS 화면 위",
+    "placeSide": "사이드 패널",
+    "placeNote": "사이드 패널은 페이지를 옮겨도 유지됩니다",
+    "useNew": "새 디자인 사용",
+    "showAnnouncements": "공지 표시",
+    "hidePopups": "LMS 팝업 숨기기",
+    "hidePopupsNote": "중요한 공지를 놓칠 수 있습니다",
+    "calendar": "Google Calendar 연동",
+    "show": "다시 표시",
+    "kakao": "카카오톡 오픈채팅",
+    "newTab": "새 탭",
+    "email": "이메일",
+    "zip": "ZIP 파일",
+    "saved": "저장됨",
+    "starTitle": "수사비는\n별 하나면 됩니다",
+    "starAction": "GitHub에 별 남기기"
+  },
+  "trigger": {
+    "open": "돋부기 열기",
+    "openWithCount": "돋부기 열기, 남은 일 {{count}}개",
+    "close": "돋부기 닫기",
+    "count": "{{count}}개",
+    "done": "완료"
+  },
+  "courseToggle": {
+    "show": "표시",
+    "aria": "{{course}} 표시"
+  },
+  "calendarDelete": {
+    "title": "추가한 일정 모두 삭제",
+    "failed": "확인 실패 · 다시 시도",
+    "marked": "돋부기가 추가한 일정 {{count}}개",
+    "markedDesc": "Google 캘린더에서 삭제합니다",
+    "older": "확인이 필요한 일정 {{count}}개",
+    "olderDesc": "제목, 시간, 색이 할 일과 같습니다. 직접 만든 일정이면 선택하지 않습니다.",
+    "note": "남은 할 일은 캘린더 동기화로 다시 추가할 수 있습니다.",
+    "confirm": "{{count}}개 삭제"
+  },
+  "handle": {
+    "open": "열기",
+    "close": "닫기"
+  },
+  "panel": {
+    "loginTitle": "로그인이 필요합니다",
+    "loginDesc": "완료하면 할 일이 자동으로 표시됩니다",
+    "openLms": "LMS 열기"
+  }
+}

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
+import { parseCoursesFromDOM } from '@dotboogi/parser';
 
 import { injectCourseToggles } from '@/lib/injectCourseToggles';
 
-vi.mock('@dotbugi/lms-parser', () => ({ parseCoursesFromDOM: vi.fn() }));
+vi.mock('@dotboogi/parser', () => ({ parseCoursesFromDOM: vi.fn() }));
 
 const store: Record<string, unknown> = {};
 

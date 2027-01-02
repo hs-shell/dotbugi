@@ -1,7 +1,7 @@
 # Dotbugi プライバシーポリシー
 
 ::: info
-[**Dotbugi**](https://github.com/hs-shell/dotbugi) プライバシーポリシー
+[**Dotbugi**](https://github.com/hs-shell/dotboogi) プライバシーポリシー
 :::
 
 **施行日:** 2025/03/08

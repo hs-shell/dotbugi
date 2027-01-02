@@ -1,4 +1,5 @@
 import i18n from '@/i18n';
+import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
 import {
   cancelVodDownload,
   getActiveVodDownload,
@@ -8,9 +9,13 @@ import {
 } from '@/lib/vodDownload/controller';
 import { toCmid } from '@/lib/vodDownload/extractM3u8';
 
+import { NEW_DOWNLOAD_STYLE } from './downloadButtonNewStyle';
+
 export const DOWNLOAD_HOST_ATTR = 'data-dotbugi-download';
 
 const MESSAGE_DURATION_MS = 4000;
+// 새 디자인은 태그 모양이 알려 주는 결과는 글자로 보이지 않고 화면낭독기에만 남긴다
+const QUIET_STATES = ['started', 'done', 'cancelled'];
 
 const t = (key: string) => i18n.t(key, { ns: 'common' });
 
@@ -25,7 +30,7 @@ const CHECK_ICON =
 // 페이지 CSS 가 닿지 않도록 Shadow DOM 안에 두고, 배지(badge.ts)와 같은 알약 모양·글꼴 크기를 쓴다
 const STYLE = `
 :host{all:initial;display:inline-flex;align-items:center;gap:6px;margin-left:6px;vertical-align:middle;
-  font:600 11px/1.4 system-ui,-apple-system,sans-serif}
+  font:600 11px/1.4 var(--dotbugi-font,system-ui,-apple-system,sans-serif)}
 button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:4px;
   height:24px;min-width:24px;padding:0 3px;border-radius:6px;cursor:pointer;color:#71717a;
   border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
@@ -52,12 +57,13 @@ export function createDownloadButton(vodUrl: string, cmid: string, fileName: str
   const host = document.createElement('span');
   host.setAttribute(DOWNLOAD_HOST_ATTR, cmid);
   const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = `<style>${STYLE}</style>
+  root.innerHTML = `<style></style>
 <button type="button" class="start">${DOWNLOAD_ICON}</button>
 <button type="button" class="cancel" hidden><span class="progress"></span>${CANCEL_ICON}</button>
 <span class="saved" role="img" hidden>${CHECK_ICON}</span>
 <span class="msg" role="status" aria-live="polite"></span>`;
 
+  const style = root.querySelector('style') as HTMLStyleElement;
   const start = root.querySelector('.start') as HTMLButtonElement;
   const cancel = root.querySelector('.cancel') as HTMLButtonElement;
   const saved = root.querySelector('.saved') as HTMLSpanElement;
@@ -73,10 +79,11 @@ export function createDownloadButton(vodUrl: string, cmid: string, fileName: str
   i18n.on('languageChanged', applyLabels);
 
   let msgTimer: ReturnType<typeof setTimeout> | undefined;
-  const showMessage = (key: string, ok = false) => {
+  const showMessage = (state: string) => {
     clearTimeout(msgTimer);
-    msg.textContent = t(key);
-    msg.classList.toggle('ok', ok);
+    msg.textContent = t(isNewDesign() ? `vodDownload.tag.${state}` : `vodDownload.${state}`);
+    msg.classList.toggle('ok', state === 'done');
+    msg.classList.toggle('quiet', QUIET_STATES.includes(state));
     msgTimer = setTimeout(() => (msg.textContent = ''), MESSAGE_DURATION_MS);
   };
 
@@ -88,10 +95,18 @@ export function createDownloadButton(vodUrl: string, cmid: string, fileName: str
     start.hidden = isActive || isSaved;
     saved.hidden = isActive || !isSaved;
     cancel.hidden = !isActive;
-    if (active && isActive) progress.textContent = `${active.percent}%`;
+    if (active && isActive) {
+      progress.textContent = `${active.percent}%`;
+      // 새 디자인의 채움 폭 (이전 디자인의 스타일은 쓰지 않는다)
+      cancel.style.setProperty('--percent', `${active.percent}%`);
+    }
   };
   render();
   subscribeVodDownload(render);
+
+  const applyStyle = () => (style.textContent = isNewDesign() ? NEW_DOWNLOAD_STYLE : STYLE);
+  applyStyle();
+  onPageDesignChange(applyStyle);
 
   // 버튼이 활동 링크 근처에 있어 클릭이 링크 이동·LMS 핸들러로 번지지 않게 막는다
   const swallow = (e: Event) => {
@@ -103,9 +118,9 @@ export function createDownloadButton(vodUrl: string, cmid: string, fileName: str
     swallow(e);
     msg.textContent = '';
     const result = await runVodDownload(vodUrl, fileName, (ratio) => {
-      if (ratio === 0) showMessage('vodDownload.started');
+      if (ratio === 0) showMessage('started');
     });
-    if (result !== 'dismissed') showMessage(`vodDownload.${result}`, result === 'done');
+    if (result !== 'dismissed') showMessage(result);
   });
 
   cancel.addEventListener('click', (e) => {

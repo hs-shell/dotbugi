@@ -23,6 +23,7 @@ jobs:
     outputs:
       release_created: ${{ steps.rp.outputs.release_created }}
       tag_name: ${{ steps.rp.outputs.tag_name }}
+      pr: ${{ steps.rp.outputs.pr }}
     steps:
       # GitHub App 토큰을 써야 Release PR에 CI(verify/CodeRabbit)가 돈다.
       # (GITHUB_TOKEN이 만든 PR/커밋은 다른 워크플로를 트리거하지 않음)
@@ -40,6 +41,48 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  # ── Release PR 이 생기거나 바뀜 → PR 들의 Release note 를 모아 업데이트 로그에 추가 ──
+  # publish 와 별개 잡이라 실패해도 발행을 막지 않는다
+  release-notes:
+    needs: release-please
+    if: needs.release-please.outputs.pr != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # GITHUB_TOKEN 으로 push 하면 Release PR 의 필수 검사가 다시 돌지 않는다
+      - name: GitHub App 토큰 발급
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Release PR 브랜치 체크아웃
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+        with:
+          ref: ${{ fromJSON(needs.release-please.outputs.pr).headBranchName }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Node.js 설정
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: 업데이트 로그 작성
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/write-release-notes.ts
+
+      - name: Release PR 에 커밋
+        run: |
+          if git diff --quiet -- docs; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: add the release to the update log' -- docs
+          git push
 
   # ── 2) 릴리즈 생성됨 → 빌드 & GitHub Release 자산 첨부 (승인 없이 자동) ──
   publish:
@@ -185,6 +228,7 @@ jobs:
           ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
           CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
           CWS_EXTENSION_ID: ${{ vars.STABLE_EXTENSION_ID }}
+          CWS_STAGED_PUBLISH: ${{ vars.CWS_STAGED_PUBLISH }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: .github/scripts/cws-publish.sh "dotbugi-${TAG}.zip"
 
@@ -195,6 +239,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
           JOB_STATUS: ${{ job.status }}
+          STAGED: ${{ vars.CWS_STAGED_PUBLISH == 'true' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -202,6 +247,7 @@ jobs:
             if (!webhook) return;
             const tag = process.env.TAG;
             const success = process.env.JOB_STATUS === 'success';
+            const staged = process.env.STAGED === 'true';
             const res = await fetch(webhook, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -210,7 +256,9 @@ jobs:
                   title: success ? `📤 ${tag} 스토어 심사 제출 완료` : `⚠️ ${tag} 스토어 게시 실패`,
                   url: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
                   description: success
-                    ? 'Google 심사를 통과하면 사용자에게 자동 배포됩니다.'
+                    ? staged
+                      ? 'Google 심사를 통과해도 자동으로 게시되지 않습니다. 통과 후 **30일 안에** 개발자 대시보드에서 직접 게시해주세요.'
+                      : 'Google 심사를 통과하면 사용자에게 자동 배포됩니다.'
                     : '워크플로 로그를 확인한 뒤 잡을 재실행해주세요.',
                   color: success ? 0x57f287 : 0xed4245,
                 }],
