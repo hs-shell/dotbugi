@@ -133,7 +133,7 @@ describe('background 설치·아이콘 클릭', () => {
     ['en-US', 'en/welcome'],
     ['ja', 'ja/welcome'],
     ['zh-CN', 'zh/welcome'],
-    ['fr-FR', 'welcome'],
+    ['fr-FR', 'en/welcome'],
   ])('opens the welcome page after installing with the browser language %s', (language, path) => {
     vi.spyOn(navigator, 'language', 'get').mockReturnValue(language);
     onInstalled({ reason: 'install' });

@@ -52,8 +52,9 @@ const NEW_DESIGN_MAJOR = 6;
 
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
-    // 막 설치해 저장된 언어가 없으므로 브라우저 언어를 따른다
-    const langPath = LANG_PATHS[navigator.language.split('-')[0]] ?? '';
+    // 막 설치해 저장된 언어가 없으므로 브라우저 언어를 따른다. 지원하지 않는 언어는 확장과 같이 영어로 연다
+    const language = navigator.language.split('-')[0];
+    const langPath = language === 'ko' ? '' : (LANG_PATHS[language] ?? LANG_PATHS.en);
     chrome.tabs.create({ url: `${BASE_URL}${langPath}welcome` });
   } else if (details.reason === 'update' && Number(details.previousVersion?.split('.')[0]) < NEW_DESIGN_MAJOR) {
     markDesignChoicePending();
