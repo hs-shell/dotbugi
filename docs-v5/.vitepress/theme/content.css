@@ -1,0 +1,216 @@
+/* 마크다운 본문과 홈·시작하기·업데이트 페이지의 구역 */
+.v5 .vp-doc {
+  font-size: 17px;
+}
+
+.v5 .vp-doc h1 {
+  margin: 0 0 24px;
+  padding-top: 22px;
+  border-top: 2px solid var(--v5-ink);
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.v5 .vp-doc h2 {
+  margin: 48px 0 14px;
+  padding-top: 24px;
+  border-top: 2px solid var(--v5-ink);
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+.v5 .vp-doc .custom-block,
+.v5 .vp-doc div[class*='language-'] {
+  border-radius: 0;
+}
+
+.v5 .vp-doc .v5-lead {
+  font-size: 19px;
+}
+
+.v5 .vp-doc .v5-button {
+  text-decoration: none;
+}
+
+.v5-section {
+  padding: 28px 0 56px;
+  border-top: 2px solid var(--v5-ink);
+}
+
+.v5-section:last-child {
+  padding-bottom: 16px;
+}
+
+.v5-lead + p + .v5-section,
+.v5 .vp-doc .v5-button + .v5-section {
+  margin-top: 40px;
+}
+
+.v5-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  align-content: start;
+  gap: 32px 56px;
+}
+
+.v5 .vp-doc .v5-section h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.v5 .vp-doc .v5-figure p {
+  margin: 0;
+}
+
+.v5 .vp-doc .v5-figure img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--v5-line);
+}
+
+.v5 .vp-doc .v5-figure-mascot,
+.v5 .vp-doc .v5-figure-list {
+  overflow: hidden;
+  background: #e6ecf6;
+}
+
+.v5-figure-mascot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 220px;
+}
+
+.v5 .vp-doc .v5-figure-mascot img {
+  width: 200px;
+  border: 0;
+}
+
+.v5-figure-list {
+  height: 400px;
+  padding: 32px 20px 0;
+}
+
+.v5 .vp-doc .v5-figure-list img {
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 22px;
+}
+
+.v5 .vp-doc .v5-note {
+  padding: 16px 18px;
+  background: #fff0a8;
+}
+
+.v5 .vp-doc .v5-note p {
+  margin: 0;
+}
+
+.v5 .vp-doc .v5-note a {
+  color: inherit;
+}
+
+.v5-faq details {
+  border-top: 1px solid var(--v5-line);
+}
+
+.v5-faq summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v5 .vp-doc .v5-faq p {
+  margin: 0 0 20px;
+}
+
+.v5-row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-top: 1px solid var(--v5-line);
+}
+
+.v5-badge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.v5-badge-done {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.v5-badge-watching {
+  border-color: #93c5fd;
+  background: linear-gradient(to right, #93c5fd 45%, #dbeafe 45%);
+  color: #1e40af;
+}
+
+.v5-badge-open {
+  border-color: #fcd34d;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.v5-badge-urgent {
+  border-color: #fca5a5;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.v5-badge-closed {
+  border-color: #7f1d1d;
+  background: #450a0a;
+  color: #fecaca;
+}
+
+.v5 .vp-doc .v5-release {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--v5-line);
+}
+
+.v5 .vp-doc .v5-release h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 22px;
+}
+
+.v5 .vp-doc .v5-release .v5-date {
+  margin: 4px 0 0;
+  color: #54585f;
+  font-size: 14px;
+}
+
+.v5 .vp-doc .v5-release ul {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .v5 .vp-doc h1 {
+    font-size: 34px;
+  }
+
+  .v5 .vp-doc .v5-release {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

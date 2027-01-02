@@ -17,6 +17,8 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
+    "docs:v5:dev": "vitepress dev docs-v5",
+    "docs:v5:build": "vitepress build docs-v5",
     "prepare": "husky"
   },
   "lint-staged": {

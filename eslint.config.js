@@ -5,7 +5,15 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'docs/.vitepress/cache', 'docs/.vitepress/dist'] },
+  {
+    ignores: [
+      'dist',
+      'docs/.vitepress/cache',
+      'docs/.vitepress/dist',
+      'docs-v5/.vitepress/cache',
+      'docs-v5/.vitepress/dist',
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

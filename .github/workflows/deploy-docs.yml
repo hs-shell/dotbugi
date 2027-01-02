@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'docs-v5/**'
   workflow_dispatch:
 
 # 워크플로 기본 권한은 읽기 전용으로 두고, 필요한 권한은 잡 단위로만 부여한다.
@@ -40,7 +41,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build with VitePress
-        run: npm run docs:build
+        run: |
+          npm run docs:build
+          npm run docs:v5:build
+          # v5 보관본은 /dotboogi/v5/ 로 서비스되므로 최신 문서 산출물 안에 넣어 함께 올린다
+          cp -R docs-v5/.vitepress/dist docs/.vitepress/dist/v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
