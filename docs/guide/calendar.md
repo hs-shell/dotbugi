@@ -25,6 +25,8 @@ title: Google 캘린더 연동
 
 ⋯ 메뉴의 **캘린더 동기화**를 누르면 할 일이 Google 캘린더에 추가됩니다.
 
+마감일이 없는 할 일은 추가되지 않습니다.
+
 <MenuDrawing target="sync" />
 
 </div>

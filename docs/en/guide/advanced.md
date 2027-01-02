@@ -67,9 +67,24 @@ Save lectures as MP4 files. Encrypted videos cannot be saved.
 - **Right-click** a weekly lecture on the dashboard and select Download all. Choose a folder once and the videos are saved one after another.
 - To save a single video, open the weekly lecture and right-click the video.
 - On a course page, click the download tag next to the status tag.
+- On a course page, the Download all button at the right end of a week title saves the lectures and materials of that week in one folder. It appears only for weeks with two or more lectures and materials in total.
 - Keep the LMS page open until the download finishes.
 
 <DashboardDrawing view="download" label="The Download all menu opened by right-clicking a weekly lecture" />
+
+</div>
+</div>
+
+<div class="guide-row">
+
+## Downloading materials
+
+<div class="guide-body">
+
+The button next to the course name on a course page saves all materials of the course. Choose a folder once and the files are saved one after another.
+
+- View-only files, external links and files inside folders are not saved.
+- Click the button again during the download to cancel.
 
 </div>
 </div>
@@ -129,6 +144,17 @@ Turn on **Hide LMS popups** in Settings to hide the notice popups on the LMS mai
 
 <div class="guide-row">
 
+## Attendance
+
+<div class="guide-body">
+
+Click **Show attendance** on the LMS main page to see the number of absences next to each course that has any. Click again or leave the page to hide it.
+
+</div>
+</div>
+
+<div class="guide-row">
+
 ## Tags on course pages
 
 <div class="guide-body">
@@ -155,7 +181,8 @@ On a course page, the status appears next to each activity name.
 
 - Lectures already marked as attended are skipped.
 - A partly watched lecture resumes where you left off.
-- Drag lectures in the list to change the order.
+- Drag lectures in the list to change the order. You are told if some lectures would be skipped.
+- Drag the right or bottom edge of the player window to resize it.
 - Playback starts muted. Turn the sound on with the speaker button or the volume slider.
 - Mute turns off the sound of the whole browser tab.
 - During playback, the time when all lectures will finish is shown.
@@ -173,6 +200,10 @@ On a course page, the status appears next to each activity name.
 The data refreshes automatically every hour. To refresh now, click Refresh at the top of the dashboard.
 
 <RefreshDrawing />
+
+- While refreshing, you see how many courses have been read, and you can cancel.
+- If you cancel an automatic refresh, it runs again in an hour.
+- To pause it for today or turn it off, use **Auto refresh** in the settings.
 
 </div>
 </div>

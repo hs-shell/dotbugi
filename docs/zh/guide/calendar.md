@@ -25,6 +25,8 @@ title: Google 日历同步
 
 点击 ⋯ 菜单中的 **同步日历**，任务就会添加到 Google 日历。
 
+无期限的任务不会添加。
+
 <MenuDrawing target="sync" />
 
 </div>

@@ -25,6 +25,8 @@ title: Google カレンダー連携
 
 ⋯ メニューの **カレンダー同期** を押すと、タスクが Google カレンダーに追加されます。
 
+期限なしのタスクは追加されません。
+
 <MenuDrawing target="sync" />
 
 </div>
