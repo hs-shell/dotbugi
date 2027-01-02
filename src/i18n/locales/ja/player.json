@@ -7,7 +7,57 @@
   "startWatching": "受講開始",
   "lectureList": "講義リスト",
   "noVideos": "受講する映像がありません",
-  "refreshPrompt": "Dotbugiをクリックして講義を更新してください",
-  "appIcon": "Dotbugiアイコン",
-  "appName": "Dotbugi 🔎"
+  "refreshPrompt": "Dotboogiをクリックして講義を更新してください",
+  "appIcon": "Dotboogiアイコン",
+  "appName": "Dotboogi 🔎",
+  "endAt": "{{time}} 完了",
+  "startHint": "受講開始を押すとここで再生されます",
+  "volume": "音量",
+  "mute": "ミュート",
+  "unmute": "ミュート解除",
+  "enterFullscreen": "全画面",
+  "exitFullscreen": "全画面を終了",
+  "fullscreenRefused": "全画面にできません",
+  "foldList": "講義リストを閉じる",
+  "unfoldList": "講義リストを開く",
+  "dragHint": "ドラッグして並べ替え",
+  "totalLeft": "全体で残り{{left}}",
+  "hoursMinutes": "{{hours}}時間{{minutes}}分",
+  "minutesOnly": "{{minutes}}分",
+  "progress": "再生位置",
+  "button": {
+    "name": "Dotboogiプレーヤー",
+    "playing": "再生中",
+    "count": "{{count}}件",
+    "shortIdle": "講義",
+    "shortPlaying": "再生"
+  },
+  "empty": {
+    "hint": "現在の期間に残っている講義はありません",
+    "open": "映像が表示されませんか？",
+    "fold": "案内を閉じる",
+    "refresh": "それでも表示されない場合は更新してください",
+    "course": {
+      "title": "科目を表示していますか？",
+      "action": "LMSメインの科目の横にある「表示」をオンにしてください",
+      "example": "データ構造"
+    },
+    "hidden": {
+      "title": "講義を非表示にしていませんか？",
+      "action": "Dotboogiの設定で「再表示」を押してください",
+      "example": "第7週の講義"
+    },
+    "undated": {
+      "title": "期限なしの講義ですか？",
+      "action": "Dotboogiのフィルターで期限なしの講義をオンにしてください"
+    },
+    "refreshing": "更新しています",
+    "refreshed": "更新しましたが、残っている講義はありません",
+    "refreshFailed": "更新できませんでした。もう一度押してください",
+    "noCourse": "表示中の科目がありません。まず1を確認してください"
+  },
+  "skipped": {
+    "message": "再生中の講義より上にある{{count}}件は再生されません",
+    "playNext": "この講義の次に再生"
+  }
 }

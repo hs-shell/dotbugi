@@ -1,5 +1,29 @@
 # Update Log
 
+## v6.0.0
+
+- Redesigned the dashboard, video player and course pages. The previous design is still available in the settings
+- Added a list ordered by due date, a week view and filters
+- Added a setting to keep the dashboard in Chrome's side panel
+- Partly watched videos now show how much was watched
+- New tasks are marked NEW, and the toolbar icon shows how many tasks are left
+- Right-click a weekly lecture to download all of its videos
+- Download all materials of a course from the course page
+- Download all lectures and materials of a week from the course page
+- Added a setting to show lectures with no due date
+- Added course notices from the last 7 days above the list
+- Added a setting to hide the notice popups on the LMS main page
+- Added a button on the LMS main page that shows absences per course
+- Refreshing now shows its progress and can be cancelled or paused for the day
+- The player window can be resized, and shows a guide when there is nothing to play
+- Added a way to delete all Google Calendar events added by Dotboogi, and fixed events being added twice
+- Fixed the player stopping early or skipping videos
+- Fixed new courses being turned off when the semester changes
+
+## v5.4.2
+
+- Fixed a failed refresh being shown as complete
+
 ## v5.4.1
 
 - Fixed only one video lecture being shown when several have the same title

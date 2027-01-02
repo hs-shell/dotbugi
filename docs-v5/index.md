@@ -6,7 +6,7 @@ head:
     - |
       if (!sessionStorage.getItem('lang-redirected-v5')) {
         const lang = navigator.language?.toLowerCase() || '';
-        const base = '/dotbugi/v5/';
+        const base = '/dotboogi/v5/';
         const map = { en: 'en/', ja: 'ja/', zh: 'zh/' };
         const match = Object.entries(map).find(([k]) => lang.startsWith(k));
         if (match) {

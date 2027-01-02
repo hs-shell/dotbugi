@@ -91,3 +91,22 @@ describe('fetchHtml 재시도', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('fetchHtml login screen', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('rejects a login form answered with 200, without retrying', async () => {
+    const fetchMock = vi.fn(async () => new Response('<form id="login"><input type="password"></form>'));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(fetchHtml('/course/view.php?id=1')).rejects.toThrow('HTTP 3xx');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('accepts a password field outside a login form', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('<div><input type="password"></div>'))
+    );
+    await expect(fetchHtml('/course/view.php?id=1')).resolves.toBeDefined();
+  });
+});

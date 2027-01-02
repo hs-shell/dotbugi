@@ -1,0 +1,172 @@
+{
+  "view": {
+    "label": "View",
+    "list": "List",
+    "week": "Week"
+  },
+  "header": {
+    "search": "Search",
+    "searchPlaceholder": "Course or title",
+    "filter": "Filter",
+    "refresh": "Refresh",
+    "more": "More",
+    "sync": "Sync calendar",
+    "settings": "Settings"
+  },
+  "filter": {
+    "applied": "Applied filters",
+    "remove": "Remove filter {{name}}",
+    "course": "Course",
+    "due": "Due",
+    "status": "Status",
+    "dated": "Has due date",
+    "undated": "No due date",
+    "todo": "To do",
+    "done": "Done"
+  },
+  "announcements": {
+    "count": "Notices {{count}}",
+    "period": "Last 7 days"
+  },
+  "undated": {
+    "count": "Videos with no due date: {{count}}",
+    "show": "Show",
+    "hide": "Hide",
+    "group": "Show"
+  },
+  "tabs": {
+    "label": "Type",
+    "all": "All",
+    "vod": "Videos",
+    "assign": "Assignments",
+    "quiz": "Quizzes"
+  },
+  "kind": {
+    "vod": "Video",
+    "assign": "Assignment",
+    "quiz": "Quiz"
+  },
+  "mark": {
+    "vod": "V",
+    "assign": "A",
+    "quiz": "Q"
+  },
+  "group": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "dayAfter": "In 2 days",
+    "inDays": "In {{count}} days",
+    "later": "In 7+ days",
+    "undated": "No due date",
+    "expired": "Past due"
+  },
+  "row": {
+    "daysLeft": "{{count}}d left",
+    "noTime": "None",
+    "submitted": "Submitted",
+    "attended": "Attended",
+    "unwatched": "Unwatched",
+    "undated": "No due date",
+    "expired": "Closed"
+  },
+  "list": {
+    "noMatch": "No matching tasks",
+    "allDone": "All done!",
+    "allDoneDesc": "No videos, assignments or quizzes left",
+    "mascot": "Dotboogi, a character with a magnifying glass face"
+  },
+  "done": {
+    "title": "Done",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "expand": "Show",
+    "collapse": "Hide",
+    "close": "Close done list"
+  },
+  "week": {
+    "thisWeek": "This week",
+    "nextWeek": "Next week",
+    "weeksLater": "In {{count}} weeks",
+    "later": "Later",
+    "goPrev": "Go to the previous week",
+    "goNext": "Go to the next week",
+    "nothingDue": "Nothing due",
+    "noItems": "nothing"
+  },
+  "download": {
+    "running": "Downloading",
+    "cancel": "Cancel"
+  },
+  "hide": {
+    "hidden": "Task hidden",
+    "undo": "Undo"
+  },
+  "designChoice": {
+    "label": "Choose a Dotboogi design",
+    "title": "Choose your Dotboogi design",
+    "description": "You can change it anytime in Settings.",
+    "classicPreview": "Previous design preview",
+    "newPreview": "New design preview",
+    "changes": "What changed?",
+    "popupsTitle": "Hide popups too?",
+    "popupsDescription": "Hides the notice popups on the main page.",
+    "popupsNote": "You may miss important notices. You can change it anytime in Settings.",
+    "popupsKeep": "Keep",
+    "popupsHide": "Hide"
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back to tasks",
+    "design": "Design",
+    "newDesign": "New design",
+    "classicDesign": "Previous design",
+    "designNote": "Applies to both the dashboard and the video player",
+    "place": "Dashboard location",
+    "placePage": "On the LMS page",
+    "placeSide": "Side panel",
+    "placeNote": "The side panel stays open across pages",
+    "useNew": "Use the new design",
+    "showAnnouncements": "Show notices",
+    "hidePopups": "Hide LMS popups",
+    "hidePopupsNote": "You may miss important notices",
+    "calendar": "Google Calendar",
+    "show": "Show again",
+    "kakao": "KakaoTalk open chat",
+    "newTab": "New tab",
+    "email": "Email",
+    "zip": "ZIP file",
+    "saved": "Saved",
+    "starTitle": "Our fee is\njust one star",
+    "starAction": "Star us on GitHub"
+  },
+  "trigger": {
+    "open": "Open Dotboogi",
+    "openWithCount": "Open Dotboogi, {{count}} to do",
+    "close": "Close Dotboogi",
+    "count": "{{count}}",
+    "done": "Done"
+  },
+  "courseToggle": {
+    "show": "Show",
+    "aria": "Show {{course}}"
+  },
+  "calendarDelete": {
+    "title": "Delete all added events",
+    "failed": "Check failed · Try again",
+    "marked": "Events added by Dotboogi: {{count}}",
+    "markedDesc": "Deletes them from Google Calendar",
+    "older": "Needs checking: {{count}}",
+    "olderDesc": "Title, time and color match a task. Leave unticked if you made the event yourself.",
+    "note": "You can add remaining tasks again with calendar sync.",
+    "confirm": "Delete {{count}}"
+  },
+  "handle": {
+    "open": "Open",
+    "close": "Close"
+  },
+  "panel": {
+    "loginTitle": "Login required",
+    "loginDesc": "Your tasks then appear here automatically",
+    "openLms": "Open LMS"
+  }
+}

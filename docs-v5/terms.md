@@ -1,7 +1,7 @@
 # HSU 돋부기 이용약관
 
 ::: info
-[**돋부기**](https://github.com/hs-shell/dotbugi) 이용약관
+[**돋부기**](https://github.com/hs-shell/dotboogi) 이용약관
 :::
 
 **시행일:** 2026/05/13
@@ -48,7 +48,7 @@
 
 ## 8. 라이선스
 
-본 확장 프로그램의 소스 코드 라이선스는 [GitHub 저장소](https://github.com/hs-shell/dotbugi)의 LICENSE 파일을 따릅니다.
+본 확장 프로그램의 소스 코드 라이선스는 [GitHub 저장소](https://github.com/hs-shell/dotboogi)의 LICENSE 파일을 따릅니다.
 
 ## 9. 준거법 및 분쟁 해결
 

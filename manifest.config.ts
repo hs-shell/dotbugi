@@ -61,16 +61,23 @@ export function createManifest(mode?: string): ManifestV3Export {
     content_scripts: [
       {
         matches: ['https://learn.hansung.ac.kr/**'],
+        js: ['src/hidePopups.ts'],
+        run_at: 'document_start',
+      },
+      {
+        matches: ['https://learn.hansung.ac.kr/**'],
         js: ['src/popover/index.tsx'],
       },
     ],
     web_accessible_resources: [
       {
-        resources: ['assets/*', 'assets/*.css', '*.webp', '*.png', '*.jpg', '*.jpeg', '*.gif'],
+        resources: ['assets/*', 'assets/*.css', '*.webp', '*.png', '*.jpg', '*.jpeg', '*.gif', '*.woff2'],
         matches: ['*://*/*'],
       },
     ],
-    permissions: ['storage', 'identity'],
+    // sidePanel 이 없는 브라우저는 무시하므로 minimum_chrome_version 은 두지 않는다
+    permissions: ['storage', 'identity', 'sidePanel', 'alarms'],
+    side_panel: { default_path: 'src/sidepanel/index.html' },
     host_permissions: ['https://*/*', 'http://*/*'],
     oauth2: {
       client_id: clientId,

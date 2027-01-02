@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress';
 
 import { releaseDates } from './releaseDates';
 
-const BASE = '/dotbugi/v5/';
+const BASE = '/dotboogi/v5/';
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&family=IBM+Plex+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap';
 
@@ -42,7 +42,7 @@ function localeTheme(prefix: string, text: LocaleText) {
     ],
     // v6 와 v5 는 서로 다른 빌드라 base 바깥의 절대 경로를 그대로 쓴다
     versions: [
-      { text: next, href: '/dotbugi/' },
+      { text: next, href: '/dotboogi/' },
       { text: current, href: BASE, current: true },
     ],
     labels: text.labels,

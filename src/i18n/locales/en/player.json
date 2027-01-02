@@ -7,7 +7,57 @@
   "startWatching": "Start",
   "lectureList": "Lecture List",
   "noVideos": "No videos to watch",
-  "refreshPrompt": "Click Dotbugi to refresh lectures",
-  "appIcon": "Dotbugi Icon",
-  "appName": "Dotbugi 🔎"
+  "refreshPrompt": "Click Dotboogi to refresh lectures",
+  "appIcon": "Dotboogi Icon",
+  "appName": "Dotboogi 🔎",
+  "endAt": "Done at {{time}}",
+  "startHint": "Press Start to play the video here",
+  "volume": "Volume",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "enterFullscreen": "Full screen",
+  "exitFullscreen": "Exit full screen",
+  "fullscreenRefused": "Could not switch to full screen",
+  "foldList": "Collapse lecture list",
+  "unfoldList": "Expand lecture list",
+  "dragHint": "Drag to reorder",
+  "totalLeft": "{{left}} left in total",
+  "hoursMinutes": "{{hours}} h {{minutes}} min",
+  "minutesOnly": "{{minutes}} min",
+  "progress": "Playback position",
+  "button": {
+    "name": "Dotboogi Player",
+    "playing": "Playing",
+    "count": "{{count}}",
+    "shortIdle": "Videos",
+    "shortPlaying": "Playing"
+  },
+  "empty": {
+    "hint": "No lectures left for the current period",
+    "open": "Missing a video?",
+    "fold": "Hide help",
+    "refresh": "Still missing? Try refreshing",
+    "course": {
+      "title": "Is the course shown?",
+      "action": "Turn on Show next to the course on the LMS main page",
+      "example": "Algorithms"
+    },
+    "hidden": {
+      "title": "Did you hide the lecture?",
+      "action": "Press Show again in the Dotboogi settings",
+      "example": "Week 7"
+    },
+    "undated": {
+      "title": "Does it have no due date?",
+      "action": "Turn on videos with no due date in the Dotboogi filter"
+    },
+    "refreshing": "Refreshing",
+    "refreshed": "Refreshed, but no lectures are left",
+    "refreshFailed": "Could not refresh. Please try again",
+    "noCourse": "No course is shown. Check step 1 first"
+  },
+  "skipped": {
+    "message": "Lectures above the current one are skipped: {{count}}",
+    "playNext": "Play them next"
+  }
 }
