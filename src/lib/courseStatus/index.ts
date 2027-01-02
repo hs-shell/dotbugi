@@ -1,11 +1,15 @@
-import { CourseBase, Quiz } from '@/types';
+import { CourseBase, Quiz, ScrapeKind } from '@/types';
 import { scrapeCourseData } from '@/lib/fetchCourseData';
-import { mergeVodWithAttendance, mergeDueDateItems } from '@/lib/transformCourseData';
+import { mergeVodWithAttendance, mergeDueDateItems, withCourse } from '@/lib/transformCourseData';
+import { storeAnnouncements } from '@/lib/announcements';
+import { storeAbsences } from '@/lib/absences';
 import { logger } from '@/lib/logger';
 import { abortOnLeave } from '@/lib/abortOnLeave';
-import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
+import { loadAutoRefresh, loadOffHidden } from '@/lib/autoRefreshSetting';
+import { isNewDesign } from '@/lib/pageDesign';
 import { renderAutoRefreshBanner } from '@/lib/autoRefreshBanner';
 import { getLastRequestTime } from '@/lib/cache';
+import { startRefreshRecord } from '@/lib/refreshRecorder';
 
 import {
   load,
@@ -21,6 +25,8 @@ import { injectBadgesIntoDOM } from './badge';
 import { highlightCurrentWeek } from './currentWeek';
 import { showStatusBar, hideStatusBar } from './statusBar';
 import { injectDownloadButtons } from './injectDownloadButtons';
+import { injectMaterialButton } from './materialButton';
+import { injectWeekButtons } from './weekButton';
 
 // Course info from DOM
 
@@ -37,16 +43,20 @@ function parseCourseInfoFromDOM(courseId: string): CourseBase {
 
 type FetchState = 'loading' | 'success' | 'error' | 'aborted';
 
-/** 자동 새로고침이 켜져 있을 때의 진행 표시 — 잠깐 떴다 사라지는 상태 바 */
-const reportToStatusBar = (state: FetchState) => (state === 'aborted' ? hideStatusBar() : showStatusBar(state));
-
 async function fetchAndInject(
   courseId: string,
   course: CourseBase,
   isTracked: boolean,
   isCommunity: boolean,
-  report: (state: FetchState) => void = reportToStatusBar
+  report?: (state: FetchState) => void
 ) {
+  // 자동 새로고침이 켜져 있을 때의 진행 표시 — 잠깐 떴다 사라지는 상태 바
+  report ??= (state) => {
+    if (state === 'aborted') return hideStatusBar();
+    if (state !== 'error') return showStatusBar(state);
+    // 새 디자인의 실패 배너에 있는 다시 시도
+    showStatusBar(state, () => fetchAndInject(courseId, course, isTracked, isCommunity));
+  };
   report('loading');
   const { signal, dispose } = abortOnLeave();
 
@@ -55,16 +65,32 @@ async function fetchAndInject(
     load<Quiz[]>('quiz').then((all) => (all ?? []).filter((q) => q.courseId === courseId)),
   ]);
 
+  const record = startRefreshRecord('coursePage');
   try {
     const scraped = await scrapeCourseData(courseId, cachedQuizzes, isCommunity, signal);
-    const newVods = mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray);
-    const newAssigns = mergeDueDateItems(course, scraped.assignDataArray);
-    const newQuizzes = mergeDueDateItems(course, scraped.quizDataArray);
+    // 이전 데이터는 조회 뒤에 읽는다. 조회 중 다른 탭이 저장한 값을 옛 값으로 덮지 않기 위해
+    const all = isTracked ? await loadAllData() : null;
+    const previous = all ?? loadSessionCourseData(courseId);
+    record.add(course, scraped, { vod: previous?.vods, assign: previous?.assigns, quiz: previous?.quizzes });
+    // 읽기에 실패한 종류는 빈 값으로 오므로, 저장과 배지 모두 이전 데이터를 쓴다
+    const keepFailed = <T extends { courseId: string }>(kind: ScrapeKind, fresh: T[], old: T[] = []) =>
+      scraped.failed.includes(kind) ? old.filter((item) => item.courseId === courseId) : fresh;
 
-    if (isTracked) {
+    const newVods = keepFailed(
+      'vod',
+      mergeVodWithAttendance(course, scraped.vodDataArray, scraped.vodAttendanceArray),
+      previous?.vods
+    );
+    const newAssigns = keepFailed('assign', mergeDueDateItems(course, scraped.assignDataArray), previous?.assigns);
+    const newQuizzes = keepFailed('quiz', mergeDueDateItems(course, scraped.quizDataArray), previous?.quizzes);
+
+    if (all) {
       // 트래킹 강좌: chrome.storage에 영구 저장
-      const all = await loadAllData();
       saveCourseData(courseId, newVods, newAssigns, newQuizzes, all);
+      if (!scraped.failed.includes('announcement')) {
+        storeAnnouncements(withCourse(course, scraped.announcementArray), new Set([courseId]));
+      }
+      storeAbsences([{ ...scraped, courseId }]);
     } else {
       // 비트래킹 강좌: sessionStorage에 임시 캐시 (탭 닫으면 소멸)
       saveSessionCourseData(courseId, newVods, newAssigns, newQuizzes);
@@ -73,13 +99,16 @@ async function fetchAndInject(
     injectBadgesIntoDOM(newVods, newAssigns, newQuizzes, new Set(hiddenUrls ?? []));
     setFetchCache(courseId);
     report('success');
+    record.finish();
   } catch (error) {
     // 페이지 이동으로 중단: 아무것도 저장하지 않았으므로 이미 표시한 저장 데이터가 그대로 이전 상태다
     if (signal.aborted) {
+      record.abort();
       report('aborted');
       return;
     }
-    logger.course.error('강의 데이터 로드 오류:', error);
+    logger.course.error(`course:${courseId}`, '강의 데이터 로드 오류:', error);
+    record.fail(error);
     report('error');
   } finally {
     dispose();
@@ -87,8 +116,9 @@ async function fetchAndInject(
 }
 
 /** 자동 새로고침 꺼짐: 상단 배너를 띄우고, 배너의 새로고침 링크로만 조회한다 */
-function showManualRefreshBanner(courseId: string, isTracked: boolean, isCommunity: boolean) {
-  let lastRefreshed = getLastRequestTime();
+async function showManualRefreshBanner(courseId: string, isTracked: boolean, isCommunity: boolean) {
+  if (isNewDesign() && (await loadOffHidden())) return;
+  let lastRefreshed = await getLastRequestTime();
 
   const refresh = () =>
     fetchAndInject(courseId, parseCourseInfoFromDOM(courseId), isTracked, isCommunity, (state) => {
@@ -107,7 +137,10 @@ export async function injectCourseStatus() {
   const courseId = match[1];
 
   highlightCurrentWeek();
-  injectDownloadButtons(parseCourseInfoFromDOM(courseId).courseTitle);
+  const { courseTitle } = parseCourseInfoFromDOM(courseId);
+  injectDownloadButtons(courseTitle);
+  injectWeekButtons(courseTitle);
+  injectMaterialButton();
 
   const [trackedIds, communityIds, autoRefresh] = await Promise.all([
     load<string[]>('trackedCourseIds'),
@@ -150,7 +183,7 @@ export async function injectCourseStatus() {
       const hiddenUrls = await load<string[]>('hiddenTaskUrls');
       injectBadgesIntoDOM(cached.vods, cached.assigns, cached.quizzes, new Set(hiddenUrls ?? []));
     }
-    showManualRefreshBanner(courseId, isTracked, isCommunity);
+    await showManualRefreshBanner(courseId, isTracked, isCommunity);
     return;
   }
 

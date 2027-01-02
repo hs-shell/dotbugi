@@ -19,7 +19,7 @@ gh issue view <number> --repo hs-shell/dotboogi --json number,title,body,labels,
 Start from the symptom and dig into the related code.
 
 1. **Find the location**: first narrow down related files with `hedwig-cg search "<English keywords>"` (query in English). Open the seed `file:line` with `Read`, and confirm specific symbols with `Grep`.
-   - Area hints: LMS parsing (VOD/attendance/assignments/quizzes) → shared package `@dotbugi/lms-parser` (hs-shell/dotbugi-lms-parser — fixes go to that repository), injection and aggregation → `src/lib/fetchCourseData.ts`·`fetchHtml.ts`·`useCourseData.tsx`, duplicates → key generators (`makeVodKey`, etc.), UI → `src/popover/`.
+   - Area hints: LMS parsing (VOD/attendance/assignments/quizzes) → shared package `@dotboogi/parser` (hs-shell/dotboogi-parser — fixes go to that repository), injection and aggregation → `src/lib/fetchCourseData.ts`·`fetchHtml.ts`·`useCourseData.tsx`, duplicates → key generators (`makeVodKey`, etc.), UI → `src/popover/`.
 2. **Cause hypothesis**: form a hypothesis about which code path produces the symptom and verify it against the code. For LMS HTML parsing problems, look at the package's selectors/keywords (`lmsKeywords`) and parsing logic.
 3. **Validity/duplicates**: whether it is reproducible, whether there is enough information, whether it is a duplicate — `gh issue list --repo hs-shell/dotboogi --search "<keyword>" --state all`.
 

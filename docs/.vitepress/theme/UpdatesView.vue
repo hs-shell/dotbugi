@@ -4,7 +4,6 @@ import { computed } from 'vue';
 import { data } from './changelog.data';
 import { formatDate } from './formatDate';
 import { LANGUAGES } from './paths';
-import { RELEASE_DATES } from './releaseDates';
 import { siteMessages } from './siteMessages';
 import { useSiteLang } from './useSiteLang';
 
@@ -33,8 +32,8 @@ const latest = computed(() => releases.value[0]);
       <section v-for="release in releases" :key="release.version">
         <div>
           <h3 :id="release.version">{{ release.version }}</h3>
-          <time v-if="RELEASE_DATES[release.version]" :datetime="RELEASE_DATES[release.version]">
-            {{ formatDate(RELEASE_DATES[release.version], siteLang) }}
+          <time v-if="release.date" :datetime="release.date">
+            {{ formatDate(release.date, siteLang) }}
           </time>
         </div>
         <ul>

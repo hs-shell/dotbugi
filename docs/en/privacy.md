@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-effective: 2025/03/08
+effective: 2027/01/02
 ---
 
 <div class="guide-row">

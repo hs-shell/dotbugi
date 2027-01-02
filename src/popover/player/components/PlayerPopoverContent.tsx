@@ -1,14 +1,30 @@
 import { PopoverContent } from '@radix-ui/react-popover';
-import PlayerIframe from './PlayerIframe';
-import type { Vod } from '@/types';
-import { Dispatch, SetStateAction, useCallback, useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
-
-import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
-import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import SortableItem from './SortableItem';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useDesignSetting } from '@/hooks/useDesignSetting';
 import { isLmsUrl } from '@/lib/lmsUrl';
+import { playerSizeStyle } from '@/lib/playerSize';
+import { playbackTimes } from '@/lib/playTime';
+import { refreshAttendanceLater } from '@/lib/refreshAttendance';
+import type { Vod } from '@/types';
+
+import { useFullscreen } from '../hooks/useFullscreen';
+import { useNow } from '../hooks/useNow';
+import { usePlayerSize } from '../hooks/usePlayerSize';
+import { usePlayerSound } from '../hooks/usePlayerSound';
+import { usePlaylist } from '../hooks/usePlaylist';
+import { useVideoControl } from '../hooks/useVideoControl';
+import EmptyPlayer from '../new/EmptyPlayer';
+import LectureList from '../new/LectureList';
+import LectureRail from '../new/LectureRail';
+import ListPane from '../new/ListPane';
+import PlayerControls from '../new/PlayerControls';
+import ResizeHandles from '../new/ResizeHandles';
+import StageMessage from '../new/StageMessage';
+import ClassicSidebar from './ClassicSidebar';
+import ClassicStageOverlay from './ClassicStageOverlay';
+import PlayerIframe from './PlayerIframe';
 
 interface PlayerPopoverContentProps {
   isPopoverOpen: boolean;
@@ -16,7 +32,13 @@ interface PlayerPopoverContentProps {
   setIsPlaying: Dispatch<SetStateAction<boolean>>;
   vods: Vod[];
   setVods: Dispatch<SetStateAction<Vod[]>>;
+  /** 지금 순번과 그 영상의 진행률 (메뉴 버튼 표시용) */
+  onProgress: (progress: { index: number; percent: number }) => void;
 }
+
+const WIDTH = 'clamp(400px, 85vw, 900px)';
+const HEIGHT = 'clamp(400px, 80vh, 700px)';
+const EMPTY_WIDTH = 'min(440px, max(360px, var(--radix-popover-content-available-width)))';
 
 export default function PlayerPopoverContent({
   isPopoverOpen,
@@ -24,89 +46,54 @@ export default function PlayerPopoverContent({
   setIsPlaying,
   vods,
   setVods,
+  onProgress,
 }: PlayerPopoverContentProps) {
-  const { t } = useTranslation('player');
-  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
-  // 예상 종료 시각의 기준 시각. 렌더 중 현재 시각을 읽지 않도록 재생 시작·영상 전환 시점에 기록한다.
-  const [playbackBaseTime, setPlaybackBaseTime] = useState(0);
-  const [isDone, setIsDone] = useState(false);
-  const [isHover, setIsHover] = useState(false);
+  const { t, i18n } = useTranslation('player');
+  const design = useDesignSetting();
+  const isNew = design === 'new';
+  const playlist = usePlaylist({ vods, setVods, isPlaying, setIsPlaying });
+  const { currentVideoIndex, isDone } = playlist;
+  const [isListOpen, setIsListOpen] = useState(true);
+  const { size, resize, saveSize } = usePlayerSize();
+  const sound = usePlayerSound(isPlaying, isNew);
+  const { setFrame, isFull, isRefused: isFullRefused, toggle: toggleFull, exit } = useFullscreen();
+  const now = useNow();
 
-  const parseTimeToSeconds = (timeStr: string): number => {
-    const parts = timeStr.split(':');
-    if (parts.length === 2) {
-      const [minutes, seconds] = parts.map(Number);
-      return minutes * 60 + seconds;
-    }
-    return 0;
-  };
-
-  const remainingDurationSeconds = useMemo(() => {
-    return vods.slice(currentVideoIndex).reduce((sum, vod) => sum + parseTimeToSeconds(vod.length), 0);
-  }, [vods, currentVideoIndex]);
-
-  const formatExpectedEndTime = (seconds: number): string => {
-    const endTime = new Date(playbackBaseTime + seconds * 1000);
-    const month = endTime.getMonth() + 1;
-    const date = endTime.getDate();
-    const hours = endTime.getHours();
-    const minutes = endTime.getMinutes().toString().padStart(2, '0');
-    return `${month}/${date} ${hours}:${minutes}`;
-  };
-
-  const onNextVideo = useCallback(() => {
-    if (currentVideoIndex + 1 >= vods.length) {
-      // 마지막 영상: LMS 수강기록 전송(30초 간격)을 위해 60초 대기 후 종료
-      setTimeout(() => {
-        setIsPlaying(false);
-        setIsDone(true);
-      }, 60_000);
-      return;
-    }
-
-    setCurrentVideoIndex((prev) => (prev + 1) % vods.length);
-    setPlaybackBaseTime(Date.now());
-  }, [vods, currentVideoIndex, setIsPlaying]);
-
-  const selectVideo: Dispatch<SetStateAction<number>> = (index) => {
-    setCurrentVideoIndex(index);
-    setPlaybackBaseTime(Date.now());
-  };
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        delay: 100,
-        tolerance: 5,
-      },
-    })
-  );
-
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event;
-    if (!over) return;
-    if (active.id !== over.id) {
-      const oldIndex = vods.findIndex((v) => `${v.week}-${v.title}` === active.id);
-      const newIndex = vods.findIndex((v) => `${v.week}-${v.title}` === over.id);
-      setVods((items) => arrayMove(items, oldIndex, newIndex));
-      // 재정렬로 지금 순번의 영상이 바뀌면 예상 종료 시각의 기준도 새 영상 시작으로 옮긴다
-      const moved = arrayMove(vods, oldIndex, newIndex);
-      if (isPlaying && moved[currentVideoIndex] !== vods[currentVideoIndex]) setPlaybackBaseTime(Date.now());
-    }
-  };
-
-  const autoPlayText =
-    isHover && isPlaying
-      ? t('stopWatching')
-      : isPlaying
-        ? t('expectedEnd', { time: formatExpectedEndTime(remainingDurationSeconds) })
-        : isDone
-          ? t('doneWatching')
-          : t('startWatching');
+  // 닫힌 팝오버는 visibility 로 숨으므로 전체화면인 채로 닫히면 검은 화면만 남는다
+  useEffect(() => {
+    if (isFull && !isPopoverOpen) exit();
+  }, [isFull, isPopoverOpen, exit]);
 
   // 목록 단계에서도 거르지만 iframe 은 페이지 안에 다른 출처를 띄우므로 src 를 넣기 직전에 한 번 더 막는다
   const currentSrc = vods[currentVideoIndex]?.url.replace('view', 'viewer');
   const videoSrc = isLmsUrl(currentSrc) ? currentSrc : '';
+  const handleVideoEnd = () => {
+    refreshAttendanceLater(vods[currentVideoIndex]);
+    playlist.onNextVideo();
+  };
+  const { setIframeRef, time } = useVideoControl(isPlaying, handleVideoEnd, sound.videoVolume, videoSrc);
+
+  const hasVideoInfo = isPlaying && time.duration > 0;
+  const position = hasVideoInfo ? time.current : 0;
+  const times = playbackTimes(
+    vods.map((vod) => vod.length),
+    currentVideoIndex,
+    position,
+    hasVideoInfo ? time.duration : 0
+  );
+
+  // 1% 단위로만 올려 불필요한 렌더를 줄인다
+  const percent = times.length > 0 ? Math.min(100, Math.floor((position / times.length) * 100)) : 0;
+  useEffect(() => {
+    onProgress({ index: currentVideoIndex, percent });
+  }, [currentVideoIndex, percent, onProgress]);
+
+  // CJK 는 keep-all 이면 띄어쓰기가 없는 문장이 줄바꿈되지 않아 한국어에만 쓴다
+  const newFrame = `dotbugi-new flex w-full flex-col overflow-hidden bg-white text-left text-[14px] leading-[1.4] text-[#26211c] tabular-nums [color-scheme:light] ${
+    i18n.language === 'ko' ? '[word-break:keep-all]' : ''
+  } ${vods.length > 0 ? 'h-full' : 'max-h-[inherit]'} ${isFull ? '' : 'rounded-[16px] shadow-2xl shadow-zinc-700'}`;
+  const classicFrame =
+    'bg-white rounded-3xl border-none shadow-2xl shadow-zinc-700 w-full h-full flex flex-col p-6 gap-4';
 
   return (
     <PopoverContent
@@ -115,88 +102,127 @@ export default function PlayerPopoverContent({
       forceMount
       data-player-popover
       // 닫혀도 재생이 이어지게 항상 마운트한다. display 대신 visibility 로 숨겨야 페이드가 되고 위치도 다시 계산되지 않는다
-      className={`p-0 transition-[opacity,visibility] border-none bg-transparent ${
-        isPopoverOpen ? 'opacity-100 visible pointer-events-auto -z-50' : 'opacity-0 invisible pointer-events-none z-50'
+      className={`p-0 transition-[opacity,visibility] motion-reduce:transition-none border-none bg-transparent ${
+        isPopoverOpen
+          ? 'opacity-100 visible pointer-events-auto -z-50'
+          : 'opacity-0 invisible pointer-events-none z-[1001]'
       }`}
-      style={{
-        width: 'clamp(400px, 85vw, 900px)',
-        height: 'clamp(400px, 80vh, 700px)',
-      }}
+      style={
+        !isNew
+          ? { width: WIDTH, height: HEIGHT }
+          : vods.length > 0
+            ? playerSizeStyle(size)
+            : { width: EMPTY_WIDTH, maxHeight: 'calc(100vh - 16px)' }
+      }
     >
-      <div className="bg-white rounded-3xl border-none shadow-2xl shadow-zinc-700 w-full h-full flex flex-col p-6 gap-4">
-        {vods.length !== 0 ? (
-          <div className="w-full h-full flex flex-col">
-            <div className="flex w-full overflow-hidden flex-1 min-h-0 space-x-4">
-              <div className="w-2/3 shrink-0">
-                <PlayerIframe videoSrc={videoSrc} onNextVideo={onNextVideo} isPlaying={isPlaying} />
-              </div>
-
-              <div className="w-1/3 flex flex-col py-4 px-4 min-w-0 bg-zinc-50 rounded-xl">
-                <div className="flex items-baseline justify-between mb-4 shrink-0">
-                  <h3 className="text-4xl font-bold text-black">{t('lectureList')}</h3>
-                  <span className="text-lg text-zinc-400 font-medium">
-                    {currentVideoIndex + 1} / {vods.length}
-                  </span>
-                </div>
-                <div className="overflow-y-auto flex-1 pr-2 scrollbar-hide">
-                  <style>{`
-                    .scrollbar-hide::-webkit-scrollbar {
-                      display: none;
+      {/* 설정을 읽기 전에는 어느 디자인도 그리지 않는다 */}
+      {design && (
+        <div ref={setFrame} className={isNew ? newFrame : classicFrame}>
+          {vods.length !== 0 ? (
+            <div
+              className={
+                isNew
+                  ? 'flex min-h-0 flex-1 [container-type:inline-size]'
+                  : 'flex w-full overflow-hidden flex-1 min-h-0 space-x-4'
+              }
+            >
+              <div className={isNew ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'w-2/3 shrink-0'}>
+                <div
+                  className={
+                    isNew
+                      ? 'flex min-h-0 flex-1 items-center justify-center bg-[#1f1a16] [container-type:size]'
+                      : 'h-full w-full'
+                  }
+                >
+                  <PlayerIframe
+                    iframeRef={setIframeRef}
+                    videoSrc={videoSrc}
+                    isPlaying={isPlaying}
+                    className={
+                      isNew
+                        ? 'relative aspect-video w-[min(100cqw,100cqh*16/9)]'
+                        : `relative w-full h-full items-center justify-center rounded-xl ${!isPlaying && 'bg-black'}`
                     }
-                    .scrollbar-hide {
-                      -ms-overflow-style: none;
-                      scrollbar-width: none;
+                    iframeClassName={
+                      isNew ? 'pointer-events-none absolute inset-0 h-full w-full' : 'rounded-lg pointer-events-none'
                     }
-                  `}</style>
-
-                  <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-                    <SortableContext
-                      items={vods.map((v) => `${v.week}-${v.title}`)}
-                      strategy={verticalListSortingStrategy}
-                    >
-                      <div className="grid grid-cols-1 gap-3">
-                        {vods.map((vod, idx) => (
-                          <SortableItem
-                            key={`${vod.week}-${vod.title}`}
-                            vod={vod}
-                            idx={idx}
-                            currentVideoIndex={currentVideoIndex}
-                            setCurrentVideoIndex={selectVideo}
-                          />
-                        ))}
-                      </div>
-                    </SortableContext>
-                  </DndContext>
-                </div>
-
-                <div className="pt-4">
-                  <Button
-                    variant={`default`}
-                    className={`w-full h-16 text-2xl font-semibold flex items-center justify-center transition-all duration-300 rounded-xl shrink-0 ${
-                      isPlaying && 'hover:bg-red-700'
-                    }`}
-                    onClick={() => {
-                      if (!isPlaying) setPlaybackBaseTime(Date.now());
-                      setIsPlaying((prev) => !prev);
-                    }}
-                    onMouseEnter={() => setIsHover(true)}
-                    onMouseLeave={() => setIsHover(false)}
                   >
-                    {autoPlayText}
-                  </Button>
+                    {isNew ? (
+                      <StageMessage isPlaying={isPlaying} isDone={isDone} hasVideo={hasVideoInfo} />
+                    ) : (
+                      <ClassicStageOverlay isPlaying={isPlaying} time={time} />
+                    )}
+                  </PlayerIframe>
                 </div>
+                {isNew && (
+                  <PlayerControls
+                    vod={vods[currentVideoIndex]}
+                    now={now}
+                    position={position}
+                    length={times.length}
+                    currentLeft={times.currentLeft}
+                    isPlaying={isPlaying}
+                    isDone={isDone}
+                    onToggle={playlist.togglePlaying}
+                    isMuted={sound.isMuted}
+                    volume={sound.volume}
+                    onMutedChange={sound.changeMuted}
+                    onVolumeChange={sound.changeVolume}
+                    isFull={isFull}
+                    isFullRefused={isFullRefused}
+                    onToggleFull={toggleFull}
+                  />
+                )}
               </div>
+
+              {!isNew ? (
+                <ClassicSidebar
+                  vods={vods}
+                  currentVideoIndex={currentVideoIndex}
+                  playbackBaseTime={playlist.playbackBaseTime}
+                  isPlaying={isPlaying}
+                  isDone={isDone}
+                  onSelect={playlist.selectVideo}
+                  onToggle={playlist.togglePlaying}
+                  onDragEnd={playlist.handleDragEnd}
+                />
+              ) : (
+                <ListPane
+                  isOpen={isListOpen}
+                  onToggle={() => setIsListOpen(!isListOpen)}
+                  list={
+                    <LectureList
+                      vods={vods}
+                      currentVideoIndex={currentVideoIndex}
+                      now={now}
+                      totalLeft={times.totalLeft}
+                      isFinished={isDone && !isPlaying}
+                      onSelect={playlist.selectVideo}
+                      onDragEnd={playlist.handleDragEnd}
+                      skippedCount={playlist.skippedCount}
+                      onPlaySkipped={playlist.playSkippedNext}
+                      onDismissSkipped={playlist.dismissSkipped}
+                    />
+                  }
+                  rail={
+                    <LectureRail vods={vods} currentVideoIndex={currentVideoIndex} onSelect={playlist.selectVideo} />
+                  }
+                />
+              )}
             </div>
-          </div>
-        ) : (
-          <div className="flex flex-col justify-center items-center h-full w-full gap-y-2">
-            <div className="w-full flex items-center justify-center text-zinc-800 text-3xl font-medium">
-              {t('noVideos')}
+          ) : isNew ? (
+            <EmptyPlayer />
+          ) : (
+            <div className="flex flex-col justify-center items-center h-full w-full gap-y-2">
+              <div className="w-full flex items-center justify-center text-zinc-800 text-3xl font-medium">
+                {t('noVideos')}
+              </div>
+              <div className="w-full flex items-center justify-center text-zinc-500">{t('refreshPrompt')}</div>
             </div>
-            <div className="w-full flex items-center justify-center text-zinc-500">{t('refreshPrompt')}</div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
+      {isNew && vods.length > 0 && !isFull && <ResizeHandles onResize={resize} onEnd={saveSize} />}
     </PopoverContent>
   );
 }

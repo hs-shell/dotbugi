@@ -39,9 +39,17 @@
 
 @layer base {
   :host {
-    font-family:
-      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Yu Gothic', system-ui,
-      sans-serif;
+    font-family: var(
+      --dotbugi-font,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      'Malgun Gothic',
+      'Apple SD Gothic Neo',
+      'Yu Gothic',
+      system-ui,
+      sans-serif
+    );
     line-height: 1.5;
     font-weight: 400;
 
@@ -202,7 +210,180 @@
   }
 }
 
+/* 새 대시보드: :host 의 버튼 배경·링크 색을 되돌린다. 유틸리티 클래스가 덮을 수 있게 base 에 둔다 */
+@layer base {
+  .dotbugi-new button {
+    background-color: transparent;
+  }
+  .dotbugi-new a,
+  .dotbugi-new a:hover {
+    color: inherit;
+    font-weight: inherit;
+  }
+}
+.dotbugi-new :is(button, a, input):focus-visible {
+  outline: 2px solid #7b2f31;
+  outline-offset: -2px;
+}
+/* 글자가 흰 버튼은 바탕이 어두워 붉은 선이 안 보인다. 흰 선이 흰 화면과 붙지 않게 더 안쪽에 그린다 */
+.dotbugi-new button.text-white:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+/* 글자만 있는 버튼·링크는 네모 선이 글자를 덮으므로 밑줄로 위치를 알린다. 평소에도 밑줄이 있는 것과 구별되게 굵게 긋는다.
+   .dotbugi-new 밖의 알림에서도 쓴다 */
+:is(button, a).dotbugi-text-button:focus-visible,
+.dotbugi-new :is(button, a).dotbugi-text-button:focus-visible {
+  outline: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+
+/* GitHub 별 배너 */
+.dotbugi-star:hover .dotbugi-star-text,
+.dotbugi-star:focus-visible .dotbugi-star-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dotbugi-star-icon {
+  transform-origin: 50% 53%;
+}
+@keyframes dotbugi-star-pop {
+  0% {
+    transform: none;
+  }
+  45% {
+    transform: rotate(50deg) scale(1.35);
+  }
+  100% {
+    transform: rotate(72deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dotbugi-star:hover .dotbugi-star-icon,
+  .dotbugi-star:focus-visible .dotbugi-star-icon {
+    animation: dotbugi-star-pop 0.5s ease-out;
+  }
+}
+
 /* 플레이어 팝오버는 닫혀도 마운트돼 있다(재생 유지). Radix 위치 래퍼는 내용 크기만큼 남아 클릭을 가로채므로 닫힌 동안만 통과시킨다 */
 [data-radix-popper-content-wrapper]:has(> [data-player-popover][data-state='closed']) {
   pointer-events: none;
+}
+
+/* LMS 화면의 돋부기 버튼·메뉴 버튼 체크무늬. --plaid-fill 은 재생 진행을 덧칠한다 */
+.dotbugi-plaid-button,
+.dotbugi-plaid-row {
+  background-color: #8a7558;
+  background-image:
+    var(--plaid-fill, linear-gradient(transparent, transparent)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(38, 33, 28, 0.55) 0 var(--plaid-line),
+      transparent var(--plaid-line) var(--plaid-step)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(38, 33, 28, 0.55) 0 var(--plaid-line),
+      transparent var(--plaid-line) var(--plaid-step)
+    );
+}
+.dotbugi-plaid-button {
+  --plaid-line: 4px;
+  --plaid-step: 20px;
+}
+.dotbugi-plaid-row {
+  --plaid-line: 4.8px;
+  --plaid-step: 24px;
+}
+
+/* 돋부기 버튼이 X 로 바뀌는 전환 */
+@keyframes dotbugi-face-out {
+  to {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes dotbugi-face-in {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes dotbugi-shut-in {
+  from {
+    transform: scale(0.3) rotate(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes dotbugi-shut-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.3) rotate(-90deg);
+    opacity: 0;
+  }
+}
+.dotbugi-face-out {
+  animation: dotbugi-face-out 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dotbugi-face-in {
+  animation: dotbugi-face-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dotbugi-shut-in {
+  animation: dotbugi-shut-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dotbugi-shut-out {
+  animation: dotbugi-shut-out 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* 알림의 진행 막대 */
+/* 동기화에서 빠진 할 일을 찾을 수 있게 잠깐 칠한다 */
+@keyframes dotbugi-found {
+  from,
+  60% {
+    background-color: #efe9e0;
+  }
+}
+.dotbugi-found {
+  animation: dotbugi-found 2.5s ease-out;
+}
+@keyframes dotbugi-notice-in {
+  from {
+    opacity: 0;
+  }
+}
+.dotbugi-notice-in {
+  animation: dotbugi-notice-in 0.25s ease-out;
+}
+@keyframes dotbugi-run {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 100%;
+  }
+}
+.dotbugi-run {
+  left: 0;
+  width: 30%;
+  animation: dotbugi-run 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dotbugi-face-out,
+  .dotbugi-face-in,
+  .dotbugi-shut-in,
+  .dotbugi-shut-out {
+    animation-duration: 0.01s;
+  }
+  .dotbugi-run {
+    animation: none;
+    width: 100%;
+  }
 }

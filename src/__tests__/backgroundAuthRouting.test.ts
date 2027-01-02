@@ -2,10 +2,12 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // background 의 OAuth 메시지가 브라우저에 따라 올바른 경로로 가는지 (#196). 기존 Chrome 로그인이 바뀌면 안 된다
 vi.mock('@/lib/mcpConnect/registerConnectListener', () => ({ registerConnectListener: () => {} }));
+vi.mock('@/lib/registerToolbarCount', () => ({ registerToolbarCount: () => {} }));
+vi.mock('@/lib/tabMute', () => ({ registerTabMute: () => {} }));
 
 type Listener = (message: unknown, sender: unknown, sendResponse: (r: unknown) => void) => boolean | undefined;
 let onMessage: Listener;
-let onInstalled: (details: { reason: string }) => void;
+let onInstalled: (details: { reason: string; previousVersion?: string }) => void;
 let onClicked: () => void;
 const tabsCreate = vi.fn();
 const local: Record<string, unknown> = {};
@@ -26,6 +28,7 @@ vi.stubGlobal('chrome', {
   },
   action: { onClicked: { addListener: (l: typeof onClicked) => (onClicked = l) } },
   tabs: { create: tabsCreate },
+  windows: { onCreated: { addListener: () => {}, removeListener: () => {} } },
   identity: {
     getAuthToken,
     removeCachedAuthToken,
@@ -35,6 +38,7 @@ vi.stubGlobal('chrome', {
   storage: {
     local: {
       get: (key: string, cb: (r: Record<string, unknown>) => void) => cb(key in local ? { [key]: local[key] } : {}),
+      set: (items: Record<string, unknown>) => Object.assign(local, items),
     },
     session: {
       get: async (key: string) => (key in session ? { [key]: session[key] } : {}),
@@ -124,11 +128,37 @@ describe('background 설치·아이콘 클릭', () => {
     for (const key of Object.keys(local)) delete local[key];
   });
 
-  it('처음 설치할 때만 안내 문서를 연다', () => {
+  it.each([
+    ['ko-KR', 'welcome'],
+    ['en-US', 'en/welcome'],
+    ['ja', 'ja/welcome'],
+    ['zh-CN', 'zh/welcome'],
+    ['fr-FR', 'welcome'],
+  ])('opens the welcome page after installing with the browser language %s', (language, path) => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue(language);
+    onInstalled({ reason: 'install' });
+    expect(tabsCreate.mock.calls).toEqual([[{ url: `https://hs-shell.github.io/dotboogi/${path}` }]]);
+  });
+
+  it('opens nothing after an update', () => {
     onInstalled({ reason: 'update' });
     expect(tabsCreate).not.toHaveBeenCalled();
-    onInstalled({ reason: 'install' });
-    expect(tabsCreate).toHaveBeenCalledWith({ url: 'https://hs-shell.github.io/dotboogi/' });
+  });
+
+  it.each(['5.4.2', '4.0.0', '5.10.0'])('asks for a design choice after updating from %s', (previousVersion) => {
+    onInstalled({ reason: 'update', previousVersion });
+    expect(local).toEqual({ designChoicePending: true });
+    expect(tabsCreate).not.toHaveBeenCalled();
+  });
+
+  it.each(['6.0.0', '6.0.0.1', undefined])('asks nothing after updating from %s', (previousVersion) => {
+    onInstalled({ reason: 'update', previousVersion });
+    expect(local).toEqual({});
+  });
+
+  it.each(['install', 'chrome_update'])('asks for no design choice on %s', (reason) => {
+    onInstalled({ reason, previousVersion: '5.4.2' });
+    expect(local).toEqual({});
   });
 
   it('아이콘을 누르면 설정한 언어의 문서를 열고, 한국어·미설정이면 기본 문서를 연다', () => {

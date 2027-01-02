@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   getLastRequestTime,
   setLastRequestTime,
@@ -7,37 +7,57 @@ import {
   CACHE_TTL_MINUTES,
   REFRESH_INTERVAL_MS,
 } from '@/lib/cache';
+import { stubChromeStorage } from './renderHook';
+
+const store: Record<string, unknown> = {};
 
 describe('cache', () => {
   beforeEach(() => {
-    localStorage.clear();
+    Object.keys(store).forEach((k) => delete store[k]);
+    vi.stubGlobal('chrome', stubChromeStorage(store).chromeStub);
   });
 
-  it('초기 상태에서 null 반환', () => {
-    expect(getLastRequestTime()).toBeNull();
+  it('초기 상태에서 null 반환', async () => {
+    expect(await getLastRequestTime()).toBeNull();
   });
 
-  it('setLastRequestTime 후 getLastRequestTime 반환', () => {
-    setLastRequestTime(1000);
-    expect(getLastRequestTime()).toBe(1000);
+  it('setLastRequestTime 후 getLastRequestTime 반환', async () => {
+    await setLastRequestTime(1000);
+    expect(await getLastRequestTime()).toBe(1000);
   });
 
-  it('clearLastRequestTime 후 null 반환', () => {
-    setLastRequestTime(1000);
-    clearLastRequestTime();
-    expect(getLastRequestTime()).toBeNull();
+  it('clearLastRequestTime 후 null 반환', async () => {
+    await setLastRequestTime(1000);
+    await clearLastRequestTime();
+    expect(await getLastRequestTime()).toBeNull();
   });
 
-  it('큰 타임스탬프도 정확히 저장/반환', () => {
+  it('큰 타임스탬프도 정확히 저장/반환', async () => {
     const ts = Date.now();
-    setLastRequestTime(ts);
-    expect(getLastRequestTime()).toBe(ts);
+    await setLastRequestTime(ts);
+    expect(await getLastRequestTime()).toBe(ts);
   });
 
-  it('덮어쓰기가 동작', () => {
-    setLastRequestTime(100);
-    setLastRequestTime(200);
-    expect(getLastRequestTime()).toBe(200);
+  it('덮어쓰기가 동작', async () => {
+    await setLastRequestTime(100);
+    await setLastRequestTime(200);
+    expect(await getLastRequestTime()).toBe(200);
+  });
+});
+
+describe('cache storage', () => {
+  beforeEach(() => {
+    Object.keys(store).forEach((k) => delete store[k]);
+    vi.stubGlobal('chrome', stubChromeStorage(store).chromeStub);
+  });
+
+  it('keeps the time only in chrome.storage.local, as a string', async () => {
+    localStorage.clear();
+    await setLastRequestTime(1000);
+    expect(store.lastRequestTime).toBe('1000');
+    expect(localStorage.getItem('lastRequestTime')).toBeNull();
+    await clearLastRequestTime();
+    expect('lastRequestTime' in store).toBe(false);
   });
 });
 
