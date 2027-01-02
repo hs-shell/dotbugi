@@ -164,6 +164,60 @@
   margin-top: -14px;
 }
 
+/* 서비스 개요, 개인정보 처리방침, 이용약관: 글이 많아 사용법보다 촘촘하게 */
+.legal-date {
+  padding-top: 28px;
+  color: var(--site-muted);
+  font-size: 14px;
+}
+
+.guide.legal {
+  padding-top: 8px;
+}
+
+.legal .guide-row {
+  padding: 26px 0 28px;
+}
+
+.legal h2 {
+  font-size: 22px;
+}
+
+.legal .guide-body {
+  font-size: 16px;
+}
+
+.legal .guide-body > * + * {
+  margin-top: 14px;
+}
+
+.legal .guide-body > * + h3 {
+  margin-top: 24px;
+}
+
+.legal h3 {
+  font-weight: 700;
+}
+
+/* 칸 이름이 없어도 읽히는 표라 화면에서는 숨기고 스크린 리더에는 남긴다 */
+.legal thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.legal tbody tr:first-child td {
+  padding-top: 0;
+}
+
+/* 좁은 화면에서 첫 칸의 낱말이 중간에 끊기지 않게 한다 */
+.legal td:first-child {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
 @media (max-width: 899px) {
   .guide-row {
     grid-template-columns: minmax(0, 1fr);
