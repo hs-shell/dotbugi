@@ -6,8 +6,10 @@ import Dashboard from '@/popover/dashboard/Dashboard';
 import type { Notification } from '@/popover/dashboard/components/NotificationBubble';
 
 const courseData = vi.hoisted(() => ({
-  current: { isPending: false, isError: false, refreshTime: 1000 as number | null },
+  current: { isPending: false, isError: false, refreshTime: 1000 as number | null, cancelledAt: 0, autoRefresh: true },
 }));
+
+const setAutoRefreshMode = vi.hoisted(() => vi.fn());
 
 vi.mock('@/hooks/useCourseData', () => ({
   useCourseData: () => ({
@@ -20,8 +22,7 @@ vi.mock('@/hooks/useCourseData', () => ({
     addCourseData: vi.fn(),
     removeCourseData: vi.fn(),
     pendingCourseIds: new Set(),
-    autoRefresh: true,
-    setAutoRefresh: vi.fn(),
+    setAutoRefreshMode,
     ...courseData.current,
   }),
 }));
@@ -58,11 +59,16 @@ const summary = () =>
 beforeEach(() => {
   vi.stubGlobal('chrome', {
     storage: {
-      local: { get: vi.fn(), set: vi.fn(), remove: vi.fn() },
+      local: {
+        // 알림은 설정을 읽은 뒤에 그린다
+        get: vi.fn((_keys: unknown, cb: (result: unknown) => void) => cb({ design: 'classic' })),
+        set: vi.fn(),
+        remove: vi.fn(),
+      },
       onChanged: { addListener: vi.fn(), removeListener: vi.fn() },
     },
   });
-  courseData.current = { isPending: false, isError: false, refreshTime: 1000 };
+  courseData.current = { isPending: false, isError: false, refreshTime: 1000, cancelledAt: 0, autoRefresh: true };
   container = document.createElement('div');
   root = createRoot(container);
 });
@@ -95,6 +101,18 @@ describe('Dashboard refresh notification', () => {
     await startRefresh();
     await renderWith({ isPending: false });
     expect(summary()).toEqual([]);
+  });
+
+  it('says it was cancelled, without a pause when auto refresh is off', async () => {
+    await startRefresh();
+    await renderWith({ isPending: false, cancelledAt: 5000 });
+    expect(summary()).toEqual([{ type: 'warning', messageKey: 'refreshCancelled', autoDismiss: true }]);
+    expect(container.textContent).toContain('autoRefresh.pauseToday');
+
+    await renderWith({ autoRefresh: false });
+    await renderWith({ isPending: true });
+    await renderWith({ isPending: false, cancelledAt: 6000 });
+    expect(summary().at(-1)).toEqual({ type: 'warning', messageKey: 'refreshCancelledManual', autoDismiss: true });
   });
 
   it('adds no notice when the refresh time or error state changes without a refresh', async () => {

@@ -1,0 +1,171 @@
+{
+  "view": {
+    "label": "视图",
+    "list": "列表",
+    "week": "周视图"
+  },
+  "header": {
+    "search": "搜索",
+    "searchPlaceholder": "课程或标题",
+    "filter": "筛选",
+    "refresh": "刷新",
+    "more": "更多",
+    "sync": "同步日历",
+    "settings": "设置"
+  },
+  "filter": {
+    "applied": "已应用的筛选",
+    "remove": "取消筛选 {{name}}",
+    "course": "课程",
+    "due": "截止",
+    "status": "状态",
+    "dated": "有期限",
+    "undated": "无期限",
+    "todo": "未完成",
+    "done": "已完成"
+  },
+  "announcements": {
+    "count": "公告 {{count}}",
+    "period": "最近7天"
+  },
+  "undated": {
+    "count": "无期限课程 {{count}}个",
+    "show": "显示",
+    "hide": "隐藏",
+    "group": "显示"
+  },
+  "tabs": {
+    "label": "类型",
+    "all": "全部",
+    "vod": "课程",
+    "assign": "作业",
+    "quiz": "测验"
+  },
+  "kind": {
+    "vod": "课程",
+    "assign": "作业",
+    "quiz": "测验"
+  },
+  "mark": {
+    "vod": "课",
+    "assign": "作",
+    "quiz": "测"
+  },
+  "group": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "dayAfter": "后天",
+    "inDays": "{{count}}天后",
+    "later": "7天以后",
+    "undated": "无期限",
+    "expired": "已过期"
+  },
+  "row": {
+    "daysLeft": "剩余{{count}}天",
+    "noTime": "无",
+    "submitted": "已提交",
+    "attended": "出勤",
+    "unwatched": "未观看",
+    "undated": "无期限",
+    "expired": "已截止"
+  },
+  "list": {
+    "noMatch": "没有符合的任务",
+    "allDone": "全部完成了！",
+    "allDoneDesc": "没有剩余的课程、作业和测验",
+    "mascot": "放大镜脸的角色 Dotboogi"
+  },
+  "done": {
+    "title": "完成",
+    "count": "{{count}}个",
+    "expand": "展开",
+    "collapse": "收起",
+    "close": "关闭完成列表"
+  },
+  "week": {
+    "thisWeek": "本周",
+    "nextWeek": "下周",
+    "weeksLater": "{{count}}周后",
+    "later": "更晚",
+    "goPrev": "上一周",
+    "goNext": "下一周",
+    "nothingDue": "没有截止项",
+    "noItems": "无"
+  },
+  "download": {
+    "running": "下载中",
+    "cancel": "取消"
+  },
+  "hide": {
+    "hidden": "已隐藏",
+    "undo": "撤销"
+  },
+  "designChoice": {
+    "label": "选择 Dotboogi 设计",
+    "title": "请选择 Dotboogi 的设计",
+    "description": "可随时在设置中更改。",
+    "classicPreview": "旧版设计预览",
+    "newPreview": "新版设计预览",
+    "changes": "有哪些变化？",
+    "popupsTitle": "也隐藏弹窗吗？",
+    "popupsDescription": "隐藏首页的通知弹窗。",
+    "popupsNote": "可能会错过重要通知。可随时在设置中更改。",
+    "popupsKeep": "保持不变",
+    "popupsHide": "隐藏"
+  },
+  "settings": {
+    "title": "设置",
+    "back": "返回任务",
+    "design": "界面设计",
+    "newDesign": "新版设计",
+    "classicDesign": "旧版设计",
+    "designNote": "同时应用于仪表盘和课程播放器",
+    "place": "仪表盘位置",
+    "placePage": "LMS页面上",
+    "placeSide": "侧边栏",
+    "placeNote": "切换页面时侧边栏保持打开",
+    "useNew": "使用新版设计",
+    "showAnnouncements": "显示公告",
+    "hidePopups": "隐藏 LMS 弹窗",
+    "hidePopupsNote": "可能会错过重要通知",
+    "calendar": "Google Calendar 连接",
+    "show": "重新显示",
+    "kakao": "KakaoTalk 公开聊天",
+    "newTab": "新标签页",
+    "email": "邮件",
+    "zip": "ZIP 文件",
+    "saved": "已保存",
+    "starTitle": "调查费\n一颗星就够了",
+    "starAction": "在 GitHub 上加星"
+  },
+  "trigger": {
+    "open": "打开 Dotboogi",
+    "openWithCount": "打开 Dotboogi，还有{{count}}项",
+    "close": "关闭 Dotboogi",
+    "count": "{{count}}项",
+    "done": "完成"
+  },
+  "courseToggle": {
+    "show": "显示",
+    "aria": "显示{{course}}"
+  },
+  "calendarDelete": {
+    "title": "删除所有已添加的日程",
+    "failed": "检查失败 · 重试",
+    "marked": "Dotboogi 添加的日程 {{count}}个",
+    "markedDesc": "将从 Google 日历中删除",
+    "older": "需要确认的日程 {{count}}个",
+    "olderDesc": "标题、时间和颜色与任务相同。如果是您自己创建的日程，请不要勾选。",
+    "note": "剩余的任务可以通过日历同步重新添加。",
+    "confirm": "删除{{count}}个"
+  },
+  "handle": {
+    "open": "打开",
+    "close": "关闭"
+  },
+  "panel": {
+    "loginTitle": "需要登录",
+    "loginDesc": "完成后会自动显示任务",
+    "openLms": "打开 LMS"
+  }
+}

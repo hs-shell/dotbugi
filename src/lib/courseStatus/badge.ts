@@ -1,9 +1,13 @@
-import { BASE_LINK } from '@dotbugi/lms-parser';
+import { BASE_LINK } from '@dotboogi/parser';
 
 import { Vod, Assign, Quiz } from '@/types';
 import { isAttended } from '@/lib/attendance';
 import { isCurrentDateByDate, parseDate, calculateDueDate, extractEndDate } from '@/lib/dateUtils';
 import i18n from '@/i18n';
+import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
+import { watchPercent } from '@/lib/watchProgress';
+
+import { createNewTag, type TagInfo } from './newTag';
 
 // ── Types ───────────────────────────────────────────────────────────
 
@@ -13,6 +17,7 @@ interface StatusInfo {
   label: string;
   type: StatusType;
   progress?: number; // 0~100, inProgress 전용
+  tag: TagInfo; // 새 디자인의 문구 (이전 디자인은 label)
 }
 
 // ── Constants ───────────────────────────────────────────────────────
@@ -34,44 +39,32 @@ const STATUS_COLORS: Record<StatusType, { bg: string; text: string; border: stri
 
 const t = (key: string) => i18n.t(key, { ns: 'common' });
 
-// ── Helpers ─────────────────────────────────────────────────────────
-
-function parseTimeToSeconds(time: string): number {
-  const parts = time.split(':').map(Number);
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  return 0;
-}
-
 // ── Status determination ────────────────────────────────────────────
 
 function getVodStatus(vod: Vod): StatusInfo {
   if (isAttended(vod.isAttendance)) {
-    return { label: t('courseStatus.vod.completed'), type: 'completed' };
+    return { label: t('courseStatus.vod.completed'), type: 'completed', tag: { key: 'attended' } };
   }
 
   const rangeEnd = vod.range?.split(' ~ ')[1];
   if (rangeEnd && new Date() > parseDate(rangeEnd)) {
-    return { label: t('courseStatus.vod.absent'), type: 'absent' };
+    return { label: t('courseStatus.vod.absent'), type: 'absent', tag: { key: 'absent' } };
   }
 
-  // 수강중: watchedTime > 0 이고 아직 출석 미완료
-  if (vod.watchedTime && vod.requiredTime) {
-    const watchedSec = parseTimeToSeconds(vod.watchedTime);
-    const requiredSec = parseTimeToSeconds(vod.requiredTime);
-    if (watchedSec > 0 && requiredSec > 0) {
-      const progress = Math.min(100, Math.round((watchedSec / requiredSec) * 100));
-      const endDate = extractEndDate(vod.range);
-      const remaining = endDate ? calculateDueDate(endDate) : null;
-      const suffix =
-        remaining && remaining.status !== 'expired' && remaining.status !== 'noInfo' ? ` · ${remaining.message}` : '';
-      const isUrgent = remaining?.status === 'urgent';
-      return {
-        label: `${t('courseStatus.vod.inProgress')}${suffix}`,
-        type: isUrgent ? 'urgent' : 'inProgress',
-        progress,
-      };
-    }
+  // 수강중: 본 시간이 있고 아직 출석 미완료
+  const progress = watchPercent(vod);
+  if (progress !== null) {
+    const endDate = extractEndDate(vod.range);
+    const remaining = endDate ? calculateDueDate(endDate) : null;
+    const suffix =
+      remaining && remaining.status !== 'expired' && remaining.status !== 'noInfo' ? ` · ${remaining.message}` : '';
+    const isUrgent = remaining?.status === 'urgent';
+    return {
+      label: `${t('courseStatus.vod.inProgress')}${suffix}`,
+      type: isUrgent ? 'urgent' : 'inProgress',
+      progress,
+      tag: { key: 'watching', percent: progress, due: endDate },
+    };
   }
 
   const endDate = extractEndDate(vod.range);
@@ -81,15 +74,15 @@ function getVodStatus(vod: Vod): StatusInfo {
       ? `${t('courseStatus.vod.pending')} · ${remaining.message}`
       : t('courseStatus.vod.pending');
   const type = remaining?.status === 'urgent' ? 'urgent' : 'pending';
-  return { label, type };
+  return { label, type, tag: { key: 'unwatched', due: endDate } };
 }
 
 function getDueDateStatus(isSubmit: boolean, dueDate: string | null, labelKey: 'assign' | 'quiz'): StatusInfo {
   if (isSubmit) {
-    return { label: t(`courseStatus.${labelKey}.completed`), type: 'completed' };
+    return { label: t(`courseStatus.${labelKey}.completed`), type: 'completed', tag: { key: `${labelKey}Done` } };
   }
   if (dueDate && !isCurrentDateByDate(dueDate)) {
-    return { label: t(`courseStatus.${labelKey}.absent`), type: 'absent' };
+    return { label: t(`courseStatus.${labelKey}.absent`), type: 'absent', tag: { key: `${labelKey}Closed` } };
   }
   const remaining = dueDate ? calculateDueDate(dueDate) : null;
   const label =
@@ -97,12 +90,17 @@ function getDueDateStatus(isSubmit: boolean, dueDate: string | null, labelKey: '
       ? `${t(`courseStatus.${labelKey}.pending`)} · ${remaining.message}`
       : t(`courseStatus.${labelKey}.pending`);
   const type = remaining?.status === 'urgent' ? 'urgent' : 'pending';
-  return { label, type };
+  return { label, type, tag: { key: `${labelKey}Todo`, due: dueDate } };
 }
 
 // ── Badge creation ──────────────────────────────────────────────────
 
-function createBadge({ label, type, progress }: StatusInfo): HTMLElement {
+function createBadge({ label, type, progress, tag }: StatusInfo): HTMLElement {
+  if (isNewDesign()) {
+    const el = createNewTag(type, tag);
+    el.setAttribute(BADGE_ATTR, '');
+    return el;
+  }
   const { bg, text, border } = STATUS_COLORS[type];
   const badge = document.createElement('span');
   badge.setAttribute(BADGE_ATTR, '');
@@ -117,7 +115,7 @@ function createBadge({ label, type, progress }: StatusInfo): HTMLElement {
 
   badge.style.cssText = `
     display:inline-flex;align-items:center;padding:2px 8px;margin-left:8px;
-    border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;
+    border-radius:9999px;font-family:var(--dotbugi-font,inherit);font-size:11px;font-weight:600;line-height:1.4;
     background:${background};color:${text};border:1px solid ${border};
     white-space:nowrap;vertical-align:middle;
   `;
@@ -155,16 +153,25 @@ function injectBadgesForSelector<T>(
   });
 }
 
+// 디자인이 바뀌면 마지막으로 받은 데이터로 다시 그린다
+let repaint: (() => void) | null = null;
+onPageDesignChange(() => repaint?.());
+
 export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Quiz[], hiddenUrls: Set<string>) {
+  repaint = () => injectBadgesIntoDOM(vods, assigns, quizzes, hiddenUrls);
   document.querySelectorAll(`[${BADGE_ATTR}]`).forEach((el) => el.remove());
 
-  const hidden: StatusInfo = { label: t('courseStatus.hidden'), type: 'hidden' };
+  // 기한 없는 강의에는 설정과 상관없이 아무 표시도 붙이지 않는다 (숨김 표시 포함)
+  const undatedUrls = new Set(vods.filter((v) => v.range === null).map((v) => v.url));
+  const badgeHidden = new Set([...hiddenUrls].filter((url) => !undatedUrls.has(url)));
+
+  const hidden: StatusInfo = { label: t('courseStatus.hidden'), type: 'hidden', tag: { key: 'hidden' } };
 
   injectBadgesForSelector(
     'li.modtype_vod:not(.dimmed) .activityinstance',
-    new Map(vods.map((v) => [v.url, v])),
+    new Map(vods.filter((v) => v.range !== null).map((v) => [v.url, v])),
     getVodStatus,
-    hiddenUrls,
+    badgeHidden,
     hidden
   );
 
@@ -172,7 +179,7 @@ export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Qui
     'li.modtype_assign:not(.dimmed) .activityinstance',
     new Map(assigns.map((a) => [a.url, a])),
     (a) => getDueDateStatus(a.isSubmit, a.dueDate, 'assign'),
-    hiddenUrls,
+    badgeHidden,
     hidden
   );
 
@@ -180,7 +187,7 @@ export function injectBadgesIntoDOM(vods: Vod[], assigns: Assign[], quizzes: Qui
     'li.modtype_quiz:not(.dimmed) .activityinstance',
     new Map(quizzes.map((q) => [q.url, q])),
     (q) => getDueDateStatus(q.isSubmit, q.dueDate, 'quiz'),
-    hiddenUrls,
+    badgeHidden,
     hidden
   );
 
@@ -223,7 +230,7 @@ function injectWeeklyAttendanceDebug(vods: Vod[]) {
 
     badge.style.cssText = `
       display:inline-flex;align-items:center;padding:2px 8px;margin-left:8px;
-      border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;
+      border-radius:9999px;font-family:var(--dotbugi-font,inherit);font-size:11px;font-weight:600;line-height:1.4;
       background:${colors.bg};color:${colors.text};border:1px solid ${colors.border};
       white-space:nowrap;vertical-align:middle;
     `;

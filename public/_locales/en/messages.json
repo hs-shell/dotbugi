@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "HSU Dotbugi 🔎"
+    "message": "Dotboogi"
   },
   "extNameBeta": {
-    "message": "HSU Dotbugi 🔎 (Beta)"
+    "message": "Dotboogi (Beta)"
   },
   "extNameDev": {
-    "message": "HSU Dotbugi 🔎 (Dev)"
+    "message": "Dotboogi (Dev)"
   },
   "extDescription": {
-    "message": "View all Hansung University LMS lectures, assignments, and quizzes at a glance!"
+    "message": "Extension for managing lectures, assignments and quizzes on the Hansung University LMS"
   }
 }

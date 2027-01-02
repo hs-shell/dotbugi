@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { saveDataToStorage, loadDataFromStorage, loadAndTransform } from '@/lib/storage';
+import { saveDataToStorage, loadDataFromStorage } from '@/lib/storage';
 
 // chrome.storage.local mock
 const mockStorage: Record<string, unknown> = {};
@@ -58,38 +58,5 @@ describe('loadDataFromStorage', () => {
 
     loadDataFromStorage('nonExistent', callback);
     expect(callback).toHaveBeenCalledWith(null);
-  });
-});
-
-describe('loadAndTransform', () => {
-  it('JSON 문자열을 파싱하고 변환 함수 적용', () => {
-    mockStorage['items'] = JSON.stringify([1, 2, 3]);
-    const callback = vi.fn();
-
-    loadAndTransform<number, number>('items', (data) => data.reduce((a, b) => a + b, 0), callback);
-    expect(callback).toHaveBeenCalledWith(6);
-  });
-
-  it('이미 파싱된 데이터에 변환 함수 적용', () => {
-    mockStorage['items'] = [10, 20];
-    const callback = vi.fn();
-
-    loadAndTransform<number, number>('items', (data) => data.length, callback);
-    expect(callback).toHaveBeenCalledWith(2);
-  });
-
-  it('데이터가 없으면 콜백 호출 안 함', () => {
-    const callback = vi.fn();
-
-    loadAndTransform('missing', (data) => data, callback);
-    expect(callback).not.toHaveBeenCalled();
-  });
-
-  it('잘못된 JSON이면 콜백 호출 안 함', () => {
-    mockStorage['bad'] = '{invalid json';
-    const callback = vi.fn();
-
-    loadAndTransform('bad', (data) => data, callback);
-    expect(callback).not.toHaveBeenCalled();
   });
 });

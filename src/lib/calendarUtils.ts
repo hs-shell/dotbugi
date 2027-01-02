@@ -1,7 +1,10 @@
+import { createMarkedIdentity, type ExtendedProperties } from '@/lib/calendarMarker';
+import type { ListedEvent } from '@/lib/findDotbugiEvents';
 import { CalendarEvent } from '@/lib/transformCalendarEvents';
 import { logger } from '@/lib/logger';
 
 export type GoogleCalendarEvent = {
+  id?: string;
   summary: string;
   description?: string;
   colorId?: string;
@@ -13,13 +16,21 @@ export type GoogleCalendarEvent = {
     dateTime: string;
     timeZone: string;
   };
+  extendedProperties?: ExtendedProperties;
+  /** 이전 버전이 보냈던 시각. 비교에만 쓰고 구글에는 보내지 않는다 */
+  older?: Pick<GoogleCalendarEvent, 'start' | 'end'>[];
 };
+
+export type CalendarMove = Pick<GoogleCalendarEvent, 'start' | 'end'> & { id: string };
 
 export type CalendarSyncResult = {
   added: number;
   failed: number;
   tokenExpired: boolean;
 };
+
+export const CALENDAR_LINK = 'https://calendar.google.com/calendar';
+export const PRIMARY_EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
 
 const EVENT_COLOR_MAP: Record<string, string> = {
   vod: '1', // 라벤더
@@ -53,42 +64,60 @@ export const removeCachedAuthToken = async (token: string): Promise<void> => {
   }
 };
 
-/**
- * 캘린더 API에 이벤트를 추가합니다.
- * 401 반환 시 tokenExpired를 true로 반환합니다.
- */
-export async function addCalendarEvent(
-  event: GoogleCalendarEvent,
+type CalendarRequestResult = { ok: boolean; tokenExpired: boolean };
+
+async function sendCalendarEvent(
+  method: 'POST' | 'PATCH',
+  url: string,
+  body: object,
   token: string
-): Promise<{ ok: boolean; tokenExpired: boolean }> {
+): Promise<CalendarRequestResult> {
+  const action = method === 'POST' ? '추가' : '옮기기';
   try {
-    const response = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
-      method: 'POST',
+    const response = await fetch(url, {
+      method,
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(event),
+      body: JSON.stringify(body),
     });
     if (response.status === 401) {
       return { ok: false, tokenExpired: true };
     }
+    // 같은 id 가 이미 있다: 앞선 요청이 응답만 잃고 성공한 경우다
+    if (method === 'POST' && response.status === 409) {
+      return { ok: true, tokenExpired: false };
+    }
     if (!response.ok) {
       const errorBody = await response.json();
-      logger.calendar.error('이벤트 추가 실패:', response.status, errorBody);
+      logger.calendar.error(`이벤트 ${action} 실패:`, response.status, errorBody);
       return { ok: false, tokenExpired: false };
     }
     return { ok: true, tokenExpired: false };
   } catch (error) {
-    logger.calendar.error('캘린더 이벤트 추가 오류:', error);
+    logger.calendar.error(`캘린더 이벤트 ${action} 오류:`, error);
     return { ok: false, tokenExpired: false };
   }
 }
 
-const BATCH_CONCURRENCY = 2;
+/**
+ * 캘린더 API에 이벤트를 추가합니다.
+ * 401 반환 시 tokenExpired를 true로 반환합니다.
+ */
+export function addCalendarEvent(event: GoogleCalendarEvent, token: string): Promise<CalendarRequestResult> {
+  return sendCalendarEvent('POST', PRIMARY_EVENTS_URL, { ...event, older: undefined }, token);
+}
+
+/** 이미 있는 일정의 시작·끝만 바꿉니다. */
+function moveCalendarEvent({ id, start, end }: CalendarMove, token: string): Promise<CalendarRequestResult> {
+  return sendCalendarEvent('PATCH', `${PRIMARY_EVENTS_URL}/${encodeURIComponent(id)}`, { start, end }, token);
+}
+
+export const BATCH_CONCURRENCY = 2;
 const BATCH_DELAY_MS = 500;
 
-async function runBatch<T, R>(items: T[], fn: (item: T) => Promise<R>, concurrency: number): Promise<R[]> {
+export async function runBatch<T, R>(items: T[], fn: (item: T) => Promise<R>, concurrency: number): Promise<R[]> {
   const results: R[] = new Array(items.length);
 
   for (let i = 0; i < items.length; i += concurrency) {
@@ -107,24 +136,30 @@ async function runBatch<T, R>(items: T[], fn: (item: T) => Promise<R>, concurren
 
 /**
  * 이벤트를 동시 5건씩 전송하고 실패한 건을 1회 재시도합니다.
+ * added 는 새로 추가한 수만 세고, failed 에는 옮기지 못한 것도 들어갑니다.
  */
 export async function addCalendarEventsBatch(
   events: GoogleCalendarEvent[],
-  token: string
+  token: string,
+  moves: CalendarMove[] = []
 ): Promise<CalendarSyncResult> {
-  const results = await runBatch(events, (event) => addCalendarEvent(event, token), BATCH_CONCURRENCY);
+  const requests = [
+    ...moves.map((move) => ({ adds: 0, send: () => moveCalendarEvent(move, token) })),
+    ...events.map((event) => ({ adds: 1, send: () => addCalendarEvent(event, token) })),
+  ];
+  const results = await runBatch(requests, (request) => request.send(), BATCH_CONCURRENCY);
 
   let added = 0;
-  const failed: GoogleCalendarEvent[] = [];
+  const failed: typeof requests = [];
   let tokenExpired = false;
 
   results.forEach((result, i) => {
     if (result.tokenExpired) {
       tokenExpired = true;
     } else if (result.ok) {
-      added++;
+      added += requests[i].adds;
     } else {
-      failed.push(events[i]);
+      failed.push(requests[i]);
     }
   });
 
@@ -134,11 +169,11 @@ export async function addCalendarEventsBatch(
 
   // 실패한 건 1회 재시도
   if (failed.length > 0) {
-    const retryResults = await runBatch(failed, (event) => addCalendarEvent(event, token), BATCH_CONCURRENCY);
+    const retryResults = await runBatch(failed, (request) => request.send(), BATCH_CONCURRENCY);
     let retryFailed = 0;
-    retryResults.forEach((result) => {
+    retryResults.forEach((result, i) => {
       if (result.ok) {
-        added++;
+        added += failed[i].adds;
       } else if (result.tokenExpired) {
         tokenExpired = true;
         retryFailed++;
@@ -154,19 +189,20 @@ export async function addCalendarEventsBatch(
 
 /**
  * 구글 캘린더 API를 사용해 현재 이벤트 목록을 가져옵니다.
+ * 끝까지 읽지 못하면 failed 로 알립니다. 빈 목록으로 보면 이미 있는 일정을 다시 추가하게 됩니다.
  */
 export async function getCalendarEvents(
   token: string
-): Promise<{ events: GoogleCalendarEvent[]; tokenExpired: boolean }> {
+): Promise<{ events: ListedEvent[]; tokenExpired: boolean; failed: boolean }> {
   try {
     const pastDate = new Date();
     pastDate.setMonth(pastDate.getMonth() - 4);
 
-    let allEvents: GoogleCalendarEvent[] = [];
+    let allEvents: ListedEvent[] = [];
     let pageToken: string | undefined;
 
     do {
-      const url = new URL('https://www.googleapis.com/calendar/v3/calendars/primary/events');
+      const url = new URL(PRIMARY_EVENTS_URL);
       url.searchParams.set('timeMin', pastDate.toISOString());
       url.searchParams.set('orderBy', 'startTime');
       url.searchParams.set('singleEvents', 'true');
@@ -178,7 +214,12 @@ export async function getCalendarEvents(
       });
 
       if (response.status === 401) {
-        return { events: [], tokenExpired: true };
+        return { events: [], tokenExpired: true, failed: false };
+      }
+
+      if (!response.ok) {
+        logger.calendar.error('캘린더 이벤트 가져오기 실패:', response.status);
+        return { events: [], tokenExpired: false, failed: true };
       }
 
       const data = await response.json();
@@ -186,10 +227,10 @@ export async function getCalendarEvents(
       pageToken = data.nextPageToken;
     } while (pageToken);
 
-    return { events: allEvents, tokenExpired: false };
+    return { events: allEvents, tokenExpired: false, failed: false };
   } catch (error) {
     logger.calendar.error('캘린더 이벤트 가져오기 실패:', error);
-    return { events: [], tokenExpired: false };
+    return { events: [], tokenExpired: false, failed: true };
   }
 }
 
@@ -200,15 +241,17 @@ export function convertCalendarEventsToGoogleEvents(events: CalendarEvent[]): Go
   return events
     .filter((event) => event.start !== null && event.end !== null)
     .map((event) => ({
+      ...createMarkedIdentity(),
       summary: `${event.title} - ${event.subject}`,
       colorId: EVENT_COLOR_MAP[event.type],
-      start: {
-        dateTime: event.start!.toISOString(),
-        timeZone: 'Asia/Seoul',
-      },
-      end: {
-        dateTime: event.end!.toISOString(),
-        timeZone: 'Asia/Seoul',
-      },
+      ...toGoogleTimes(event.start!, event.end!),
+      older: event.older?.map(({ start, end }) => toGoogleTimes(start, end)),
     }));
+}
+
+function toGoogleTimes(start: Date, end: Date) {
+  return {
+    start: { dateTime: start.toISOString(), timeZone: 'Asia/Seoul' },
+    end: { dateTime: end.toISOString(), timeZone: 'Asia/Seoul' },
+  };
 }
