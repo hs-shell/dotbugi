@@ -12,6 +12,7 @@ Also, please make sure you do the following:
 - Include tests that fail without this PR but pass with it. If not, explain why (src/ changes are enforced by the test-required check).
 - If you added manifest permissions, explain why.
 - For UI changes, attach before/after screenshots.
+- If users will notice the change, fill in the Release note below, one short line per language. It goes to the update log as is. Otherwise delete the section.
 
 If you have used AI:
 
@@ -22,3 +23,10 @@ You can write in Korean or English (한국어로 작성해도 됩니다).
 -->
 
 Closes
+
+## Release note
+
+- ko:
+- en:
+- ja:
+- zh:

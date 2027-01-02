@@ -63,6 +63,7 @@ flowchart TD
 릴리즈는 **release-please** 로 관리한다 (통합과 배포 분리).
 
 - 평소 PR 을 main 에 머지해도 릴리즈는 나가지 않는다. release-please 가 Conventional Commits 를 읽어 **Release PR**(버전 범프 + CHANGELOG)을 자동으로 만들고 갱신한다.
+- 문서의 업데이트 로그는 각 PR 의 `## Release note` 를 모아 Release PR 에 자동으로 들어간다. 문구를 고치려면 머지 직전에 Release PR 의 `docs/**/updates/changelog.md` 를 고친다. 그 뒤 main 에 다른 PR 이 머지되면 브랜치가 다시 만들어진다.
 - 발행하려면 **Release PR 을 머지**한다 → 태그 + GitHub Release + (활성화 시) stable 환경 승인 후 Chrome Web Store 게시.
 - **정한 날짜에 공개하려면** stable 환경을 승인하기 전에 `gh variable set CWS_STAGED_PUBLISH --body true` 를 실행한다. 심사를 통과하면 **30일 안에** 스토어 개발자 대시보드에서 직접 게시한다. 기한이 지나면 초안으로 돌아가 다시 심사받아야 한다. 게시한 뒤에는 `gh variable delete CWS_STAGED_PUBLISH` 로 변수를 지운다. 남겨 두면 다음 릴리즈도 자동 게시되지 않는다. 베타에는 영향이 없다.
 - 버전은 커밋 타입에서 자동 산출된다 (`feat` → minor, `fix` → patch, `feat!`/`BREAKING CHANGE` → major). `build`/`ci`/`docs`/`chore` 는 버전을 올리지 않는다.
