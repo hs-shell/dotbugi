@@ -8,7 +8,7 @@ title: Getting started
 
 <div class="guide-body">
 
-1. Open [HSU Dotbugi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) on the Chrome Web Store.
+1. Open [Dotboogi](https://chromewebstore.google.com/detail/hsu-%EB%8F%8B%EB%B6%80%EA%B8%B0-%F0%9F%94%8E/fbhdnbombekihdhjcfiimiibfmikghch) on the Chrome Web Store.
 2. Click **Add to Chrome**.
 3. Go to the [university LMS](https://learn.hansung.ac.kr/).
 
@@ -21,7 +21,7 @@ title: Getting started
 
 <div class="guide-body">
 
-A Dotbugi button appears at the bottom right of the LMS. Click it to open the dashboard.
+A Dotboogi button appears at the bottom right of the LMS. Click it to open the dashboard.
 
 <LauncherDrawing />
 
@@ -43,9 +43,9 @@ Lectures, assignments, and quizzes are listed nearest deadline first. Click an i
 | <StatusTag kind="urgent">22 hours left</StatusTag> | Due within 24 hours                |
 | <StatusTag kind="closed">Expired</StatusTag>       | The deadline has passed            |
 
-Tasks added since you last opened the dashboard are marked **NEW**. The number of remaining tasks also appears on the Dotbugi icon in the browser toolbar.
+Tasks added since you last opened the dashboard are marked **NEW**. The number of remaining tasks also appears on the Dotboogi icon in the browser toolbar.
 
-<DashboardDrawing view="list" label="Task list in the Dotbugi dashboard" />
+<DashboardDrawing view="list" label="Task list in the Dotboogi dashboard" />
 
 </div>
 </div>
@@ -56,7 +56,7 @@ Tasks added since you last opened the dashboard are marked **NEW**. The number o
 
 <div class="guide-body">
 
-Unwatched lectures play one after another. Open it from the Dotbugi player in the left menu of the LMS.
+Unwatched lectures play one after another. Open it from the Dotboogi player in the left menu of the LMS.
 
 <PlayerButtonDrawing />
 

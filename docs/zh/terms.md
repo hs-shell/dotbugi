@@ -9,7 +9,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-本条款规定了用户使用"HSU Dotbugi"(以下简称"本扩展程序")时所需的条件与责任。用户安装并使用本扩展程序即视为同意本条款。
+本条款规定了用户使用"Dotboogi"(以下简称"本扩展程序")时所需的条件与责任。用户安装并使用本扩展程序即视为同意本条款。
 
 </div>
 </div>
@@ -98,7 +98,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-本扩展程序的源代码许可证遵循 [GitHub 仓库](https://github.com/hs-shell/dotbugi)的 LICENSE 文件。
+本扩展程序的源代码许可证遵循 [GitHub 仓库](https://github.com/hs-shell/dotboogi)的 LICENSE 文件。
 
 </div>
 </div>

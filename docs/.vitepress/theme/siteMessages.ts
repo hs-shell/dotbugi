@@ -55,7 +55,7 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
     goHome: '홈으로',
   },
   'en-US': {
-    brand: '돋부기',
+    brand: 'Dotboogi',
     mainNav: 'Main menu',
     guide: 'Guide',
     updates: 'Updates',
@@ -87,7 +87,7 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
     goHome: 'Go home',
   },
   'ja-JP': {
-    brand: '돋부기',
+    brand: 'Dotboogi',
     mainNav: 'メインメニュー',
     guide: '使い方',
     updates: '更新履歴',
@@ -119,7 +119,7 @@ export const siteMessages: Record<SiteLang, SiteMessages> = {
     goHome: 'ホームへ',
   },
   'zh-CN': {
-    brand: '돋부기',
+    brand: 'Dotboogi',
     mainNav: '主菜单',
     guide: '使用方法',
     updates: '更新日志',

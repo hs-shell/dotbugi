@@ -9,7 +9,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-These Terms govern your use of "HSU Dotbugi" (the "Extension"). By installing and using the Extension, you agree to these Terms.
+These Terms govern your use of "Dotboogi" (the "Extension"). By installing and using the Extension, you agree to these Terms.
 
 </div>
 </div>
@@ -98,7 +98,7 @@ The developer may modify, add, or discontinue features of the Extension at any t
 
 <div class="guide-body">
 
-The source code of the Extension is licensed under the terms specified in the LICENSE file of the [GitHub repository](https://github.com/hs-shell/dotbugi).
+The source code of the Extension is licensed under the terms specified in the LICENSE file of the [GitHub repository](https://github.com/hs-shell/dotboogi).
 
 </div>
 </div>

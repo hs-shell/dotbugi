@@ -4,7 +4,7 @@ title: Service Overview
 
 <div class="guide-row">
 
-## Dotbugi
+## Dotboogi
 
 <div class="guide-body">
 
@@ -55,7 +55,7 @@ Assignment descriptions, quiz questions and answers, and the text of notices are
 
 <div class="guide-body">
 
-This information is stored only in your browser and is not sent to any Dotbugi server.
+This information is stored only in your browser and is not sent to any Dotboogi server.
 
 Events you add to the calendar are stored in your own Google Calendar.
 

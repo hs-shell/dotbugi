@@ -11,7 +11,7 @@
 - Added a setting to show lectures with no due date
 - Added course notices from the last 7 days above the list
 - Added a setting to hide the notice popups on the LMS main page
-- Added a way to delete all Google Calendar events added by Dotbugi, and fixed events being added twice
+- Added a way to delete all Google Calendar events added by Dotboogi, and fixed events being added twice
 - Fixed the player stopping early or skipping videos
 - Fixed new courses being turned off when the semester changes
 

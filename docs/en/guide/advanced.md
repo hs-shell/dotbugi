@@ -96,7 +96,7 @@ Save lectures as MP4 files. Encrypted videos cannot be saved.
 Keep the dashboard open on the right of the browser. It stays open when you change pages.
 
 1. In Settings, choose **Side panel** under **Dashboard location**.
-2. Open and close it with the handle on the right of the LMS, or with the Dotbugi icon in the toolbar.
+2. Open and close it with the handle on the right of the LMS, or with the Dotboogi icon in the toolbar.
 
 <SidePanelDrawing />
 

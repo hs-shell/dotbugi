@@ -60,7 +60,7 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
     },
   },
   'en-US': {
-    launcher: { label: 'Where the Dotbugi button is, at the bottom right of the LMS', callout: 'Dotbugi button' },
+    launcher: { label: 'Where the Dotboogi button is, at the bottom right of the LMS', callout: 'Dotboogi button' },
     sidePanel: {
       label: 'The side panel open on the right of the LMS, with its handle',
       callout: 'Handle',
@@ -69,12 +69,12 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
     },
     player: {
       label: 'Where the player button is, at the bottom of the left menu of the LMS',
-      chip: 'Dotbugi player',
+      chip: 'Dotboogi player',
       count: '3',
       callout: 'Player button',
     },
     expired: {
-      label: 'The sign-in expiry notice above the Dotbugi button, at the bottom right of the LMS',
+      label: 'The sign-in expiry notice above the Dotboogi button, at the bottom right of the LMS',
       tag: 'Expired',
       text: 'Calendar login',
       action: 'Log in again',
@@ -107,16 +107,16 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
     },
   },
   'ja-JP': {
-    launcher: { label: 'LMS画面の右下にあるドットブギボタンの位置', callout: 'ドットブギボタン' },
+    launcher: { label: 'LMS画面の右下にあるDotboogiボタンの位置', callout: 'Dotboogiボタン' },
     sidePanel: { label: 'LMS画面の右側に開いたサイドパネルと取っ手', callout: '取っ手', close: '閉じる' },
     player: {
       label: 'LMSの左メニューの下にあるプレーヤーボタンの位置',
-      chip: 'ドットブギプレーヤー',
+      chip: 'Dotboogiプレーヤー',
       count: '3件',
       callout: 'プレーヤーボタン',
     },
     expired: {
-      label: 'LMS画面の右下、ドットブギボタンの上に出るログイン期限切れの通知',
+      label: 'LMS画面の右下、Dotboogiボタンの上に出るログイン期限切れの通知',
       tag: '期限切れ',
       text: 'カレンダー',
       action: '再ログイン',
@@ -149,16 +149,16 @@ export const drawingMessages: Record<SiteLang, DrawingMessages> = {
     },
   },
   'zh-CN': {
-    launcher: { label: '돋부기按钮在 LMS 页面右下角的位置', callout: '돋부기按钮' },
+    launcher: { label: 'Dotboogi 按钮在 LMS 页面右下角的位置', callout: 'Dotboogi 按钮' },
     sidePanel: { label: 'LMS 页面右侧打开的侧边栏和拉手', callout: '拉手', close: '关闭' },
     player: {
       label: '播放器按钮在 LMS 左侧菜单下方的位置',
-      chip: '돋부기播放器',
+      chip: 'Dotboogi 播放器',
       count: '3个',
       callout: '播放器按钮',
     },
     expired: {
-      label: 'LMS 页面右下角、돋부기按钮上方出现的登录过期通知',
+      label: 'LMS 页面右下角、Dotboogi 按钮上方出现的登录过期通知',
       tag: '已过期',
       text: '日历登录',
       action: '重新登录',

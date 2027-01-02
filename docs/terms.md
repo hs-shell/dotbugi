@@ -9,7 +9,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-본 약관은 사용자가 "HSU 돋부기"(이하 "본 확장 프로그램")를 이용함에 있어 필요한 조건과 책임을 규정합니다. 본 확장 프로그램을 설치·사용함으로써 사용자는 본 약관에 동의한 것으로 간주됩니다.
+본 약관은 사용자가 "돋부기"(이하 "본 확장 프로그램")를 이용함에 있어 필요한 조건과 책임을 규정합니다. 본 확장 프로그램을 설치·사용함으로써 사용자는 본 약관에 동의한 것으로 간주됩니다.
 
 </div>
 </div>
@@ -98,7 +98,7 @@ effective: 2026/05/13
 
 <div class="guide-body">
 
-본 확장 프로그램의 소스 코드 라이선스는 [GitHub 저장소](https://github.com/hs-shell/dotbugi)의 LICENSE 파일을 따릅니다.
+본 확장 프로그램의 소스 코드 라이선스는 [GitHub 저장소](https://github.com/hs-shell/dotboogi)의 LICENSE 파일을 따릅니다.
 
 </div>
 </div>

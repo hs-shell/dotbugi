@@ -59,7 +59,7 @@ Beyond the necessary LMS web content and the credentials needed for Google Calen
 
 ### Regarding Storage/Deletion of Google User Data
 
-Only when you ask to sync the calendar or delete events, this extension accesses your Google Calendar via Google OAuth2. It retrieves events to check for duplicates and to find the events Dotbugi added. **No Google Calendar event information is stored or shared**; data is loaded temporarily for these checks and then discarded immediately. You can delete all events added by Dotbugi at once in the settings.
+Only when you ask to sync the calendar or delete events, this extension accesses your Google Calendar via Google OAuth2. It retrieves events to check for duplicates and to find the events Dotboogi added. **No Google Calendar event information is stored or shared**; data is loaded temporarily for these checks and then discarded immediately. You can delete all events added by Dotboogi at once in the settings.
 
 ### dotbugi-mcp Connection (Local Hand-off Only)
 

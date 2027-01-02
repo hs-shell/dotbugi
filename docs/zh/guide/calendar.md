@@ -51,7 +51,7 @@ title: Google 日历同步
 
 <div class="guide-body">
 
-登录过期后，돋부기按钮上方会出现通知。点击 **重新登录**。
+登录过期后，Dotboogi 按钮上方会出现通知。点击 **重新登录**。
 
 <ExpiredDrawing />
 

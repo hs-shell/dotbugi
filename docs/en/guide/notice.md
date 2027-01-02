@@ -14,9 +14,9 @@ title: Notice
 
 <div class="guide-body">
 
-The university LMS is cracking down on viewing with speed-up programs. Dotbugi is not a speed-up program.
+The university LMS is cracking down on viewing with speed-up programs. Dotboogi is not a speed-up program.
 
-| Item          | Dotbugi player               |
+| Item          | Dotboogi player              |
 | ------------- | ---------------------------- |
 | Playback      | Same as watching it yourself |
 | Playback time | Not changed                  |

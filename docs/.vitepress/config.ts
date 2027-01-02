@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress';
 export default defineConfig({
   title: '돋부기',
   base: '/dotboogi/',
-  description: 'dotbugi 사용 가이드 및 업데이트 내역',
+  description: '돋부기 사용 가이드 및 업데이트 내역',
   // 디자인이 밝은 화면 하나라 시스템 설정과 무관하게 항상 밝게 보여준다
   appearance: false,
 
@@ -30,14 +30,17 @@ export default defineConfig({
     en: {
       label: 'English',
       lang: 'en-US',
+      title: 'Dotboogi',
     },
     ja: {
       label: '日本語',
       lang: 'ja-JP',
+      title: 'Dotboogi',
     },
     zh: {
       label: '中文',
       lang: 'zh-CN',
+      title: 'Dotboogi',
     },
   },
 });

@@ -4,7 +4,7 @@ title: 服务概览
 
 <div class="guide-row">
 
-## Dotbugi
+## Dotboogi
 
 <div class="guide-body">
 
@@ -55,7 +55,7 @@ title: 服务概览
 
 <div class="guide-body">
 
-读取的信息仅保存在您使用的浏览器中，不会发送到 Dotbugi 服务器。
+读取的信息仅保存在您使用的浏览器中，不会发送到 Dotboogi 服务器。
 
 添加到日历的日程保存在您自己的 Google 日历中。
 

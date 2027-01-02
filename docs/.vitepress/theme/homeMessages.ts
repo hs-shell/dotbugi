@@ -69,10 +69,10 @@ export const homeMessages: Record<SiteLang, HomeMessages> = {
   'en-US': {
     hero: {
       title: 'We track down your hidden assignments',
-      lead: 'Dotbugi finds your remaining lectures, assignments, and quizzes on the LMS and lists them in deadline order.',
+      lead: 'Dotboogi finds your remaining lectures, assignments, and quizzes on the LMS and lists them in deadline order.',
       install: 'Open a case',
       installNote: 'Installs from the Chrome Web Store. Works on **Edge**, **Brave**, and **Dia** too.',
-      mascotAlt: 'Dotbugi, a character with a magnifying-glass face, wearing a checked jacket',
+      mascotAlt: 'Dotboogi, a character with a magnifying-glass face, wearing a checked jacket',
     },
     casesTitle: 'Cases we take on',
     cases: {
@@ -107,18 +107,18 @@ export const homeMessages: Record<SiteLang, HomeMessages> = {
     },
     report: {
       title: 'Here is what the report looks like',
-      body: 'Click the Dotbugi icon at the bottom right of the LMS to open it. The list refreshes every hour, and you can right-click an item to hide it.',
+      body: 'Click the Dotboogi icon at the bottom right of the LMS to open it. The list refreshes every hour, and you can right-click an item to hide it.',
       languages: 'Available in 한국어, English, 中文, and 日本語.',
-      imageAlt: 'Task list in the Dotbugi dashboard',
+      imageAlt: 'Task list in the Dotboogi dashboard',
     },
   },
   'ja-JP': {
     hero: {
       title: '隠れた課題、見つけ出します',
-      lead: 'ドットブギがLMSから残りの講義・課題・クイズを探し、締切順に表示します。',
+      lead: 'DotboogiがLMSから残りの講義・課題・クイズを探し、締切順に表示します。',
       install: '依頼する',
       installNote: 'Chromeウェブストアからインストールします。**Edge**、**Brave**、**Dia**でも使えます。',
-      mascotAlt: 'チェックのジャケットを着た、虫眼鏡の顔をしたドットブギのキャラクター',
+      mascotAlt: 'チェックのジャケットを着た、虫眼鏡の顔をしたDotboogiのキャラクター',
     },
     casesTitle: 'こんな依頼、承ります',
     cases: {
@@ -153,18 +153,18 @@ export const homeMessages: Record<SiteLang, HomeMessages> = {
     },
     report: {
       title: '報告書はこんな形です',
-      body: 'LMS画面の右下にあるドットブギのアイコンを押すと開きます。一覧は1時間ごとに更新され、不要な項目は右クリックで非表示にできます。',
+      body: 'LMS画面の右下にあるDotboogiのアイコンを押すと開きます。一覧は1時間ごとに更新され、不要な項目は右クリックで非表示にできます。',
       languages: '한국어、English、中文、日本語で表示できます。',
-      imageAlt: 'ドットブギのダッシュボードのタスク一覧',
+      imageAlt: 'Dotboogiのダッシュボードのタスク一覧',
     },
   },
   'zh-CN': {
     hero: {
       title: '作业藏在哪，帮你找出来',
-      lead: '돋부기会在 LMS 中找出剩下的课程、作业和测验，并按截止时间排列。',
+      lead: 'Dotboogi 会在 LMS 中找出剩下的课程、作业和测验，并按截止时间排列。',
       install: '立即委托',
       installNote: '从 Chrome 应用商店安装。**Edge**、**Brave**、**Dia** 也能用。',
-      mascotAlt: '身穿格纹夹克、长着放大镜脸的돋부기角色',
+      mascotAlt: '身穿格纹夹克、长着放大镜脸的 Dotboogi 角色',
     },
     casesTitle: '承接这些委托',
     cases: {
@@ -199,9 +199,9 @@ export const homeMessages: Record<SiteLang, HomeMessages> = {
     },
     report: {
       title: '调查报告长这样',
-      body: '点击 LMS 页面右下角的돋부기图标即可打开。列表每 1 小时刷新一次，不需要的项目可以右键隐藏。',
+      body: '点击 LMS 页面右下角的 Dotboogi 图标即可打开。列表每 1 小时刷新一次，不需要的项目可以右键隐藏。',
       languages: '支持한국어、English、中文、日本語。',
-      imageAlt: '돋부기仪表盘中的任务列表',
+      imageAlt: 'Dotboogi 仪表盘中的任务列表',
     },
   },
 };
