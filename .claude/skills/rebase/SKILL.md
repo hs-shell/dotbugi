@@ -2,7 +2,7 @@
 description: Use when the user asks to "rebase" / "리베이스", "catch up with main" / "main 따라잡기", "bring it up to the latest main" / "main 최신으로 올려", "resolve conflicts" / "충돌 해결", etc., or when a PR branch is behind main and has conflicts
 ---
 
-Rebase the current branch onto the latest `origin/main` so that my commits are replayed on top of it, and resolve conflicts if any. (Repository: `hs-shell/dotbugi`)
+Rebase the current branch onto the latest `origin/main` so that my commits are replayed on top of it, and resolve conflicts if any. (Repository: `hs-shell/dotboogi`)
 
 ## Step 0: Check
 

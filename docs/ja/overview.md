@@ -3,7 +3,7 @@
 ## プライバシーポリシー
 
 ::: info
-[https://hs-shell.github.io/dotbugi/ja/privacy](https://hs-shell.github.io/dotbugi/ja/privacy)
+[https://hs-shell.github.io/dotboogi/ja/privacy](https://hs-shell.github.io/dotboogi/ja/privacy)
 :::
 
 ## 漢城大学校 LMS の講義・課題・クイズを一目で

@@ -223,6 +223,25 @@ describe('highlightCurrentWeek', () => {
     expect(document.getElementById('dotbugi-scroll-current-week')).toBeNull();
   });
 
+  it.each([
+    ['before the new year', new Date(2026, 11, 31, 12), ''],
+    ['after the new year', new Date(2027, 0, 1, 12), ''],
+    ['after the new year with the old year in the section', new Date(2027, 0, 1, 12), '2026-12-30'],
+  ])('marks a week that crosses the new year, %s', (_, today, label) => {
+    vi.setSystemTime(today);
+    render(section(1, '1주차 [12월23일 - 12월29일]') + section(2, '2주차 [12월30일 - 1월5일]', label));
+    highlightCurrentWeek();
+    expect(document.querySelectorAll('[data-dotbugi-current-week]')).toHaveLength(1);
+    expect(document.querySelector('#section-2 [data-dotbugi-current-week]')).not.toBeNull();
+  });
+
+  it('does not mark a week that crosses the new year on other days', () => {
+    vi.setSystemTime(new Date(2027, 0, 6, 12));
+    render(section(2, '2주차 [12월30일 - 1월5일]'));
+    highlightCurrentWeek();
+    expect(document.querySelector('[data-dotbugi-current-week]')).toBeNull();
+  });
+
   it('현재 학기 강의가 아니면(.course_box_current 없음) 아무것도 하지 않는다', () => {
     render(section(2, '2주차 [3월18일 - 3월24일]'), false);
     highlightCurrentWeek();

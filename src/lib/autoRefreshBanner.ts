@@ -1,4 +1,7 @@
 import i18n from '@/i18n';
+import { isNewDesign, onPageDesignChange } from '@/lib/pageDesign';
+import { hideOffToday } from '@/lib/autoRefreshSetting';
+import { createNewStatusBar, createOffBar } from '@/lib/courseStatus/newStatusBar';
 
 const BANNER_ID = 'dotbugi-auto-refresh-banner';
 const BANNER_HEIGHT = 36;
@@ -37,25 +40,63 @@ function shiftPage(offset: number) {
   document.body.style.marginTop = offset ? `${offset}px` : '';
 }
 
+const BANNER_STYLE = `
+  position:fixed;top:0;left:0;right:0;z-index:99999;height:${BANNER_HEIGHT}px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--dotbugi-font,inherit);font-size:13px;font-weight:500;background:${BANNER_BG};color:${BANNER_TEXT};
+`;
+
+const LINK_STYLE = `color:${BANNER_TEXT};text-decoration:underline;font-weight:700;cursor:pointer;`;
+
+/** 새 디자인의 마지막 새로고침 문구. 꺼 두면 며칠 지났을 수 있어 오늘이 아니면 날짜도 적는다 */
+export function lastRefreshText(time: number | null) {
+  if (!time) return t('autoRefresh.banner.notLoaded');
+  const date = new Date(time);
+  const isToday = date.toDateString() === new Date().toDateString();
+  const day = isToday ? '' : `${date.getMonth() + 1}/${date.getDate()} `;
+  return t('autoRefresh.banner.lastShort', { time: day + formatTime(time) });
+}
+
+// 디자인이 바뀌면 마지막 내용으로 다시 그린다
+let repaint: (() => void) | null = null;
+onPageDesignChange(() => repaint?.());
+
+/** 새 디자인: 화면을 밀지 않고 위쪽 가운데에 떠 있는 알림 */
+function renderMessage(lastRefreshedAt: number | null, state: AutoRefreshBannerState, onRefresh: () => void) {
+  const old = document.getElementById(BANNER_ID);
+  if (old && !old.dataset.message) shiftPage(0);
+  old?.remove();
+  const close = () => {
+    hideOffToday();
+    removeAutoRefreshBanner();
+  };
+  const message =
+    state === 'idle'
+      ? createOffBar(lastRefreshText(lastRefreshedAt), onRefresh, close)
+      : createNewStatusBar(state, onRefresh);
+  message.id = BANNER_ID;
+  message.dataset.message = 'true';
+  document.body.appendChild(message);
+}
+
 /** 자동 새로고침이 꺼져 있을 때 상단에 계속 띄우는 배너. 다시 부르면 내용만 바꾼다 */
 export function renderAutoRefreshBanner(
   lastRefreshedAt: number | null,
   state: AutoRefreshBannerState,
   onRefresh: () => void
 ) {
+  repaint = () => renderAutoRefreshBanner(lastRefreshedAt, state, onRefresh);
+  if (isNewDesign()) return renderMessage(lastRefreshedAt, state, onRefresh);
   let banner = document.getElementById(BANNER_ID);
-  if (!banner) {
+  if (!banner || banner.dataset.message) {
+    banner?.remove();
     banner = document.createElement('div');
     banner.id = BANNER_ID;
     banner.setAttribute('role', 'status');
-    banner.style.cssText = `
-      position:fixed;top:0;left:0;right:0;z-index:99999;height:${BANNER_HEIGHT}px;
-      display:flex;align-items:center;justify-content:center;gap:8px;
-      font-size:13px;font-weight:500;background:${BANNER_BG};color:${BANNER_TEXT};
-    `;
     document.body.appendChild(banner);
     shiftPage(BANNER_HEIGHT);
   }
+  banner.style.cssText = BANNER_STYLE;
 
   const parts = [
     t('autoRefresh.banner.off'),
@@ -77,7 +118,7 @@ export function renderAutoRefreshBanner(
   const link = document.createElement('a');
   link.href = '#';
   link.textContent = t('autoRefresh.banner.refresh');
-  link.style.cssText = `color:${BANNER_TEXT};text-decoration:underline;font-weight:700;cursor:pointer;`;
+  link.style.cssText = LINK_STYLE;
   link.addEventListener('click', (e) => {
     e.preventDefault();
     onRefresh();
@@ -86,8 +127,9 @@ export function renderAutoRefreshBanner(
 }
 
 export function removeAutoRefreshBanner() {
+  repaint = null;
   const banner = document.getElementById(BANNER_ID);
   if (!banner) return;
   banner.remove();
-  shiftPage(0);
+  if (!banner.dataset.message) shiftPage(0);
 }

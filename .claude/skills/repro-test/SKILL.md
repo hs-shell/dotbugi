@@ -8,14 +8,14 @@ It helps to find the location of the cause of the issue/report first with `/anal
 
 ## Step 1: Pin down the reproduction conditions
 
-- For a bug issue, read the symptom and input with `gh issue view <number> --repo hs-shell/dotbugi --json title,body`.
+- For a bug issue, read the symptom and input with `gh issue view <number> --repo hs-shell/dotboogi --json title,body`.
 - Summarize in one sentence "with what input / what was expected / what actually happens".
 
 ## Step 2: Write the test (this project's pattern)
 
 - Location: `src/__tests__/<target>.test.ts` (prefer adding a case to an existing file; otherwise create a new one).
 - Framework: **vitest** (`import { describe, it, expect } from 'vitest'`); import the target with the `@/` alias.
-- **HTML parsing bugs**: there is no fixture directory — **write an inline HTML snippet, create a Document with DOMParser** and feed it to the parser. (For bugs in the LMS parser itself, write the reproduction test in the `@dotbugi/lms-parser` repository)
+- **HTML parsing bugs**: there is no fixture directory — **write an inline HTML snippet, create a Document with DOMParser** and feed it to the parser. (For bugs in the LMS parser itself, write the reproduction test in the `@dotboogi/parser` repository)
   ```ts
   function makeDoc(html: string): Document {
     return new DOMParser().parseFromString(html, 'text/html');

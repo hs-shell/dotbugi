@@ -1,7 +1,7 @@
-import type { CourseBase } from '@dotbugi/lms-parser';
+import type { CourseBase } from '@dotboogi/parser';
 
 // 파서와 공유하는 타입은 패키지를 단일 출처로 삼아 정의가 어긋나지 않게 한다
-export type { CourseBase, VodAttendanceData } from '@dotbugi/lms-parser';
+export type { CourseBase, ScrapeKind, ScrapeStep, StepReport, VodAttendanceData } from '@dotboogi/parser';
 
 export type Vod = CourseBase & {
   week: number;
@@ -30,6 +30,15 @@ export type Quiz = CourseBase & {
   url: string;
   dueDate: string | null;
   isSubmit: boolean;
+};
+
+export type Announcement = {
+  courseId: string;
+  courseTitle: string;
+  title: string;
+  url: string;
+  /** 작성일 (YYYY-MM-DD) */
+  date: string;
 };
 
 export type TimeDifferenceResult = {

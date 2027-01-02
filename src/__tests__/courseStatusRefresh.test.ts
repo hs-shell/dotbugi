@@ -6,6 +6,7 @@ import { loadAutoRefresh } from '@/lib/autoRefreshSetting';
 import {
   isFetchCacheValid,
   load,
+  loadAllData,
   loadCourseData,
   loadSessionCourseData,
   saveCourseData,
@@ -15,6 +16,7 @@ import {
 import { injectBadgesIntoDOM } from '@/lib/courseStatus/badge';
 import { hideStatusBar, showStatusBar } from '@/lib/courseStatus/statusBar';
 import { removeAutoRefreshBanner } from '@/lib/autoRefreshBanner';
+import { stubChromeStorage } from './renderHook';
 
 vi.mock('@/lib/fetchCourseData', () => ({ scrapeCourseData: vi.fn() }));
 vi.mock('@/lib/autoRefreshSetting', () => ({ loadAutoRefresh: vi.fn() }));
@@ -35,13 +37,22 @@ vi.mock('@/lib/courseStatus/storage', () => ({
 
 const COURSE_ID = '42';
 const STORED_VOD = { courseId: COURSE_ID, title: '저장된 강의' };
-const EMPTY_SCRAPE = { vodDataArray: [], vodAttendanceArray: [], assignDataArray: [], quizDataArray: [] };
+const EMPTY_SCRAPE = {
+  vodDataArray: [],
+  vodAttendanceArray: [],
+  assignDataArray: [],
+  quizDataArray: [],
+  announcementArray: [],
+  failed: [],
+};
 
+const chromeStore: Record<string, unknown> = {};
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const bannerLink = () => document.querySelector<HTMLAnchorElement>('#dotbugi-auto-refresh-banner a');
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubGlobal('chrome', stubChromeStorage(chromeStore).chromeStub);
   removeAutoRefreshBanner();
   window.history.pushState({}, '', `/course/view.php?id=${COURSE_ID}`);
   // 추적 중인 과목
@@ -76,6 +87,22 @@ describe('강의 상세 페이지 — 자동 새로고침 꺼짐', () => {
   });
 });
 
+describe('course page — manual refresh banner time', () => {
+  afterEach(() => {
+    delete chromeStore.lastRequestTime;
+  });
+
+  it('shows the stored last refresh time', async () => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(false);
+    chromeStore.lastRequestTime = String(Date.now());
+
+    await injectCourseStatus();
+    await flush();
+
+    expect(bannerLink()!.parentElement!.textContent).toContain('autoRefresh.banner.last');
+  });
+});
+
 describe('강의 상세 페이지 — 페이지 이동 시 중단', () => {
   it('조회 중 페이지를 떠나면 요청을 중단하고, 저장·오류 표시 없이 상태 바를 원래대로 숨긴다', async () => {
     vi.mocked(loadAutoRefresh).mockResolvedValue(true);
@@ -91,7 +118,7 @@ describe('강의 상세 페이지 — 페이지 이동 시 중단', () => {
 
     expect(scrapeCourseData).toHaveBeenCalled();
     expect(saveCourseData).not.toHaveBeenCalled();
-    expect(showStatusBar).not.toHaveBeenCalledWith('error');
+    expect(showStatusBar).not.toHaveBeenCalledWith('error', expect.any(Function));
     expect(hideStatusBar).toHaveBeenCalled();
   });
 });
@@ -153,7 +180,7 @@ describe('강의 상세 페이지 — 자동 새로고침 켜짐', () => {
     vi.mocked(scrapeCourseData).mockRejectedValue(new Error('500'));
     await injectCourseStatus();
     await flush();
-    expect(showStatusBar).toHaveBeenLastCalledWith('error');
+    expect(showStatusBar).toHaveBeenLastCalledWith('error', expect.any(Function));
   });
 
   it('뒤로/앞으로 이동이고 캐시가 유효하면 저장 데이터만 보여 주고 다시 조회하지 않는다', async () => {
@@ -175,5 +202,66 @@ describe('강의 상세 페이지 — 자동 새로고침 켜짐', () => {
 
     expect(injectBadgesIntoDOM).toHaveBeenCalledWith([], [], [], new Set(['h']));
     expect(scrapeCourseData).not.toHaveBeenCalled();
+  });
+});
+
+describe('course page — partially failed read', () => {
+  const OLD_ASSIGN = { courseId: COURSE_ID, title: 'old assign' };
+  const OTHER_ASSIGN = { courseId: '7', title: 'other course' };
+  const NOTICE = { courseId: COURSE_ID, courseTitle: '', title: 'old notice', url: 'n1', date: '2024-01-01' };
+
+  beforeEach(() => {
+    vi.mocked(loadAutoRefresh).mockResolvedValue(true);
+    chromeStore.announcements = [NOTICE];
+    vi.mocked(scrapeCourseData).mockResolvedValue({ ...EMPTY_SCRAPE, failed: ['assign', 'announcement'] } as never);
+  });
+
+  afterEach(() => {
+    delete chromeStore.announcements;
+    delete chromeStore.absences;
+  });
+
+  it('keeps the stored items of a failed kind for a tracked course, in storage and badges', async () => {
+    const all = { vods: [STORED_VOD], assigns: [OLD_ASSIGN, OTHER_ASSIGN], quizzes: [] };
+    vi.mocked(loadAllData).mockResolvedValueOnce(all as never);
+
+    await injectCourseStatus();
+    await flush();
+    await flush();
+
+    expect(saveCourseData).toHaveBeenCalledWith(COURSE_ID, [], [OLD_ASSIGN], [], all);
+    expect(injectBadgesIntoDOM).toHaveBeenLastCalledWith([], [OLD_ASSIGN], [], expect.any(Set));
+    expect(chromeStore.announcements).toEqual([NOTICE]);
+    expect(setFetchCache).toHaveBeenCalledWith(COURSE_ID);
+    expect(showStatusBar).toHaveBeenLastCalledWith('success');
+  });
+
+  it('stores the absence count of a tracked course only when the course page was read', async () => {
+    chromeStore.absences = { [COURSE_ID]: 2 };
+    await injectCourseStatus();
+    await flush();
+    await flush();
+    expect(chromeStore.absences).toEqual({ [COURSE_ID]: 2 });
+
+    vi.mocked(scrapeCourseData).mockResolvedValue({ ...EMPTY_SCRAPE, absenceCount: 5 } as never);
+    await injectCourseStatus();
+    await flush();
+    await flush();
+    expect(chromeStore.absences).toEqual({ [COURSE_ID]: 5 });
+  });
+
+  it('keeps the session items of a failed kind for an untracked course', async () => {
+    vi.mocked(load).mockResolvedValue(null);
+    vi.mocked(loadSessionCourseData).mockReturnValueOnce({
+      vods: [STORED_VOD],
+      assigns: [OLD_ASSIGN],
+      quizzes: [],
+    } as never);
+
+    await injectCourseStatus();
+    await flush();
+
+    expect(saveSessionCourseData).toHaveBeenCalledWith(COURSE_ID, [], [OLD_ASSIGN], []);
+    expect(injectBadgesIntoDOM).toHaveBeenLastCalledWith([], [OLD_ASSIGN], [], expect.any(Set));
   });
 });

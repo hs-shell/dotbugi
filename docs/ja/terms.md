@@ -1,7 +1,7 @@
 # Dotbugi 利用規約
 
 ::: info
-[**Dotbugi**](https://github.com/hs-shell/dotbugi) 利用規約
+[**Dotbugi**](https://github.com/hs-shell/dotboogi) 利用規約
 :::
 
 **施行日:** 2026/05/13
@@ -48,7 +48,7 @@
 
 ## 8. ライセンス
 
-本拡張機能のソースコードのライセンスは [GitHub リポジトリ](https://github.com/hs-shell/dotbugi)の LICENSE ファイルに従います。
+本拡張機能のソースコードのライセンスは [GitHub リポジトリ](https://github.com/hs-shell/dotboogi)の LICENSE ファイルに従います。
 
 ## 9. 準拠法および紛争解決
 

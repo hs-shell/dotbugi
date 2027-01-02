@@ -37,8 +37,7 @@ const { open, root, trigger, onFocusout } = useDisclosureMenu();
           :lang="item.lang"
           :aria-current="item.lang === siteLang ? 'true' : undefined"
         >
-          <span>{{ item.name }}</span
-          ><span class="code">{{ item.code }}</span>
+          <span>{{ item.name }}</span><span class="code">{{ item.code }}</span>
         </a>
       </li>
     </ul>
