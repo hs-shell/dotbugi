@@ -1,0 +1,109 @@
+/* LMS 와 확장 화면을 그린 그림의 공통 색과 부품 */
+.drawing {
+  position: relative;
+  color: #26211c;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* 말풍선을 가리키는 대상 기준으로 배치 */
+.drawing-target {
+  position: relative;
+}
+
+/* 패널 옆에 자리가 있으면 바깥(wide), 없으면 대상 옆(narrow) 말풍선을 쓴다 */
+.drawing .callout.drawing-narrow {
+  display: none;
+}
+
+@container (max-width: 469px) {
+  .drawing .callout.drawing-wide {
+    display: none;
+  }
+
+  .drawing .callout.drawing-narrow {
+    display: inline-flex;
+  }
+}
+
+.drawing-panel {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 350px;
+  overflow: hidden;
+  border: 1px solid #26211c;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.drawing-side {
+  container-type: inline-size;
+  width: 500px;
+  max-width: 100%;
+}
+
+.drawing-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.drawing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 44px;
+  padding: 0 16px;
+  border-top: 1px solid #d8d2ca;
+}
+
+.drawing-bar {
+  display: block;
+  flex: none;
+  height: 8px;
+  background: #d8d2ca;
+}
+
+.drawing-bar.soft {
+  background: #e6e0d8;
+}
+
+.drawing-icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing-icon.faded {
+  color: #b8afa4;
+}
+
+.drawing-muted {
+  color: #625a52;
+}
+
+.drawing-menu {
+  position: absolute;
+  top: 47px;
+  right: 12px;
+  width: 168px;
+  border: 1px solid #26211c;
+  background: #fff;
+}
+
+.drawing-menu > div {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 14px;
+}

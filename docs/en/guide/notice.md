@@ -1,34 +1,28 @@
-# Notice
+---
+title: Notice
+---
 
-## Regarding Changes to the LMS Attendance System
+<div class="guide-row">
 
-Recently, the university LMS has strengthened enforcement against abnormal viewing using external speed-up programs.
+<div>
 
-Some users may be concerned about whether Dotbugi's auto-play feature falls under this category, so we'd like to clarify.
+## Notice regarding LMS attendance
 
-### Dotbugi is NOT a Speed-Up Program
+<p class="guide-date">3/21/2026</p>
 
-Here's how Dotbugi's auto-play works compared to speed-up programs:
+</div>
 
-|                            | External Speed-Up Programs      | Dotbugi Auto-Play                 |
-| -------------------------- | ------------------------------- | --------------------------------- |
-| Playback Speed             | Changed to 2x, 4x, etc.         | **Maintains 1x (original speed)** |
-| Playback Time Manipulation | Shortens playback time          | **No manipulation**               |
-| LMS Records                | Mismatch with actual study time | **Playback time = Study time**    |
-| Attendance                 | Risk of rejection               | **Normally recognized**           |
+<div class="guide-body">
 
-### What Dotbugi Does
+The university LMS is cracking down on viewing with speed-up programs. Dotbugi is not a speed-up program.
 
-- **Automatically plays unwatched lectures in sequence** (click automation)
-- **Automatically skips** already attended lectures
-- **Resumes playback** from previously watched position
+| Item          | Dotbugi player               |
+| ------------- | ---------------------------- |
+| Playback      | Same as watching it yourself |
+| Playback time | Not changed                  |
+| LMS records   | Match actual study time      |
 
-### What Dotbugi Does NOT Do
+It only plays lectures one after another; it does not change video speed or study records.
 
-- Change video playback speed
-- Manipulate playback time or study records
-- Bypass or tamper with the LMS system
-
-::: tip Summary
-Dotbugi operates **exactly the same** as manually pressing the play button yourself. It simply plays multiple lectures in sequence as a convenience feature and does not interfere with video speed or study records in any way.
-:::
+</div>
+</div>
