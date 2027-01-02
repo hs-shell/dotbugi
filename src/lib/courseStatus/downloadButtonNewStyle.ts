@@ -1,7 +1,7 @@
 // 새 디자인의 강의 페이지 다운로드 태그 (downloadButton.ts 의 Shadow DOM 에 넣는다). 모든 상태가 42×21px 로 같다
 export const NEW_DOWNLOAD_STYLE = `
 :host{all:initial;position:relative;display:inline-flex;align-items:center;margin:0 5px;vertical-align:middle;
-  font:700 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif;
+  font:700 12px/1 var(--dotbugi-font,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Yu Gothic',system-ui,sans-serif);
   font-variant-numeric:tabular-nums}
 button,.saved{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   width:42px;height:21px;border:1px solid #26211c;background-color:#ffffff;color:#26211c}

@@ -22,7 +22,7 @@ export default function KindTabs({ active, counts, onSelect }: KindTabsProps) {
           type="button"
           aria-pressed={active === kind}
           onClick={() => onSelect(kind)}
-          className={`flex h-[44px] shrink-0 cursor-pointer items-center gap-[5px] whitespace-nowrap border-b-2 pt-[2px] text-[14px] ${
+          className={`dotbugi-text-button flex h-[44px] shrink-0 cursor-pointer items-center gap-[5px] whitespace-nowrap border-b-2 pt-[2px] text-[14px] ${
             active === kind ? 'border-[#26211c] font-bold text-[#26211c]' : 'border-transparent text-[#575d69]'
           }`}
         >

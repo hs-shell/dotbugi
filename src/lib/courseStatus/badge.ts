@@ -1,4 +1,4 @@
-import { BASE_LINK } from '@dotbugi/lms-parser';
+import { BASE_LINK } from '@dotboogi/parser';
 
 import { Vod, Assign, Quiz } from '@/types';
 import { isAttended } from '@/lib/attendance';
@@ -115,7 +115,7 @@ function createBadge({ label, type, progress, tag }: StatusInfo): HTMLElement {
 
   badge.style.cssText = `
     display:inline-flex;align-items:center;padding:2px 8px;margin-left:8px;
-    border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;
+    border-radius:9999px;font-family:var(--dotbugi-font,inherit);font-size:11px;font-weight:600;line-height:1.4;
     background:${background};color:${text};border:1px solid ${border};
     white-space:nowrap;vertical-align:middle;
   `;
@@ -230,7 +230,7 @@ function injectWeeklyAttendanceDebug(vods: Vod[]) {
 
     badge.style.cssText = `
       display:inline-flex;align-items:center;padding:2px 8px;margin-left:8px;
-      border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;
+      border-radius:9999px;font-family:var(--dotbugi-font,inherit);font-size:11px;font-weight:600;line-height:1.4;
       background:${colors.bg};color:${colors.text};border:1px solid ${colors.border};
       white-space:nowrap;vertical-align:middle;
     `;

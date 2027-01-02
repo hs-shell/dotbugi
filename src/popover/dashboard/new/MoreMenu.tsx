@@ -10,8 +10,15 @@ import {
 
 const ITEM = 'h-[44px] cursor-pointer rounded-none px-[14px] text-[14px] focus:bg-[#efe9e0] focus:text-[#26211c]';
 
-export default function MoreMenu({ onSync, onOpenSettings }: { onSync: () => void; onOpenSettings: () => void }) {
-  const { t } = useTranslation('dashboard');
+interface MoreMenuProps {
+  isCalendarConnected: boolean;
+  onLogin: () => void;
+  onSync: () => void;
+  onOpenSettings: () => void;
+}
+
+export default function MoreMenu({ isCalendarConnected, onLogin, onSync, onOpenSettings }: MoreMenuProps) {
+  const { t } = useTranslation(['dashboard', 'common']);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -29,8 +36,8 @@ export default function MoreMenu({ onSync, onOpenSettings }: { onSync: () => voi
         sideOffset={0}
         className="min-w-[148px] rounded-none border-[#26211c] bg-white p-0 text-[#26211c] motion-reduce:animate-none"
       >
-        <DropdownMenuItem onClick={onSync} className={ITEM}>
-          {t('header.sync')}
+        <DropdownMenuItem onClick={isCalendarConnected ? onSync : onLogin} className={ITEM}>
+          {t(isCalendarConnected ? 'header.sync' : 'common:notice.calendarLogin')}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onOpenSettings} className={`${ITEM} border-t border-[#d8d2ca]`}>
           {t('header.settings')}

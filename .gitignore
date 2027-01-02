@@ -51,6 +51,8 @@ dist
 # VitePress
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs-v5/.vitepress/dist/
+docs-v5/.vitepress/cache/
 
 # hedwig-cg 로컬 코드 그래프 인덱스
 .hedwig-cg/

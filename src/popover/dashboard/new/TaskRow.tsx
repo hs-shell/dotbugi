@@ -22,7 +22,7 @@ export interface TaskRowActions {
 interface TaskRowProps extends TaskRowActions {
   task: Task;
   now: Date;
-  /** 주간 보기는 종류를 글자로 쓰고 남은 시간을 항상 보인다 */
+  /** 주간 보기는 남은 시간을 항상 보인다 */
   week?: boolean;
 }
 
@@ -42,7 +42,6 @@ export default function TaskRow(props: TaskRowProps) {
   const tone = taskTone(task, now);
   const open = openId === task.id;
   const showNote = week || tone !== 'left' || isExpired(task, now);
-  const kind = t(`kind.${task.kind}`);
   const downloading = task.kind === 'vod' && task.videos.some((vod) => vod.url === download.activeUrl);
 
   const content = (
@@ -53,21 +52,16 @@ export default function TaskRow(props: TaskRowProps) {
         {showNote ? noteLabel(task, now, t) : ''}
       </span>
       {/* 종류 이름이 긴 언어에서도 과목명이 한 줄에 들어가도록 남은 시간 칸 아래까지 쓴다 */}
-      <span
-        className={`col-span-2 col-start-2 flex min-w-0 items-center text-[12px] text-[#625a52] ${week ? 'mt-[1px]' : 'mt-[3px]'}`}
-      >
+      <span className="col-span-2 col-start-2 mt-[3px] flex min-w-0 items-center text-[12px] text-[#625a52]">
         {isNew(task) && NEW_TAG}
-        {!week && (
-          <span
-            className={`mr-[5px] flex h-[16px] shrink-0 items-center border px-[3px] pt-[1px] text-[10px] font-medium leading-none ${TONE_BOX[tone]}`}
-          >
-            {kind}
-          </span>
-        )}
-        <span title={task.courseTitle} className={`min-w-0 truncate ${week ? '' : 'relative top-[0.75px]'}`}>
+        <span
+          className={`mr-[5px] flex h-[16px] shrink-0 items-center border px-[3px] pt-[1px] text-[10px] font-medium leading-none ${TONE_BOX[tone]}`}
+        >
+          {t(`kind.${task.kind}`)}
+        </span>
+        <span title={task.courseTitle} className="relative top-[0.75px] min-w-0 truncate">
           {task.courseTitle}
         </span>
-        {week && <span className="shrink-0 whitespace-pre"> · {kind}</span>}
       </span>
     </>
   );

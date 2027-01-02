@@ -29,6 +29,7 @@ export type CalendarSyncResult = {
   tokenExpired: boolean;
 };
 
+export const CALENDAR_LINK = 'https://calendar.google.com/calendar';
 export const PRIMARY_EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
 
 const EVENT_COLOR_MAP: Record<string, string> = {

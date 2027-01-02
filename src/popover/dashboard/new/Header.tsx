@@ -15,6 +15,8 @@ interface HeaderProps {
   stale: boolean;
   refreshing: boolean;
   onRefresh: () => void;
+  isCalendarConnected: boolean;
+  onLogin: () => void;
   onSync: () => void;
   onOpenSettings: () => void;
 }
@@ -32,7 +34,7 @@ export default function Header(props: HeaderProps) {
             type="button"
             aria-pressed={props.screen === screen}
             onClick={() => props.onScreenChange(screen)}
-            className={`h-[44px] cursor-pointer whitespace-nowrap text-[19px] font-bold ${props.screen === screen ? 'text-[#26211c]' : 'text-[#756c63]'}`}
+            className={`dotbugi-text-button h-[44px] cursor-pointer whitespace-nowrap text-[19px] font-bold ${props.screen === screen ? 'text-[#26211c]' : 'text-[#756c63]'}`}
           >
             {t(`view.${screen}`)}
           </button>
@@ -74,7 +76,12 @@ export default function Header(props: HeaderProps) {
             <span data-stale className="absolute right-[8px] top-[10px] h-[8px] w-[8px] rounded-full bg-red-500" />
           )}
         </button>
-        <MoreMenu onSync={props.onSync} onOpenSettings={props.onOpenSettings} />
+        <MoreMenu
+          isCalendarConnected={props.isCalendarConnected}
+          onLogin={props.onLogin}
+          onSync={props.onSync}
+          onOpenSettings={props.onOpenSettings}
+        />
       </div>
     </header>
   );

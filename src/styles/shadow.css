@@ -39,9 +39,17 @@
 
 @layer base {
   :host {
-    font-family:
-      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Yu Gothic', system-ui,
-      sans-serif;
+    font-family: var(
+      --dotbugi-font,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      'Malgun Gothic',
+      'Apple SD Gothic Neo',
+      'Yu Gothic',
+      system-ui,
+      sans-serif
+    );
     line-height: 1.5;
     font-weight: 400;
 
@@ -217,6 +225,19 @@
   outline: 2px solid #7b2f31;
   outline-offset: -2px;
 }
+/* 글자가 흰 버튼은 바탕이 어두워 붉은 선이 안 보인다. 흰 선이 흰 화면과 붙지 않게 더 안쪽에 그린다 */
+.dotbugi-new button.text-white:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+/* 글자만 있는 버튼·링크는 네모 선이 글자를 덮으므로 밑줄로 위치를 알린다. 평소에도 밑줄이 있는 것과 구별되게 굵게 긋는다.
+   .dotbugi-new 밖의 알림에서도 쓴다 */
+:is(button, a).dotbugi-text-button:focus-visible,
+.dotbugi-new :is(button, a).dotbugi-text-button:focus-visible {
+  outline: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
 
 /* GitHub 별 배너 */
 .dotbugi-star:hover .dotbugi-star-text,
@@ -323,6 +344,24 @@
 }
 
 /* 알림의 진행 막대 */
+/* 동기화에서 빠진 할 일을 찾을 수 있게 잠깐 칠한다 */
+@keyframes dotbugi-found {
+  from,
+  60% {
+    background-color: #efe9e0;
+  }
+}
+.dotbugi-found {
+  animation: dotbugi-found 2.5s ease-out;
+}
+@keyframes dotbugi-notice-in {
+  from {
+    opacity: 0;
+  }
+}
+.dotbugi-notice-in {
+  animation: dotbugi-notice-in 0.25s ease-out;
+}
 @keyframes dotbugi-run {
   from {
     left: -30%;

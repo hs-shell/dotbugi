@@ -1,5 +1,92 @@
 # Changelog
 
+## [6.0.3](https://github.com/hs-shell/dotboogi/compare/v6.0.2...v6.0.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* remove the margin around the 128 px icon ([#407](https://github.com/hs-shell/dotboogi/issues/407)) ([6782a2e](https://github.com/hs-shell/dotboogi/commit/6782a2e830ddc1a44e1e34ee223e503b4dac3185))
+
+## [6.0.2](https://github.com/hs-shell/dotboogi/compare/v6.0.1...v6.0.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* make the bundled Japanese and Chinese fonts smaller ([#404](https://github.com/hs-shell/dotboogi/issues/404)) ([5a5bb36](https://github.com/hs-shell/dotboogi/commit/5a5bb363d118d1f2345aa11a8e7931bfb325f9c8))
+
+## [6.0.1](https://github.com/hs-shell/dotboogi/compare/v6.0.0...v6.0.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* show the kind tag in the week view list ([#399](https://github.com/hs-shell/dotboogi/issues/399)) ([fc57b2f](https://github.com/hs-shell/dotboogi/commit/fc57b2fbcbf8f3d27fb2eaed1cda7540a62befb5))
+* use one font for Japanese and for Chinese ([#397](https://github.com/hs-shell/dotboogi/issues/397)) ([995bb31](https://github.com/hs-shell/dotboogi/commit/995bb3102d72b72c86bef880bab5026aca67dce8))
+
+## [6.0.0](https://github.com/hs-shell/dotboogi/compare/v5.4.2...v6.0.0) (2027-01-01)
+
+
+### Features
+
+* add a setting that hides LMS popups ([#304](https://github.com/hs-shell/dotboogi/issues/304)) ([9f28cd8](https://github.com/hs-shell/dotboogi/commit/9f28cd8e0eb852b2b7d9aa1f0a1d39ffc6905d5e))
+* add a side panel for the dashboard ([#278](https://github.com/hs-shell/dotboogi/issues/278)) ([8c082fa](https://github.com/hs-shell/dotboogi/commit/8c082fac7c1de6bdbc4aef6d4f910540ae4c8b60))
+* add a volume slider and mute the tab instead of the video ([#335](https://github.com/hs-shell/dotboogi/issues/335)) ([ef651f8](https://github.com/hs-shell/dotboogi/commit/ef651f89299793abb64b414be4ccc0b3166b0a96))
+* add an option to show lectures without a viewing period ([#273](https://github.com/hs-shell/dotboogi/issues/273)) ([33422e0](https://github.com/hs-shell/dotboogi/commit/33422e0e653a91c12f0d5d1630bae27f53e34cbb))
+* ask about hiding popups after choosing the new design ([#313](https://github.com/hs-shell/dotboogi/issues/313)) ([70e9e2d](https://github.com/hs-shell/dotboogi/commit/70e9e2de47e97b7c5f5372927905b19013ba4dad))
+* delete the calendar events added by Dotbugi ([#269](https://github.com/hs-shell/dotboogi/issues/269)) ([a830fb3](https://github.com/hs-shell/dotboogi/commit/a830fb39456be1ab25d8a9da862b3d918f55d5b1))
+* download a week's lectures and materials from the course page ([#377](https://github.com/hs-shell/dotboogi/issues/377)) ([596aa64](https://github.com/hs-shell/dotboogi/commit/596aa64ba0f291cb2022029d5247302034c91f4d))
+* download all materials of a course ([#344](https://github.com/hs-shell/dotboogi/issues/344)) ([39479fc](https://github.com/hs-shell/dotboogi/commit/39479fcbe122ad9e26800f144cd70c8dad1265c1))
+* give the extension icon a light plaid background ([#317](https://github.com/hs-shell/dotboogi/issues/317)) ([11d6e9a](https://github.com/hs-shell/dotboogi/commit/11d6e9a79365ff0e08cdedadb4d3c0996f9d8a69))
+* let users choose the design after updating to 6.0.0 ([#272](https://github.com/hs-shell/dotboogi/issues/272)) ([9cbb282](https://github.com/hs-shell/dotboogi/commit/9cbb282605a7dd5dfb707103d3f3b093d2adf257))
+* make the player resizable and keep its size when the list is folded ([#355](https://github.com/hs-shell/dotboogi/issues/355)) ([91c7ac0](https://github.com/hs-shell/dotboogi/commit/91c7ac08070c764b1b60b9d5573eae0dc49c79c2))
+* mark tasks added since the dashboard was last opened ([#283](https://github.com/hs-shell/dotboogi/issues/283)) ([ef3cab1](https://github.com/hs-shell/dotboogi/commit/ef3cab11f75d1fce150f4144bf905933ee3491b3))
+* mask logs and record why items are missing ([#315](https://github.com/hs-shell/dotboogi/issues/315)) ([b2b4499](https://github.com/hs-shell/dotboogi/commit/b2b44991627323fcfd43b52f9d714dfab6ef6f35))
+* move between weeks in the week view ([#343](https://github.com/hs-shell/dotboogi/issues/343)) ([2788caf](https://github.com/hs-shell/dotboogi/commit/2788caf153dc4193370c845037aaba60351dfe65))
+* open the welcome page after installing ([#271](https://github.com/hs-shell/dotboogi/issues/271)) ([8d962bb](https://github.com/hs-shell/dotboogi/commit/8d962bb4fd21cc586fda0921db7b7836e7790d38))
+* redesign the dashboard ([#262](https://github.com/hs-shell/dotboogi/issues/262)) ([68e0e90](https://github.com/hs-shell/dotboogi/commit/68e0e90b73deb84706a87b1e94d316b10e4623db))
+* redesign the LMS page elements ([#264](https://github.com/hs-shell/dotboogi/issues/264)) ([aa4101f](https://github.com/hs-shell/dotboogi/commit/aa4101ff71947b9f5e228721f62728f0dd3bec54))
+* redesign the video player ([#263](https://github.com/hs-shell/dotboogi/issues/263)) ([0d82340](https://github.com/hs-shell/dotboogi/commit/0d82340e206cedc3de84084d8c14d75d09e70f47))
+* rename the extension to 돋부기 / Dotboogi ([#364](https://github.com/hs-shell/dotboogi/issues/364)) ([afebc94](https://github.com/hs-shell/dotboogi/commit/afebc94b4b09192a2ab4cf8d080968f886d38326))
+* show a green player button and a guide when there is nothing to watch ([#351](https://github.com/hs-shell/dotboogi/issues/351)) ([a30f55b](https://github.com/hs-shell/dotboogi/commit/a30f55b40428b639c2d049bb2f67df9da660f48b))
+* show a skeleton while tasks load ([#301](https://github.com/hs-shell/dotboogi/issues/301)) ([0765c58](https://github.com/hs-shell/dotboogi/commit/0765c585b21844d6ac4728acaa9d160adf5aad24))
+* show auto refresh off as a floating message ([#359](https://github.com/hs-shell/dotboogi/issues/359)) ([1ae3141](https://github.com/hs-shell/dotboogi/commit/1ae3141cd69e19ab0a27af98246d6ea3e7feb77c))
+* show how much of each video was watched on the dashboard ([#288](https://github.com/hs-shell/dotboogi/issues/288)) ([a532c07](https://github.com/hs-shell/dotboogi/commit/a532c07ef1df2fe66cc4cc3a62d6abe0f0ac92f8))
+* show lecture downloads as a tag and move them to the right-click menu ([#286](https://github.com/hs-shell/dotboogi/issues/286)) ([325f631](https://github.com/hs-shell/dotboogi/commit/325f631de6797fa056c4e778f366146437f79831))
+* show lectures in the calendar at their closing time ([#327](https://github.com/hs-shell/dotboogi/issues/327)) ([f723847](https://github.com/hs-shell/dotboogi/commit/f723847d2699598e31ce9b27381d45b66a1aface))
+* show recent course announcements on the list ([#305](https://github.com/hs-shell/dotboogi/issues/305)) ([2783d2e](https://github.com/hs-shell/dotboogi/commit/2783d2e6974369fde28d44323e38783544858464))
+* show refresh progress, and allow cancelling and pausing it for today ([#357](https://github.com/hs-shell/dotboogi/issues/357)) ([de80d2e](https://github.com/hs-shell/dotboogi/commit/de80d2eb2594fab79d1a358fedd8d14f1477504c))
+* show the design and location settings as cards ([#297](https://github.com/hs-shell/dotboogi/issues/297)) ([9408046](https://github.com/hs-shell/dotboogi/commit/94080468e3f3fb8061dda9621301b2e44f94a326))
+* show the design previews in the user's language ([#299](https://github.com/hs-shell/dotboogi/issues/299)) ([ea0981c](https://github.com/hs-shell/dotboogi/commit/ea0981c0c6c113a2c332158bc18a94579fc47941))
+* show the number of absences per course on request ([#345](https://github.com/hs-shell/dotboogi/issues/345)) ([eb565f8](https://github.com/hs-shell/dotboogi/commit/eb565f8cc8043879dcbb7db0dcdd491d30a506d7))
+* show the remaining task count on the toolbar icon ([#282](https://github.com/hs-shell/dotboogi/issues/282)) ([87dad5f](https://github.com/hs-shell/dotboogi/commit/87dad5f8e6fb96df30c93aa74ccaaa6b884aa94a))
+
+
+### Bug Fixes
+
+* center the all-done screen in the side panel ([#379](https://github.com/hs-shell/dotboogi/issues/379)) ([873b3a2](https://github.com/hs-shell/dotboogi/commit/873b3a2bdbdb21557fe42540717de6b8e920dc52))
+* fill the menu entry by the progress through the whole list ([#329](https://github.com/hs-shell/dotboogi/issues/329)) ([72227d5](https://github.com/hs-shell/dotboogi/commit/72227d57978bd1869eef9bb1f2aa76ef102b5843))
+* keep new courses tracked when the semester changes ([#279](https://github.com/hs-shell/dotboogi/issues/279)) ([265e82c](https://github.com/hs-shell/dotboogi/commit/265e82c9446e068429c94a30bb3e3168f4ae1559))
+* keep stored tasks when part of a refresh fails ([#309](https://github.com/hs-shell/dotboogi/issues/309)) ([4b500ac](https://github.com/hs-shell/dotboogi/commit/4b500acd8ac7063c55f7d2b3ce4ae5ed5ffa4fdc))
+* keep the dashboard and the player above LMS popups ([#349](https://github.com/hs-shell/dotboogi/issues/349)) ([4d5fc42](https://github.com/hs-shell/dotboogi/commit/4d5fc42a4e94242ec284fdb92bce6a568d458311))
+* keep the focus mark off the button text ([#393](https://github.com/hs-shell/dotboogi/issues/393)) ([2526182](https://github.com/hs-shell/dotboogi/commit/25261821eac349d3c1b9007d71b35eb673d1686d))
+* keep the notice width and move the stack smoothly ([ecfdb40](https://github.com/hs-shell/dotboogi/commit/ecfdb40bf067291d00b1859fb4252d8dd0122285))
+* keep the notice width and stack notices smoothly ([#395](https://github.com/hs-shell/dotboogi/issues/395)) ([ecfdb40](https://github.com/hs-shell/dotboogi/commit/ecfdb40bf067291d00b1859fb4252d8dd0122285))
+* keep the player from replaying, skipping or switching lectures ([#333](https://github.com/hs-shell/dotboogi/issues/333)) ([1d4c71d](https://github.com/hs-shell/dotboogi/commit/1d4c71df2f0a8b4db525490748e3ceac3309d027))
+* keep the player muted after going back to the page ([#341](https://github.com/hs-shell/dotboogi/issues/341)) ([50a4676](https://github.com/hs-shell/dotboogi/commit/50a467653fbe044f4f9e015524cc65a5d4623678))
+* keep the side panel closed after pressing Close ([#374](https://github.com/hs-shell/dotboogi/issues/374)) ([7b28841](https://github.com/hs-shell/dotboogi/commit/7b28841f675b6399d3cd467ea7bcf12e90535231))
+* keep the video player from stopping early or skipping videos ([#266](https://github.com/hs-shell/dotboogi/issues/266)) ([bc16ba7](https://github.com/hs-shell/dotboogi/commit/bc16ba7b380c4aec26657ca40db88b88fb62921b))
+* make the calendar sign-in clear and link to the calendar after a sync ([#392](https://github.com/hs-shell/dotboogi/issues/392)) ([b9bd571](https://github.com/hs-shell/dotboogi/commit/b9bd5716e65191c2a4ad86706ee82b0059b02cb3))
+* make the watch progress tag as high as the download button ([#323](https://github.com/hs-shell/dotboogi/issues/323)) ([a608c40](https://github.com/hs-shell/dotboogi/commit/a608c4031a3079bc19ad64d230fc022c51fe80b9))
+* mark the current week when it crosses the new year ([#375](https://github.com/hs-shell/dotboogi/issues/375)) ([bf4ab98](https://github.com/hs-shell/dotboogi/commit/bf4ab985e3e447cb1a5239f527c059f457c30e99))
+* put calendar events for tasks at their deadline ([#326](https://github.com/hs-shell/dotboogi/issues/326)) ([a73d9fb](https://github.com/hs-shell/dotboogi/commit/a73d9fba7ab4b81c347c82d8ad0ff4ed73e7d3c4))
+* show notices on the page while the side panel is closed ([#303](https://github.com/hs-shell/dotboogi/issues/303)) ([0e4ca82](https://github.com/hs-shell/dotboogi/commit/0e4ca82939f13a659decfd0b8b27933fb75a9517))
+* show side panel notices right above the bottom row ([#347](https://github.com/hs-shell/dotboogi/issues/347)) ([c620c56](https://github.com/hs-shell/dotboogi/commit/c620c56897c854c21508c76eac5cef46c9d19d3a))
+* show the header and tabs while the side panel opens ([#387](https://github.com/hs-shell/dotboogi/issues/387)) ([a609862](https://github.com/hs-shell/dotboogi/commit/a6098622dc51728a401386b9320c1fe9a3cdc4f6))
+* stop calendar sync from adding duplicate events ([#281](https://github.com/hs-shell/dotboogi/issues/281)) ([e2adf2a](https://github.com/hs-shell/dotboogi/commit/e2adf2a53043663f9707616a804ce80d84623cd7))
+* update watched lectures without opening the course page ([#373](https://github.com/hs-shell/dotboogi/issues/373)) ([500e6df](https://github.com/hs-shell/dotboogi/commit/500e6df1267e8262d4cdc682980ca9bd16dceca2))
+* use the new name in the old player ([#369](https://github.com/hs-shell/dotboogi/issues/369)) ([282a9a5](https://github.com/hs-shell/dotboogi/commit/282a9a5f13cb2d2e32ff66a53a273246c3539217))
+* use the zh_CN locale so the store lists Chinese ([#383](https://github.com/hs-shell/dotboogi/issues/383)) ([1805914](https://github.com/hs-shell/dotboogi/commit/18059146ab07aaea9381e27b7b05bcd8f0e44ff7))
+* warn about lectures skipped by a reorder and keep the drag vertical ([#353](https://github.com/hs-shell/dotboogi/issues/353)) ([c157244](https://github.com/hs-shell/dotboogi/commit/c1572446124728c7e01884359dd6b6f0e297f2ca))
+
 ## [5.4.2](https://github.com/hs-shell/dotbugi/compare/v5.4.1...v5.4.2) (2026-12-28)
 
 

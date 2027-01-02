@@ -1,3 +1,4 @@
+import { enlargeNextAuthWindow } from '@/lib/authWindow';
 import { markDesignChoicePending } from '@/lib/designChoice';
 import { registerConnectListener } from '@/lib/mcpConnect/registerConnectListener';
 import { registerToolbarCount } from '@/lib/registerToolbarCount';
@@ -9,13 +10,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // OAuth 토큰을 다루므로 이 확장 자신의 컨텍스트(콘텐츠 스크립트 등)가 보낸 메시지만 받는다
   if (sender.id !== chrome.runtime.id) return;
   if (message.action === 'getAuthToken' && !isGoogleChrome()) {
-    getWebAuthToken(message.interactive ?? true).then(
-      (token) => sendResponse({ token }),
-      (e: unknown) => sendResponse({ token: null, error: e instanceof Error ? e.message : String(e) })
-    );
+    const interactive = message.interactive ?? true;
+    const stopWaiting = interactive ? enlargeNextAuthWindow() : undefined;
+    getWebAuthToken(interactive)
+      .then(
+        (token) => sendResponse({ token }),
+        (e: unknown) => sendResponse({ token: null, error: e instanceof Error ? e.message : String(e) })
+      )
+      .finally(stopWaiting);
     return true;
   } else if (message.action === 'getAuthToken') {
-    chrome.identity.getAuthToken({ interactive: message.interactive ?? true }, (token) => {
+    const interactive = message.interactive ?? true;
+    const stopWaiting = interactive ? enlargeNextAuthWindow() : undefined;
+    chrome.identity.getAuthToken({ interactive }, (token) => {
+      stopWaiting?.();
       if (chrome.runtime.lastError || !token) {
         sendResponse({ token: null, error: chrome.runtime.lastError?.message });
       } else {

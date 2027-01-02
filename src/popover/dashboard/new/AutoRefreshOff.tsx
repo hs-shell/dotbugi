@@ -34,7 +34,7 @@ export default function AutoRefreshOff({ data }: { data: DashboardData }) {
       <button
         type="button"
         onClick={data.handleRefresh}
-        className="h-[38px] cursor-pointer border-0 bg-transparent pl-0 pr-[14px] font-bold text-white underline underline-offset-[3px] outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white"
+        className="dotbugi-text-button h-[38px] cursor-pointer border-0 bg-transparent pl-0 pr-[14px] font-bold text-white underline underline-offset-[3px]"
       >
         {t('autoRefresh.banner.refresh')}
       </button>

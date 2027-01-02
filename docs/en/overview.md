@@ -1,83 +1,65 @@
-# Service Overview
-
-## Privacy Policy
-
-::: info
-[https://hs-shell.github.io/dotboogi/en/privacy](https://hs-shell.github.io/dotboogi/en/privacy)
-:::
-
-## View Hansung University LMS Lectures, Assignments, and Quizzes at a Glance
-
-This program aggregates lectures, assignments, and quizzes provided by the **Hansung University LMS** into a single view. Students can easily check attendance for each course and submission status for assignments/quizzes, and receive timely notifications as submission deadlines approach so that they don't miss them.
-
+---
+title: Service Overview
 ---
 
-## Key Features
+<div class="guide-row">
 
-### 1. Unified Information
+## Dotboogi
 
-- **Lectures**: Course name, schedule, instructor info, etc.
-- **Assignments**: Title, due date, details, etc.
-- **Quizzes**: Title, schedule, questions and answers, etc.
-- **Attendance & Submission Status**: Attendance for each course and submission status for assignments/quizzes
+<div class="guide-body">
 
-### 2. Deadline Notifications
+A Chrome extension that shows the lectures, assignments, and quizzes of the Hansung University LMS on one screen.
 
-- **Real-time alerts**: Notifies users of approaching submission deadlines for assignments and quizzes
-- **Schedule management**: Helps users not to miss important schedules and deadlines
+It is free and unofficial, with no affiliation with Hansung University or Google.
 
-### 3. Google Calendar Integration
+</div>
+</div>
 
-- **Credential management**: Securely stores authentication tokens and credentials for Google Calendar integration
-- **Schedule sync**: Syncs lecture, assignment, and quiz schedules with Google Calendar for unified management
+<div class="guide-row">
 
----
+## Features
 
-## Information Collection
+<div class="guide-body">
 
-### Website Content
+| Feature         | Description                                                    |
+| --------------- | -------------------------------------------------------------- |
+| Dashboard       | Shows remaining lectures, assignments, and quizzes by due date |
+| Lecture videos  | Plays several lectures in a row, downloads videos              |
+| Google Calendar | Adds due dates to your calendar (optional)                     |
 
-This extension collects the following information from Hansung University LMS web pages:
+</div>
+</div>
 
-- **Lectures**: Course name, schedule, instructor info, etc.
-- **Assignments**: Title, due date, details, etc.
-- **Quizzes**: Title, schedule, questions and answers, etc.
-- **Attendance & Submission Status**: Attendance for each course and submission status for assignments/quizzes
+<div class="guide-row">
 
-### Specific Data Items
+## What it reads
 
-- **Lectures**
-  - Course name
-  - Schedule and timetable
-  - Instructor and course introduction
-- **Assignments**
-  - Title
-  - Due date
-  - Details and requirements
-- **Quizzes**
-  - Title
-  - Schedule and time limit
-  - Questions and answer details
-- **Attendance & Submission Status**
-  - Attendance for each course
-  - Submission status for assignments and quizzes
+<div class="guide-body">
 
----
+| Type        | Items                                                               |
+| ----------- | ------------------------------------------------------------------- |
+| Courses     | Course name, instructor name                                        |
+| Lectures    | Title, week, viewing period, video length, watched time, attendance |
+| Assignments | Title, due date, submission status                                  |
+| Quizzes     | Title, due date, submission status                                  |
+| Notices     | Title, date, link                                                   |
 
-## Data Storage and Security
+Assignment descriptions, quiz questions and answers, and the text of notices are not collected.
 
-### Local Storage
+</div>
+</div>
 
-- **Storage location**: All collected data is stored only in the user's browser or local storage.
-- **No external transmission**: Data is not transmitted to external servers or third parties (including Google Calendar integration credentials).
+<div class="guide-row">
 
-### Privacy Protection and No Sensitive Data Collection
+## Where it is stored
 
-- **Minimum necessary information only**: Apart from Hansung University LMS web content and Google Calendar integration credentials, no additional personal or sensitive information is collected.
-- **Strong security**: User information protection is the top priority, and strict security policies are observed during data collection and storage.
+<div class="guide-body">
 
----
+This information is stored only in your browser and is not sent to any Dotboogi server.
 
-## Conclusion
+Events you add to the calendar are stored in your own Google Calendar.
 
-This service helps students view various information from the Hansung University LMS in one place and easily manage submission deadlines and attendance. By integrating lectures, assignments, and quizzes with Google Calendar sync, it maximizes user convenience while data remains safely stored locally, ensuring privacy protection.
+See the [Privacy Policy](/en/privacy) for details.
+
+</div>
+</div>

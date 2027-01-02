@@ -23,7 +23,7 @@ function CheckOption({ label, checked, onClick }: { label: string; checked: bool
       type="button"
       aria-pressed={checked}
       onClick={onClick}
-      className={`flex h-[34px] cursor-pointer items-center gap-[5px] text-[13px] ${checked ? 'font-bold' : ''}`}
+      className={`dotbugi-text-button flex h-[34px] cursor-pointer items-center gap-[5px] text-[13px] ${checked ? 'font-bold' : ''}`}
     >
       <span
         className={`flex h-[14px] w-[14px] shrink-0 items-center justify-center border text-white ${checked ? 'border-[#7b2f31] bg-[#7b2f31]' : 'border-[#857c73]'}`}

@@ -84,10 +84,13 @@ function stubCalendar({
   return { posted, patched, fetchMock };
 }
 
-async function sync(visible: Assign[] = assigns, vods: Vod[] = none) {
+async function sync(visible: Assign[] = assigns, vods: Vod[] = none, undatedCount = 0, onView?: () => void) {
   const hook = await renderHook(() => {
     const notifications = useNotifications();
-    return { notifications, calendar: useCalendarConnection(notifications, vods, visible, none) };
+    return {
+      notifications,
+      calendar: useCalendarConnection(notifications, vods, visible, none, { count: undatedCount, onView }),
+    };
   }, undefined);
   // 이미 연결된 사용자의 흐름
   await act(async () => {
@@ -103,7 +106,10 @@ async function sync(visible: Assign[] = assigns, vods: Vod[] = none) {
 }
 
 const notices = (result: Awaited<ReturnType<typeof sync>>) =>
-  result.current.notifications.notifications.map(({ messageKey, messageParams }) => ({ messageKey, messageParams }));
+  result.current.notifications.notifications
+    // the sync() helper signs in first
+    .filter(({ messageKey }) => messageKey !== 'calendar.loginSuccess')
+    .map(({ messageKey, messageParams }) => ({ messageKey, messageParams }));
 
 describe('calendar sync (current behaviour)', () => {
   it('posts every task with the same request body (only the id and the Dotbugi marker are added)', async () => {
@@ -310,5 +316,37 @@ describe('lectures at their closing time', () => {
     const { posted, patched } = stubCalendar();
     await syncVods([{ ...storedVod, range: null }]);
     expect([posted, patched]).toEqual([[], []]);
+  });
+
+  it.each([
+    ['events were added', assigns, 'calendar.syncSuccess'],
+    ['there was nothing new', none, 'calendar.syncNoNew'],
+  ])('offers to open the calendar when %s', async (_name, visible, messageKey) => {
+    const openTab = vi.fn();
+    vi.stubGlobal('open', openTab);
+    stubCalendar();
+    const result = await sync(visible);
+    const notice = result.current.notifications.notifications.find((n) => n.messageKey === messageKey);
+    expect(notice?.action?.labelKey).toBe('calendar.open');
+    notice?.action?.onClick();
+    expect(openTab).toHaveBeenCalledWith('https://calendar.google.com/calendar', '_blank', 'noopener');
+  });
+
+  it('tells how many tasks were left out for having no due date', async () => {
+    stubCalendar();
+    expect(notices(await sync(none, none, 2))).toEqual([
+      { messageKey: 'calendar.syncNoNew', messageParams: undefined },
+      { messageKey: 'calendar.undatedSkipped', messageParams: { count: 2 } },
+    ]);
+  });
+
+  it('opens the left out tasks from the notice and takes the notice away', async () => {
+    const onView = vi.fn();
+    stubCalendar();
+    const result = await sync(none, none, 2, onView);
+    const skipped = result.current.notifications.notifications.find((n) => n.messageKey === 'calendar.undatedSkipped');
+    await act(async () => skipped?.action?.onClick());
+    expect(onView).toHaveBeenCalledOnce();
+    expect(notices(result).map((n) => n.messageKey)).toEqual(['calendar.syncNoNew']);
   });
 });

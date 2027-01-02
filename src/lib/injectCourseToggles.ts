@@ -2,7 +2,7 @@ import { createNewCourseToggle } from '@/lib/newCourseToggle';
 import { isNewDesign, isPageDesignLoading, onPageDesignChange } from '@/lib/pageDesign';
 import { loadDataFromStorage, saveDataToStorage } from '@/lib/storage';
 import { syncTrackedCourses } from '@/lib/syncTrackedCourses';
-import { parseCoursesFromDOM } from '@dotbugi/lms-parser';
+import { parseCoursesFromDOM } from '@dotboogi/parser';
 
 const TOGGLE_ATTR = 'data-dotbugi-toggle';
 

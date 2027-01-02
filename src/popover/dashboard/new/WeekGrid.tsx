@@ -137,7 +137,7 @@ export default function WeekGrid(props: WeekGridProps) {
                 title={row.course}
                 aria-pressed={pick.course === row.course && pick.day === null}
                 onClick={() => onPick({ day: null, course: row.course }, firstDay)}
-                className={`min-w-0 cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap pr-[2px] text-left text-[12px] tracking-[-0.03em] ${FIXED} ${pick.course === row.course ? 'font-bold' : 'font-medium'}`}
+                className={`dotbugi-text-button min-w-0 cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap pr-[2px] text-left text-[12px] tracking-[-0.03em] ${FIXED} ${pick.course === row.course ? 'font-bold' : 'font-medium'}`}
               >
                 {row.course}
               </button>

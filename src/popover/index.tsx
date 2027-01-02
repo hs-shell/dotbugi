@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/i18n';
+import { startFonts } from '@/lib/fonts';
 import Dashboard from './dashboard/Dashboard';
 import DesignChoiceDialog from './designChoice/DesignChoiceDialog';
 import styles from '@/styles/shadow.css?inline';
@@ -22,6 +23,8 @@ import { refreshOnMainPage } from '@/lib/pageRefresh';
 const HANSUNG_URL = 'https://learn.hansung.ac.kr/';
 const footer = document.getElementById('page-footer');
 const leftMenus = document.getElementsByClassName('left-menus');
+
+startFonts();
 
 // dotbugi-mcp 연결 요청(#dotbugi-connect=…) 처리 — 해시를 지우므로 url 을 읽기 전에 실행
 relayConnectRequest();

@@ -7,6 +7,7 @@ import LoadStatus from '@/popover/dashboard/new/LoadStatus';
 
 import PanelDashboard from './PanelDashboard';
 import PanelFrame from './PanelFrame';
+import PanelLoading from './PanelLoading';
 import PanelLogin from './PanelLogin';
 
 export default function SidePanelApp() {
@@ -47,9 +48,9 @@ export default function SidePanelApp() {
 
   return (
     <PanelFrame>
-      {/* 헤더와 탭이 들어올 자리를 비워, 대시보드로 바뀔 때 빈 칸이 움직이지 않게 한다 */}
-      {page === null && <div className="h-[97px] shrink-0" />}
-      {page?.status === 'loggedOut' ? <PanelLogin /> : <LoadStatus isPending={page === null} />}
+      {page === null && <PanelLoading />}
+      {page?.status === 'loggedOut' && <PanelLogin />}
+      {page?.status === 'error' && <LoadStatus isPending={false} />}
     </PanelFrame>
   );
 }

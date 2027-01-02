@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Dotboogi"
+  },
+  "extNameBeta": {
+    "message": "Dotboogi (Beta)"
+  },
+  "extNameDev": {
+    "message": "Dotboogi (Dev)"
+  },
+  "extDescription": {
+    "message": "汉城大学 LMS 课程、作业和测验管理扩展程序"
+  }
+}
