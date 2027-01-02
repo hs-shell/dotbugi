@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const store: Record<string, unknown> = {};
 
@@ -42,6 +42,12 @@ function readBlob(blob: Blob): Promise<ArrayBuffer> {
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+// 처음 불러올 때의 변환 시간이 첫 테스트의 제한 시간에 들어가지 않게 (부하가 크면 5초를 넘는다)
+beforeAll(async () => {
+  stubChrome();
+  await importLogger();
+}, 30_000);
 
 beforeEach(() => {
   Object.keys(store).forEach((k) => delete store[k]);
@@ -116,7 +122,7 @@ describe('logger', () => {
     const { logger, getLogs } = await importLogger();
     logger.info('무시됨');
     const logs = await getLogs();
-    expect(Object.keys(logs)).toEqual(['player', 'course', 'calendar', 'storage', 'general']);
+    expect(Object.keys(logs)).toEqual(['player', 'course', 'calendar', 'storage', 'general', 'refresh']);
     expect(Object.values(logs).flat()).toEqual([]);
   });
 });

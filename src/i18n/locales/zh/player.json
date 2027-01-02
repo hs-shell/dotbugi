@@ -7,7 +7,57 @@
   "startWatching": "开始学习",
   "lectureList": "课程列表",
   "noVideos": "没有可观看的视频",
-  "refreshPrompt": "点击Dotbugi刷新课程",
-  "appIcon": "Dotbugi图标",
-  "appName": "Dotbugi 🔎"
+  "refreshPrompt": "点击Dotboogi刷新课程",
+  "appIcon": "Dotboogi图标",
+  "appName": "Dotboogi 🔎",
+  "endAt": "{{time}}完成",
+  "startHint": "点击开始学习后将在此播放",
+  "volume": "音量",
+  "mute": "静音",
+  "unmute": "取消静音",
+  "enterFullscreen": "全屏",
+  "exitFullscreen": "退出全屏",
+  "fullscreenRefused": "无法切换到全屏",
+  "foldList": "收起课程列表",
+  "unfoldList": "展开课程列表",
+  "dragHint": "拖动可调整顺序",
+  "totalLeft": "总计剩余{{left}}",
+  "hoursMinutes": "{{hours}}小时{{minutes}}分钟",
+  "minutesOnly": "{{minutes}}分钟",
+  "progress": "播放位置",
+  "button": {
+    "name": "Dotboogi 播放器",
+    "playing": "播放中",
+    "count": "{{count}}个",
+    "shortIdle": "课程",
+    "shortPlaying": "播放"
+  },
+  "empty": {
+    "hint": "当前期间没有剩余课程",
+    "open": "视频没有显示？",
+    "fold": "收起说明",
+    "refresh": "如果仍未显示，请尝试刷新",
+    "course": {
+      "title": "是否已显示该科目？",
+      "action": "在 LMS 主页的科目旁勾选“显示”",
+      "example": "数据结构"
+    },
+    "hidden": {
+      "title": "是否隐藏了该课程？",
+      "action": "在 Dotboogi 设置中点击“重新显示”",
+      "example": "第7周课程"
+    },
+    "undated": {
+      "title": "是无期限课程吗？",
+      "action": "在 Dotboogi 筛选中开启无期限课程"
+    },
+    "refreshing": "正在刷新",
+    "refreshed": "已刷新，但没有剩余课程",
+    "refreshFailed": "刷新失败，请重试",
+    "noCourse": "没有显示的科目，请先检查第1项"
+  },
+  "skipped": {
+    "message": "当前课程上方的 {{count}} 个课程将被跳过",
+    "playNext": "接着播放"
+  }
 }

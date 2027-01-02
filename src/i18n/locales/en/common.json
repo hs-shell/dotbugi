@@ -70,11 +70,37 @@
     "banner": {
       "off": "Auto refresh is off",
       "last": "Last refreshed {{time}}",
+      "lastShort": "Last {{time}}",
+      "notLoaded": "Not loaded yet",
       "never": "Never refreshed",
       "refresh": "Refresh",
       "loading": "Refreshing",
       "error": "Refresh failed"
-    }
+    },
+    "hourly": "Every hour",
+    "pauseToday": "Pause today",
+    "off": "Off",
+    "pauseNote": "Refreshes every hour again from tomorrow",
+    "pausedToday": "Auto refresh is paused for today"
+  },
+  "absences": {
+    "show": "Show attendance",
+    "hide": "Hide attendance",
+    "count_one": "{{count}} absence",
+    "count_other": "{{count}} absences",
+    "none": "No absences found"
+  },
+  "materials": {
+    "download": "Download materials ({{count}})",
+    "progress": "Materials {{index}}/{{total}}",
+    "saved": "Materials saved: {{count}}",
+    "partial": "Material downloads failed: {{failed}} of {{total}}"
+  },
+  "weekDownload": {
+    "download": "Download all ({{count}})",
+    "progress": "All {{index}}/{{total}}",
+    "saved": "Saved: {{count}}",
+    "partial": "Downloads failed: {{failed}} of {{total}}"
   },
   "vodDownload": {
     "button": "Download lecture",
@@ -86,22 +112,45 @@
     "failed": "Download failed",
     "encrypted": "This video is encrypted and cannot be downloaded",
     "unsupported": "This browser does not support saving files",
-    "busy": "Another download is already in progress"
+    "busy": "Another download is already in progress",
+    "allDone": "Downloads complete: {{count}}",
+    "partial": "Downloads failed: {{failed}} of {{total}}",
+    "menu": {
+      "download": "Download",
+      "downloadAll": "Download all"
+    },
+    "tag": {
+      "started": "Downloading",
+      "done": "Download complete",
+      "cancelled": "Download cancelled",
+      "busy": "Another lecture is downloading",
+      "failed": "Download failed",
+      "encrypted": "This video is encrypted and cannot be downloaded",
+      "unsupported": "This browser does not support saving files"
+    }
   },
   "calendar": {
     "bannerTitle": "Google Calendar Sync",
-    "bannerDesc": "Manage your lectures, assignments, and quizzes on Google Calendar with Dotbugi",
+    "bannerDesc": "Manage your lectures, assignments, and quizzes on Google Calendar with Dotboogi",
     "login": "Log In",
     "sync": "Sync Tasks",
     "syncShort": "Sync",
     "logout": "Log Out",
+    "open": "Open calendar",
+    "loginSuccess": "Logged in to Google Calendar",
+    "loginFailed": "Could not log in to Google Calendar",
     "syncing": "Syncing...",
     "syncSuccess": "{{count}} events added",
+    "viewSkipped": "View",
+    "undatedSkipped": "No due date, not added: {{count}}",
     "syncNoNew": "Already up to date",
     "syncFailed": "Failed to add {{failed}} events",
     "syncPartial": "{{added}} added, {{failed}} failed",
     "tokenExpired": "Google login has expired",
-    "tokenExpiredAction": "Log in again"
+    "tokenExpiredAction": "Log in again",
+    "deleting": "Deleting events...",
+    "deleteSuccess": "{{count}} events deleted",
+    "deletePartial": "Failed to delete {{failed}} of {{total}} events"
   },
   "refresh": "Refresh",
   "refreshing": "Refreshing...",
@@ -154,6 +203,75 @@
       "loading": "Loading info...",
       "success": "Info loaded",
       "error": "Failed to load info"
+    },
+    "tag": {
+      "attended": "Attended",
+      "absent": "Absent",
+      "unwatched": "Not watched",
+      "watching": "Watching {{percent}}%",
+      "assignDone": "Submitted",
+      "assignTodo": "Not submitted",
+      "assignClosed": "Not submitted · Closed",
+      "quizDone": "Completed",
+      "quizTodo": "Not taken",
+      "quizClosed": "Not taken · Closed",
+      "hidden": "Hidden",
+      "thisWeek": "This week",
+      "goToThisWeek": "Go to this week",
+      "daysLeft": "{{days}}d left",
+      "hoursLeft": "{{hours}}h left",
+      "minutesLeft": "{{minutes}}m left"
+    },
+    "banner": {
+      "loading": "Loading course info",
+      "title": "Course info",
+      "done": "Done",
+      "failed": "Failed",
+      "retry": "Try again"
     }
-  }
+  },
+  "notice": {
+    "tag": {
+      "done": "Done",
+      "failed": "Failed",
+      "expired": "Expired",
+      "refresh": "Refresh",
+      "latest": "Up to date",
+      "skipped": "Skipped"
+    },
+    "retry": "Try again",
+    "refreshing": "Refreshing",
+    "refresh": "Refresh",
+    "courseAdding": "Adding {{name}}",
+    "courseAdd": "Add {{name}}",
+    "courseRemove": "Remove {{name}}",
+    "syncing": "Adding to calendar",
+    "eventsAdded": "Events added: {{count}}",
+    "undatedSkipped": "Tasks with no due date: {{count}}",
+    "noNewEvents": "No new events to add",
+    "eventsPartial": "Events: {{failed}} of {{total}}",
+    "eventsFailed": "Adding events: {{failed}}",
+    "calendarLogin": "Calendar sign-in",
+    "downloading": "Downloading lecture",
+    "download": "Lecture download",
+    "downloadCancelled": "Download cancelled",
+    "downloadBusy": "Another lecture is downloading",
+    "encrypted": "Encrypted video",
+    "unsupported": "Unsupported browser",
+    "deleting": "Deleting from calendar",
+    "eventsDeleted": "Events deleted: {{count}}",
+    "eventsLeft": "Events left: {{failed}} of {{total}}",
+    "downloads": "Lecture downloads: {{count}}",
+    "downloadsPartial": "Lecture downloads: {{failed}} of {{total}}",
+    "materialsPartial": "Material downloads: {{failed}} of {{total}}",
+    "weekDownloadPartial": "Downloads: {{failed}} of {{total}}",
+    "investigating": "Investigating {{name}}",
+    "coursesDone": "{{done}} of {{total}} courses done",
+    "refreshCancelled": "Cancelled. Next check in 1 hour",
+    "refreshCancelledManual": "Refresh cancelled",
+    "pausedToday": "Auto refresh is paused for today",
+    "notLoaded": "No courses loaded yet"
+  },
+  "refreshCancelled": "Refresh cancelled",
+  "refreshCancelledManual": "Refresh cancelled"
 }
