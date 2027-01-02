@@ -2,7 +2,7 @@
 description: Use when the user asks to "make a PR" / "PR 만들어", "create a PR" / "PR 생성", "push and create PR", etc., or when a PR must be created after implementation is done
 ---
 
-Create a Pull Request from the current branch. (Repository: `hs-shell/dotbugi`) Write the commit messages, PR title and body in English.
+Create a Pull Request from the current branch. (Repository: `hs-shell/dotboogi`) Write the commit messages, PR title and body in English.
 
 ## Step 0: Refactoring
 
@@ -42,6 +42,7 @@ Only squash merge is used, so the **PR title = main commit title**, and release-
 
 - What it solves, other approaches considered, parts for reviewers to look at, tests added or changed. Before/after screenshots for UI changes.
 - **`Closes #<number>` is required**. The `issue-link` check only looks at the body outside comments. If there is no issue, create one first with `/create-issue`.
+- If users will notice the change, add a `## Release note` section with `- ko:`, `- en:`, `- ja:` and `- zh:`, one short line each (nouns or -습니다, no HTML). It goes to the update log on release. Leave the section out for internal changes.
 - If you find an issue number in the branch or body, inherit the issue labels with `gh issue view <number> --json labels`.
 - If the system specified an attribution line for the end, append it.
 
@@ -49,7 +50,7 @@ Only squash merge is used, so the **PR title = main commit title**, and release-
 
 ```
 git push -u origin HEAD
-gh pr create --repo hs-shell/dotbugi --base main --title "<title>" --body-file <body file> --assignee @me --label "<inherited labels>"
+gh pr create --repo hs-shell/dotboogi --base main --title "<title>" --body-file <body file> --assignee @me --label "<inherited labels>"
 ```
 
 ## Step 6: Result

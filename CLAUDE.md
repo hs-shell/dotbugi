@@ -91,7 +91,7 @@ npm run preview       # vite preview (extension build has no HTML entry; not use
 npm run docs:dev      # VitePress docs dev server (docs:build / docs:preview)
 ```
 
-Prefix `RELEASE_CHANNEL=beta` for beta-channel builds. Full command reference: `CONTRIBUTING.md` §2.
+Prefix `RELEASE_CHANNEL=beta` for beta-channel builds. Full command reference: `.github/CONTRIBUTING.md` §2.
 
 To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome://extensions`).
 
@@ -103,18 +103,21 @@ To test the extension, load `dist/` as an unpacked extension in Chrome (`chrome:
 
 ## Architecture
 
-**Two entry points:**
+**Four entry points:**
 
 1. **Content Script** (`src/popover/index.tsx`) — Injects the dashboard, video player, course toggles, and course-status badges (`injectCourseStatus`) into the LMS pages using Shadow DOM for style isolation.
-2. **Background Service Worker** (`src/background.ts`) — Brokers Google OAuth tokens via `chrome.identity` (message passing) and opens the docs site on install / toolbar-icon click.
+2. **Background Service Worker** (`src/background.ts`) — Brokers Google OAuth tokens via `chrome.identity` (message passing) and opens the docs site on install / toolbar-icon click, opens the side panel, and shows the remaining count on the toolbar icon (`src/lib/registerToolbarCount.ts`).
+3. **Side Panel** (`src/sidepanel/main.tsx`) — The new dashboard in Chrome's side panel, for users who choose it in the settings (`dashboardPlace`). It shares data with the LMS pages through `chrome.storage.local`.
+4. **Popup hider** (`src/hidePopups.ts`) — Runs at `document_start` and hides the LMS notice popups with CSS only, when the setting is on.
 
-**Data flow:** The extension scrapes raw HTML from LMS pages using DOMParser (not an API), via the shared package [`@dotbugi/lms-parser`](https://github.com/hs-shell/dotbugi-lms-parser) (parsers, LMS keywords, links — shared with dotbugi-mcp). `src/lib/fetchCourseData.ts` injects the browser `fetchHtml` (`src/lib/fetchHtml.ts`: `fetch(credentials: 'include')` + DOMParser, with retry) and the logger into the package's `scrapeCourseData`. Parser fixes go to the package repo. Results are stored in `chrome.storage.local`; refresh uses a 1-hour TTL (`src/lib/cache.ts`, last-request time kept in page `localStorage`). The main data hook is `src/hooks/useCourseData.tsx`.
+**Data flow:** The extension scrapes raw HTML from LMS pages using DOMParser (not an API), via the shared package [`@dotboogi/parser`](https://github.com/hs-shell/dotboogi-parser) (parsers, LMS keywords, links — shared with dotbugi-mcp). `src/lib/fetchCourseData.ts` injects the browser `fetchHtml` (`src/lib/fetchHtml.ts`: `fetch(credentials: 'include')` + DOMParser, with retry) and the logger into the package's `scrapeCourseData`. Parser fixes go to the package repo. Results are stored in `chrome.storage.local`; refresh uses a 1-hour TTL (`src/lib/cache.ts`, last-request time kept in `chrome.storage.local`). The main data hook is `src/hooks/useCourseData.tsx`. Course announcements come from the same course page (`src/lib/announcements.ts`). When one part of a course cannot be read (`failed` from the parser), its stored data is kept.
 
 **Key patterns:**
 
 - Shadow DOM isolation for content script UI (context via `src/popover/lib/ShadowRootContext.tsx`)
 - Chrome message passing between content script and background worker for OAuth token retrieval
 - Deduplication via key generators in `src/lib/generateKey.ts` (`makeVodKey`, `makeItemKey` for assignments/quizzes, `makeVodGroupKey`)
+- Two designs (`src/lib/designSetting.ts`): `new` (default) and `classic`. New features go into the new design only. Users updating from 5.x are asked once (`src/popover/designChoice/`)
 - Path alias: `@/` maps to `./src`
 
 **Stack:** React 18 + TypeScript + Vite + @crxjs/vite-plugin. UI built with shadcn/ui (Radix primitives) + Tailwind CSS. Animations via Motion (`motion/react`).
@@ -132,7 +135,7 @@ Workflows live in `.github/workflows/`:
 - **`test-required.yml`** — fails a PR that changes `src/` without touching any `*.test.ts(x)`; maintainers bypass with the `no-test` label.
 - **`coverage-comment.yml`** — `workflow_run` after `PR 검사`: posts/updates one PR comment with total and changed-file coverage (runs from main, never executes PR code; works for fork PRs).
 - **`pr-title.yml`** — PR title must be Conventional Commits (`validate`); the squash title drives release-please.
-- **`release-please.yml`** — trunk-based releases via [release-please](https://github.com/googleapis/release-please). Merging PRs to `main` only updates a maintained **Release PR** (version + CHANGELOG, derived from Conventional Commits); merging that Release PR creates the tag + GitHub Release, then a `publish` job builds, checks the manifest has no `key`, and attaches the zip (sha256 recorded); a separate `store` job (behind `vars.ENABLE_STORE_PUBLISH` + `stable` environment approval) verifies the hash and uploads/submits to the Chrome Web Store via GCP Workload Identity Federation (no long-lived secrets). Version derives from commit types — no `🔖` labels. Config: `release-please-config.json` + `.release-please-manifest.json`. Uses a **GitHub App** token (`APP_ID`/`APP_PRIVATE_KEY` repo secrets) so the Release PR triggers CI; App needs Contents + Pull requests write.
+- **`release-please.yml`** — trunk-based releases via [release-please](https://github.com/googleapis/release-please). Merging PRs to `main` only updates a maintained **Release PR** (version + CHANGELOG, derived from Conventional Commits); a `release-notes` job collects the `## Release note` section of each PR into `docs/**/updates/changelog.md` on that PR; merging that Release PR creates the tag + GitHub Release, then a `publish` job builds, checks the manifest has no `key`, and attaches the zip (sha256 recorded); a separate `store` job (behind `vars.ENABLE_STORE_PUBLISH` + `stable` environment approval) verifies the hash and uploads/submits to the Chrome Web Store via GCP Workload Identity Federation (no long-lived secrets). Version derives from commit types — no `🔖` labels. Config: `release-please-config.json` + `.release-please-manifest.json`. Uses a **GitHub App** token (`APP_ID`/`APP_PRIVATE_KEY` repo secrets) so the Release PR triggers CI; App needs Contents + Pull requests write.
 - **`release-beta.yml`** — manual `workflow_dispatch`; publishes a `vX.Y.Z-beta.N` prerelease from `main` (no separate beta branch). A `store` job (behind `vars.ENABLE_STORE_PUBLISH` + `beta` environment approval) uploads the same zip to the separate beta Web Store item (`BETA_EXTENSION_ID`) via GCP WIF.
 - **`cws-check.yml`** — manual, read-only Web Store auth check (`fetchStatus`) for stable/beta; waits for environment approval.
 - **`deploy-docs.yml`** — builds VitePress docs and deploys to GitHub Pages on `docs/**` changes.
@@ -141,4 +144,4 @@ Workflows live in `.github/workflows/`:
 
 ## Extension Manifest
 
-Defined in `manifest.config.ts` (not `manifest.json`). Permissions: storage, identity. OAuth2 configured for Google Calendar API integration. Beta builds (`RELEASE_CHANNEL=beta`) use the `extNameBeta` name, `icon-beta-*` icons and `BETA_CLIENT_ID`, and publish to a separate Web Store item. `build:local` (`--mode localtest`) adds the store public `key` (same extension ID as the store item, for local OAuth testing) with the `(Dev)` name and `icon-dev-*` icons; release/PR builds fail if `key` is present.
+Defined in `manifest.config.ts` (not `manifest.json`). Permissions: storage, identity, sidePanel, alarms. OAuth2 configured for Google Calendar API integration. Beta builds (`RELEASE_CHANNEL=beta`) use the `extNameBeta` name, `icon-beta-*` icons and `BETA_CLIENT_ID`, and publish to a separate Web Store item. `build:local` (`--mode localtest`) adds the store public `key` (same extension ID as the store item, for local OAuth testing) with the `(Dev)` name and `icon-dev-*` icons; release/PR builds fail if `key` is present.

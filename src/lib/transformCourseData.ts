@@ -1,4 +1,4 @@
-import { Vod, CourseBase } from '@/types';
+import { Announcement, Vod, CourseBase } from '@/types';
 
 /**
  * VOD 데이터와 출석 데이터를 title+week 기준으로 조인 (날짜 필터 없이 전체 반환)
@@ -47,3 +47,8 @@ export function mergeDueDateItems<T extends { title: string; dueDate: string | n
 ): (CourseBase & T)[] {
   return items.map((item) => ({ ...course, ...item }));
 }
+
+export const withCourse = (
+  { courseId, courseTitle }: CourseBase,
+  items: Pick<Announcement, 'title' | 'url' | 'date'>[]
+): Announcement[] => items.map(({ title, url, date }) => ({ courseId, courseTitle, title, url, date }));

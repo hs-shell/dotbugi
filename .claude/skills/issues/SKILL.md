@@ -2,12 +2,12 @@
 description: Use when the user asks for the "issue list" / "이슈 목록", to "check the to-dos" / "할 일 확인", "issues", etc., or when the current issue status must be understood before starting work
 ---
 
-A skill that lists GitHub Issues. (Repository: `hs-shell/dotbugi`)
+A skill that lists GitHub Issues. (Repository: `hs-shell/dotboogi`)
 
 ## Step 1: Query issues
 
 ```
-gh issue list --repo hs-shell/dotbugi --state open \
+gh issue list --repo hs-shell/dotboogi --state open \
   --json number,title,labels,assignees --limit 100
 ```
 
