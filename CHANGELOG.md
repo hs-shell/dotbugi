@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.3](https://github.com/hs-shell/dotboogi/compare/v6.0.2...v6.0.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* remove the margin around the 128 px icon ([#407](https://github.com/hs-shell/dotboogi/issues/407)) ([6782a2e](https://github.com/hs-shell/dotboogi/commit/6782a2e830ddc1a44e1e34ee223e503b4dac3185))
+
 ## [6.0.2](https://github.com/hs-shell/dotboogi/compare/v6.0.1...v6.0.2) (2027-01-01)
 
 

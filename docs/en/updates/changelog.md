@@ -1,5 +1,9 @@
 # Update Log
 
+## v6.0.3
+
+- Fixed the extension icon looking too small
+
 ## v6.0.0
 
 - Redesigned the dashboard, video player and course pages. The previous design is still available in the settings
