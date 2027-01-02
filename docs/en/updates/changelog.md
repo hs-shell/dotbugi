@@ -1,5 +1,9 @@
 # Update Log
 
+## v6.1.0
+
+- Browsers in an unsupported language now show English instead of Korean.
+
 ## v6.0.3
 
 - Fixed the extension icon looking too small
